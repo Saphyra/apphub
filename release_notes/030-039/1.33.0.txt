@@ -1,6 +1,7 @@
 ===FEATURES===
     ApphubCI
         Visual indicator of table backup and restoration progress
+        Delete backup files older than defined age
     Calendar
         Instantly share newly created events
     Monitoring

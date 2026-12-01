@@ -14,11 +14,31 @@ import java.util.List;
 @RequiredArgsConstructor
 @Slf4j
 class S3ListService {
-    List<String> readDir(String s3AccessKey, String s3SecretKey, String bucket, String prefix) {
+    List<String> readBucket(String s3AccessKey, String s3SecretKey, String s3Bucket) {
+        log.info("Reading bucket '{}'", s3Bucket);
+        try (S3Client s3Client = DbBackupUtil.createS3Client(s3AccessKey, s3SecretKey)) {
+            ListObjectsV2Request request = ListObjectsV2Request.builder()
+                .bucket(s3Bucket)
+                .build();
+            ListObjectsV2Response response = s3Client.listObjectsV2(request);
+            List<String> result = new ArrayList<>();
+
+            response.contents()
+                .forEach(s3Object -> result.add(s3Object.key()));
+            response.commonPrefixes()
+                .forEach(commonPrefix -> result.add(commonPrefix.prefix()));
+
+            result.forEach(child -> log.info("Child found: {}", child));
+
+            return result;
+        }
+    }
+
+    List<String> readDir(String s3AccessKey, String s3SecretKey, String s3Bucket, String prefix) {
         log.info("Reading children of '{}'", prefix);
         try (S3Client s3Client = DbBackupUtil.createS3Client(s3AccessKey, s3SecretKey)) {
             ListObjectsV2Request request = ListObjectsV2Request.builder()
-                .bucket(bucket)
+                .bucket(s3Bucket)
                 .prefix(prefix)
                 .delimiter("/")
                 .build();

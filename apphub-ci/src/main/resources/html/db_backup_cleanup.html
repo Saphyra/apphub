@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete old backups - CI - Apphub</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<h1>Delete backups older than <span th:text="${value}"></span> <span th:text="${chrono_unit}"></span></h1>
+
+<div class="menu">
+    <div>
+        <a href="/db-backup">Back</a>
+    </div>
+
+    <th:block th:fragment="tree(nodes)">
+        <ul>
+            <li th:each="node : ${nodes}">
+                <strong th:text="${node.name}"></strong>
+                <th:block
+                    th:if="${!#lists.isEmpty(node.children)}"
+                    th:insert="~{this :: tree(nodes=${node.children})}">
+                </th:block>
+            </li>
+        </ul>
+    </th:block>
+
+    <th:block th:insert="~{this :: tree(nodes=${files})}"></th:block>
+
+    <form action="/db-backup/cleanup" method="POST">
+        <input type="hidden" name="value" th:value="${value}"/>
+        <input type="hidden" name="chrono_unit" th:value="${chrono_unit}"/>
+        <input type="hidden" name="reference_timestamp" th:value="${reference_timestamp}"/>
+
+        <label>
+            <input type="checkbox" name="confirm" required/> I want to delete the backups above
+        </label>
+
+        <button type="submit">Delete backups</button>
+    </form>
+
+    <div>
+        <a href="/db-backup">Back</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,10 +1,13 @@
 package com.github.saphyra.apphub.ci.service.db_backup;
 
+import com.github.saphyra.apphub.ci.api.model.TreeNode;
 import com.github.saphyra.apphub.ci.util.concurrent.ExecutorServiceBean;
 import com.github.saphyra.apphub.ci.value.BackupLocation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Component
@@ -17,6 +20,7 @@ public class DbBackupFacade {
     private final S3DbRestorationService s3DbRestorationService;
     private final LocalDbRestorationService localDbRestorationService;
     private final DbBackupDownloader dbBackupDownloader;
+    private final BackupCleanupService backupCleanupService;
 
     /**
      * @return all the tables available in the given database
@@ -73,5 +77,13 @@ public class DbBackupFacade {
 
     public void download(String backupDirectory, String s3AccessKey, String s3SecretKey, String s3Bucket, String database, String version, String backup, List<String> tables) {
         dbBackupDownloader.downloadBackup(backupDirectory, s3AccessKey, s3SecretKey, s3Bucket, database, version, backup, tables);
+    }
+
+    public List<TreeNode> getOldBackups(String s3AccessKey, String s3SecretKey, String s3Bucket, LocalDateTime currentTime, int value, ChronoUnit chronoUnit) {
+        return backupCleanupService.getOldBackups(s3AccessKey, s3SecretKey, s3Bucket, currentTime.minus(value, chronoUnit));
+    }
+
+    public void cleanup(String s3AccessKey, String s3SecretKey, String s3Bucket, int value, ChronoUnit chronoUnit, LocalDateTime referenceTime) {
+        backupCleanupService.cleanup(s3AccessKey, s3SecretKey, s3Bucket, referenceTime.minus(value, chronoUnit));
     }
 }

@@ -1,9 +1,11 @@
 package com.github.saphyra.apphub.ci.api.controller;
 
+import com.github.saphyra.apphub.ci.api.model.TreeNode;
 import com.github.saphyra.apphub.ci.dao.property.PropertyDao;
 import com.github.saphyra.apphub.ci.dao.property.PropertyName;
 import com.github.saphyra.apphub.ci.service.db_backup.DbBackupFacade;
 import com.github.saphyra.apphub.ci.task_queue.TaskQueue;
+import com.github.saphyra.apphub.ci.util.DateTimeUtil;
 import com.github.saphyra.apphub.ci.value.BackupLocation;
 import com.github.saphyra.apphub.ci.value.BiWrapper;
 import com.github.saphyra.apphub.ci.value.DefaultProperties;
@@ -17,6 +19,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
@@ -36,6 +40,7 @@ class DbBackupController {
     private static final String PAGE_RESTORE_DATABASE_VERSION = "/restore/{database}/{version}";
     private static final String PAGE_RESTORE_DATABASE_VERSION_BACKUP = "/restore/{database}/{version}/{backup}";
     private static final String PAGE_RESTORE_DATABASE_FROM_LOCAL = "/restore/local";
+    private static final String PAGE_CLEANUP = "/cleanup";
 
     private static final String REQUEST_PARAM_DB_HOST = "dbhost";
     private static final String REQUEST_PARAM_DB_NAME = "dbname";
@@ -57,11 +62,16 @@ class DbBackupController {
     private static final String REQUEST_PARAM_ACTION = "action";
     private static final String ACTION_RESTORE = "restore";
     private static final String ACTION_DOWNLOAD = "download";
+    private static final String REQUEST_PARAM_CHRONO_UNIT = "chrono_unit";
+    private static final String REQUEST_PARAM_VALUE = "value";
+    private static final String REQUEST_PARAM_REFERENCE_TIMESTAMP = "reference_timestamp";
+    private static final String REQUEST_PARAM_FILES = "files";
 
     private final DbBackupFacade dbBackupFacade;
     private final PropertyDao propertyDao;
     private final TaskQueue taskQueue;
     private final DefaultProperties defaultProperties;
+    private final DateTimeUtil dateTimeUtil;
 
     @GetMapping
     ModelAndView dbBackupPage(
@@ -345,4 +355,48 @@ class DbBackupController {
 
         return "redirect:" + PAGE_DB_BACKUP_INDEX + "?success=restoration_started";
     }
+
+    @GetMapping(PAGE_CLEANUP)
+    ModelAndView cleanup(
+        @RequestParam int value,
+        @RequestParam(REQUEST_PARAM_CHRONO_UNIT) String chronoUnitStr
+    ) {
+        ChronoUnit chronoUnit = ChronoUnit.valueOf(chronoUnitStr);
+        LocalDateTime currentTime = dateTimeUtil.getCurrentDateTime();
+
+        Map<String, String> storedParams = propertyDao.getDbBackupParams();
+        String s3Bucket = storedParams.get(REQUEST_PARAM_S3_BUCKET);
+        String s3AccessKey = storedParams.get(REQUEST_PARAM_S3_ACCESS_KEY);
+        String s3SecretKey = storedParams.get(REQUEST_PARAM_S3_SECRET_KEY);
+
+        List<TreeNode> files = dbBackupFacade.getOldBackups(s3AccessKey, s3SecretKey, s3Bucket, currentTime, value, chronoUnit);
+
+        ModelAndView mav = new ModelAndView("db_backup_cleanup");
+        mav.addObject(REQUEST_PARAM_VALUE, value);
+        mav.addObject(REQUEST_PARAM_CHRONO_UNIT, chronoUnitStr);
+        mav.addObject(REQUEST_PARAM_REFERENCE_TIMESTAMP, dateTimeUtil.toEpochSecond(currentTime));
+        mav.addObject(REQUEST_PARAM_FILES, files);
+
+        return mav;
+    }
+
+    @PostMapping(PAGE_CLEANUP)
+    String cleanupPost(
+            @RequestParam int value,
+            @RequestParam("chrono_unit") String chronoUnitStr,
+            @RequestParam("reference_timestamp") long referenceTimestamp
+    ) {
+        ChronoUnit chronoUnit = ChronoUnit.valueOf(chronoUnitStr);
+        LocalDateTime referenceTime = dateTimeUtil.epochSecondsToLocalDateTime(referenceTimestamp);
+
+        Map<String, String> storedParams = propertyDao.getDbBackupParams();
+        String s3Bucket = storedParams.get(REQUEST_PARAM_S3_BUCKET);
+        String s3AccessKey = storedParams.get(REQUEST_PARAM_S3_ACCESS_KEY);
+        String s3SecretKey = storedParams.get(REQUEST_PARAM_S3_SECRET_KEY);
+
+        dbBackupFacade.cleanup(s3AccessKey, s3SecretKey, s3Bucket, value, chronoUnit, referenceTime);
+
+        return "redirect:" + PAGE_DB_BACKUP_INDEX + "?success=old_backups_deleted";
+    }
+
 }
