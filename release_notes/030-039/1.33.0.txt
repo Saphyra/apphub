@@ -12,7 +12,8 @@
     EliteBase
         Saving MinorFactionState before MinorFaction caused ForeignKeyViolation making up the system unable to register new MinorFactions
     Notebook
-        Order checklist items case insensitive
+        Order checklist items case-insensitive
+        Fixed flashing spinner when uploading multiple files
 
 ===PLATFORM CHANGES===
     Monitoring
