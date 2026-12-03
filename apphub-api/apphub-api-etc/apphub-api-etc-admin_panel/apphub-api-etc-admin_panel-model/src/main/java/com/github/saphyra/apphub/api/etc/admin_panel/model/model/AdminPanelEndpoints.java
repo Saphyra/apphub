@@ -7,7 +7,6 @@ public class AdminPanelEndpoints {
     public static final String ADMIN_PANEL_MIGRATION_DELETE_TASK = "/api/admin-panel/migration/{event}";
 
     //ERROR REPORTING
-    public static final String ADMIN_PANEL_INTERNAL_REPORT_ERROR = "/internal/admin-panel/report-error";
     public static final String ADMIN_PANEL_GET_ERROR_REPORTS = "/api/admin-panel/error-report";
     public static final String ADMIN_PANEL_GET_ERROR_REPORT = "/api/admin-panel/error-report/{id}";
     public static final String ADMIN_PANEL_DELETE_ERROR_REPORTS = "/api/admin-panel/error-report";

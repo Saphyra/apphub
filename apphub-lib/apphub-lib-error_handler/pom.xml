@@ -8,8 +8,6 @@
     </parent>
 
     <artifactId>apphub-lib-error_handler</artifactId>
-    <version>1.0-SNAPSHOT</version>
-
     <name>apphub-lib-error_handler</name>
 
     <properties>
@@ -20,12 +18,6 @@
         <dependency>
             <groupId>com.github.saphyra</groupId>
             <artifactId>apphub-lib-error_report</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>com.github.saphyra</groupId>
-            <artifactId>apphub-api-etc-admin_panel-client</artifactId>
             <version>${project.version}</version>
         </dependency>
 

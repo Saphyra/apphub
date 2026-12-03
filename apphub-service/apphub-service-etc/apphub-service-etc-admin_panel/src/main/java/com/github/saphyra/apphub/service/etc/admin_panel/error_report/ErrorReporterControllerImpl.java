@@ -12,7 +12,6 @@ import com.github.saphyra.apphub.service.etc.admin_panel.error_report.repository
 import com.github.saphyra.apphub.service.etc.admin_panel.error_report.service.MarkErrorReportService;
 import com.github.saphyra.apphub.service.etc.admin_panel.error_report.service.details.ErrorReportDetailsQueryService;
 import com.github.saphyra.apphub.service.etc.admin_panel.error_report.service.overview.ErrorReportOverviewQueryService;
-import com.github.saphyra.apphub.service.etc.admin_panel.error_report.service.report.ReportErrorService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,18 +24,11 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Slf4j
 public class ErrorReporterControllerImpl implements ErrorReporterController {
-    private final ReportErrorService reportErrorService;
     private final ErrorReportOverviewQueryService errorReportOverviewQueryService;
     private final ErrorReportDetailsQueryService errorReportDetailsQueryService;
     private final ErrorReportDao errorReportDao;
     private final MarkErrorReportService markErrorReportService;
     private final DateTimeUtil dateTimeUtil;
-
-    @Override
-    public void reportError(ErrorReport model) {
-        log.info("Creating errorReport for message {}", model.getMessage());
-        reportErrorService.saveReport(model);
-    }
 
     @Override
     public GetErrorReportsResponse getErrorReports(GetErrorReportsRequest request, AccessToken accessToken) {

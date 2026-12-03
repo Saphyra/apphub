@@ -13,7 +13,6 @@
     <name>apphub-api-etc-admin_panel</name>
 
     <modules>
-        <module>apphub-api-etc-admin_panel-client</module>
         <module>apphub-api-etc-admin_panel-model</module>
         <module>apphub-api-etc-admin_panel-server</module>
     </modules>

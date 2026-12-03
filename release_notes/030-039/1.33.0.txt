@@ -19,6 +19,7 @@
     Monitoring
         Reporting metrics goes through RabbitMQ
     Use RestClient instead of FeignClient
+    Error reports go through RabbitMQ
 
 ===TECHNICAL DEBTS===
     ApphubCI
