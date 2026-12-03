@@ -1,8 +1,6 @@
 server:
   port: 8085
 
-deleteAccountBatchCount: 10
-
 aws:
   dynamoDb:
     accessKeyId: dynamodbaccesskeyid

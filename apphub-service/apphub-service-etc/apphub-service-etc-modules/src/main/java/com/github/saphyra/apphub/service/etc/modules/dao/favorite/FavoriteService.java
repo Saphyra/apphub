@@ -19,9 +19,9 @@ public class FavoriteService {
 
     public Favorite getOrDefault(UUID userId, String module) {
         return favoriteDao.findById(FavoriteEntityKey.builder()
-            .userId(uuidConverter.convertDomain(userId))
-            .module(module)
-            .build())
+                .userId(uuidConverter.convertDomain(userId))
+                .module(module)
+                .build())
             .orElseGet(() -> Favorite.builder()
                 .userId(userId)
                 .module(module)

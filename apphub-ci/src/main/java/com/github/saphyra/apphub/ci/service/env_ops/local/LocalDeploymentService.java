@@ -25,7 +25,9 @@ public class LocalDeploymentService {
             services.forEach(serviceStopper::stopLocalService);
         } else {
             serviceStopper.stopLocalEnv();
-            localDynamoDbStarter.startDynamoDb();
+            if (action != Action.BUILD) {
+                localDynamoDbStarter.startDynamoDb();
+            }
         }
 
         if (action == Action.BUILD_AND_DEPLOY || action == Action.BUILD) {

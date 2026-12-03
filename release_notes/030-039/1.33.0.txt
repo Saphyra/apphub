@@ -19,7 +19,8 @@
     Monitoring
         Reporting metrics goes through RabbitMQ
     Use RestClient instead of FeignClient
-    Error reports go through RabbitMQ
+    Error reports goes through RabbitMQ
+    Account deletion goes through RabbitMQ
 
 ===TECHNICAL DEBTS===
     ApphubCI

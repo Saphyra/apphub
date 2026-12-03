@@ -48,6 +48,7 @@ import static com.github.saphyra.apphub.service.user.data.dao.user.UserDaoConsta
 import static com.github.saphyra.apphub.service.user.data.dao.user.UserDaoConstants.COLUMN_PASSWORD;
 import static com.github.saphyra.apphub.service.user.data.dao.user.UserDaoConstants.COLUMN_PASSWORD_FAILURE_COUNT;
 import static com.github.saphyra.apphub.service.user.data.dao.user.UserDaoConstants.COLUMN_PK;
+import static com.github.saphyra.apphub.service.user.data.dao.user.UserDaoConstants.COLUMN_PUBLISHED_AT;
 import static com.github.saphyra.apphub.service.user.data.dao.user.UserDaoConstants.COLUMN_SK;
 import static com.github.saphyra.apphub.service.user.data.dao.user.UserDaoConstants.COLUMN_USERNAME;
 import static com.github.saphyra.apphub.service.user.data.dao.user.UserDaoConstants.COLUMN_USER_ID;
@@ -81,25 +82,31 @@ class UserRepository extends DynamoDbRepository {
         deleteItem(request, UserMonitoringFunctionality.DELETE_PROFILE);
     }
 
-    List<String> getUserIdsMarkedForDeletion(long currentTimeEpochSeconds) {
+    List<TriWrapper<String, Long, Long>> getUserIdsMarkedForDeletion(long currentTimeEpochSeconds, long publishedBeforeEpochSeconds) {
         QueryRequest request = QueryRequest.builder()
             .tableName(tableName)
             .indexName(GSI_MARKED_FOR_DELETION_AT)
-            .keyConditionExpression("#sk = :value AND #marked_for_deletion_at <= :current_time")
+            .keyConditionExpression("#sk = :sk AND #marked_for_deletion_at <= :current_time")
+            .filterExpression("attribute_not_exists(#published_at) OR #published_at <= :published_before")
             .expressionAttributeNames(Map.of(
                 "#sk", COLUMN_SK,
-                "#marked_for_deletion_at", COLUMN_MARKED_FOR_DELETION_AT
+                "#marked_for_deletion_at", COLUMN_MARKED_FOR_DELETION_AT,
+                "#published_at", COLUMN_PUBLISHED_AT
             ))
             .expressionAttributeValues(Map.of(
-                ":value", AttributeValue.builder().s(TYPE_MARKED_FOR_DELETION).build(),
-                ":current_time", AttributeValue.builder().n(String.valueOf(currentTimeEpochSeconds)).build()
+                ":sk", AttributeValue.builder().s(TYPE_MARKED_FOR_DELETION).build(),
+                ":current_time", AttributeValue.builder().n(String.valueOf(currentTimeEpochSeconds)).build(),
+                ":published_before", AttributeValue.builder().n(String.valueOf(publishedBeforeEpochSeconds)).build()
             ))
-            .limit(userProperties.getDeleteAccountBatchCount())
             .build();
 
         return query(request, UserMonitoringFunctionality.GET_USER_IDS_MARKED_FOR_DELETION)
             .stream()
-            .map(record -> record.get(COLUMN_PK).s().split("#")[1])
+            .map(record -> new TriWrapper<>(
+                record.get(COLUMN_PK).s().split("#")[1],
+                Long.parseLong(record.get(COLUMN_MARKED_FOR_DELETION_AT).n()),
+                Optional.ofNullable(record.get(COLUMN_PUBLISHED_AT)).map(AttributeValue::n).map(Long::parseLong).orElse(null)
+            ))
             .toList();
     }
 
@@ -173,13 +180,14 @@ class UserRepository extends DynamoDbRepository {
         putItem(request, UserMonitoringFunctionality.SAVE_ROLE);
     }
 
-    void markForDeletion(String userId, long markedForDeletionAtEpochSeconds) {
+    void markForDeletion(String userId, long markedForDeletionAtEpochSeconds, Long publishedAtEpochSeconds) {
         PutItemRequest request = PutItemRequest.builder()
             .tableName(tableName)
             .item(Map.of(
                 COLUMN_PK, AttributeValue.builder().s(String.join("#", TYPE_USER_ID, userId)).build(),
                 COLUMN_SK, AttributeValue.builder().s(TYPE_MARKED_FOR_DELETION).build(),
-                COLUMN_MARKED_FOR_DELETION_AT, AttributeValue.builder().n(String.valueOf(markedForDeletionAtEpochSeconds)).build()
+                COLUMN_MARKED_FOR_DELETION_AT, AttributeValue.builder().n(String.valueOf(markedForDeletionAtEpochSeconds)).build(),
+                COLUMN_PUBLISHED_AT, AttributeValue.builder().n(Optional.ofNullable(publishedAtEpochSeconds).map(String::valueOf).orElse("0")).build()
             ))
             .build();
 
