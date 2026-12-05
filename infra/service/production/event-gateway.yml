@@ -49,6 +49,8 @@ spec:
           periodSeconds: 5
           failureThreshold: 1
         resources:
+          requests:
+            memory: 750Mi
           limits:
             memory: 750Mi
 ---

@@ -22,6 +22,8 @@ spec:
           env:
             - name: SPRING_ACTIVE_PROFILE
               value: server,production
+            - name: JAVA_TOOL_OPTIONS
+              value: -Xmx650m
             - name: PSQL_HOST
               valueFrom:
                 secretKeyRef:
@@ -50,7 +52,7 @@ spec:
             failureThreshold: 1
           resources:
             requests:
-              memory: 500Mi
+              memory: 1000Mi
             limits:
               memory: 1000Mi
 ---
