@@ -1,17 +1,15 @@
 package com.github.saphyra.apphub.api.etc.admin_panel.server;
 
-import com.github.saphyra.apphub.api.etc.admin_panel.model.model.error_report.ErrorReport;
+import com.github.saphyra.apphub.api.etc.admin_panel.model.model.AdminPanelEndpoints;
 import com.github.saphyra.apphub.api.etc.admin_panel.model.model.error_report.ErrorReportResponse;
 import com.github.saphyra.apphub.api.etc.admin_panel.model.model.error_report.GetErrorReportsRequest;
 import com.github.saphyra.apphub.api.etc.admin_panel.model.model.error_report.GetErrorReportsResponse;
 import com.github.saphyra.apphub.lib.common_domain.AccessToken;
 import com.github.saphyra.apphub.lib.common_domain.Constants;
-import com.github.saphyra.apphub.api.etc.admin_panel.model.model.AdminPanelEndpoints;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 
@@ -19,9 +17,6 @@ import java.util.List;
 import java.util.UUID;
 
 public interface ErrorReporterController {
-    @PutMapping(AdminPanelEndpoints.ADMIN_PANEL_INTERNAL_REPORT_ERROR)
-    void reportError(@RequestBody ErrorReport model);
-
     @PostMapping(AdminPanelEndpoints.ADMIN_PANEL_GET_ERROR_REPORTS)
     GetErrorReportsResponse getErrorReports(@RequestBody GetErrorReportsRequest request, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);
 

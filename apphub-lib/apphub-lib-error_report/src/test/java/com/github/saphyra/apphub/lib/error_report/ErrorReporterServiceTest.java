@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.lib.error_report;
 
-import com.github.saphyra.apphub.api.etc.admin_panel.client.ErrorReporterClient;
 import com.github.saphyra.apphub.api.etc.admin_panel.model.model.error_report.ErrorReport;
 import com.github.saphyra.apphub.api.platform.monitoring.model.AggregationStrategy;
 import com.github.saphyra.apphub.api.platform.monitoring.model.Feature;
@@ -15,10 +14,13 @@ import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.http.HttpStatus;
 
 import java.util.List;
 
+import static com.github.saphyra.apphub.lib.config.rabbitmq.RabbitMqConstants.EXCHANGE_ERROR_REPORT;
+import static com.github.saphyra.apphub.lib.config.rabbitmq.RabbitMqConstants.MESSAGE_ERROR_REPORT;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
@@ -32,7 +34,7 @@ public class ErrorReporterServiceTest {
     private static final String MESSAGE = "message";
 
     @Mock
-    private ErrorReporterClient errorReporterClient;
+    private RabbitTemplate rabbitTemplate;
 
     @Mock
     private ErrorReportFactory errorReportFactory;
@@ -62,7 +64,7 @@ public class ErrorReporterServiceTest {
         underTest.report(HttpStatus.NOT_FOUND, errorResponse, exception);
 
         verifyMetricReported();
-        verify(errorReporterClient).reportError(model);
+        verify(rabbitTemplate).convertAndSend(EXCHANGE_ERROR_REPORT, MESSAGE_ERROR_REPORT, model);
     }
 
     @Test
@@ -73,7 +75,7 @@ public class ErrorReporterServiceTest {
 
         //No exception thrown
         verifyMetricReported();
-        verifyNoInteractions(errorReporterClient);
+        verifyNoInteractions(rabbitTemplate);
     }
 
     @Test
@@ -83,7 +85,7 @@ public class ErrorReporterServiceTest {
         underTest.report(MESSAGE);
 
         verifyMetricReported();
-        verify(errorReporterClient).reportError(model);
+        verify(rabbitTemplate).convertAndSend(EXCHANGE_ERROR_REPORT, MESSAGE_ERROR_REPORT, model);
     }
 
     @Test
@@ -94,7 +96,7 @@ public class ErrorReporterServiceTest {
 
         //No exception thrown
         verifyMetricReported();
-        verifyNoInteractions(errorReporterClient);
+        verifyNoInteractions(rabbitTemplate);
     }
 
     @Test
@@ -104,7 +106,7 @@ public class ErrorReporterServiceTest {
         underTest.report(MESSAGE, exception);
 
         verifyMetricReported();
-        verify(errorReporterClient).reportError(model);
+        verify(rabbitTemplate).convertAndSend(EXCHANGE_ERROR_REPORT, MESSAGE_ERROR_REPORT, model);
     }
 
     private void verifyMetricReported() {

@@ -57,4 +57,4 @@ settings:
     custom: false
 
 maxNumberOfUsersFound: 100
-deleteAccountBatchCount: 10
+deleteAccountRepublishDelay: PT1H

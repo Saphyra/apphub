@@ -7,12 +7,14 @@ import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
+import com.github.saphyra.apphub.service.user.config.properties.UserProperties;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedException;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -27,6 +29,7 @@ public class UserDao implements DeleteByUserIdDao {
     private final UserRepository repository;
     private final UuidConverter uuidConverter;
     private final DateTimeUtil dateTimeUtil;
+    private final UserProperties userProperties;
 
     public void saveNew(User user) {
         String username = user.getUsername()
@@ -134,10 +137,14 @@ public class UserDao implements DeleteByUserIdDao {
 
     public void updateMarkedForDeletion(User user) {
         if (user.isMarkedForDeletion()) {
-            repository.markForDeletion(uuidConverter.convertDomain(user.getUserId()), dateTimeUtil.toEpochSecond(user.getMarkedForDeletionAt()));
+            repository.markForDeletion(uuidConverter.convertDomain(user.getUserId()), dateTimeUtil.toEpochSecond(user.getMarkedForDeletionAt()), null);
         } else {
             repository.unmarkForDeletion(uuidConverter.convertDomain(user.getUserId()));
         }
+    }
+
+    public void updateMarkedForDeletion(MarkedForDeletionAt markedForDeletionAt) {
+        repository.markForDeletion(uuidConverter.convertDomain(markedForDeletionAt.userId()), markedForDeletionAt.markedForDeletionAt(), markedForDeletionAt.publishedAt());
     }
 
     public void changeUsername(String originalUsername, User user) {
@@ -186,8 +193,18 @@ public class UserDao implements DeleteByUserIdDao {
     /**
      * @return list of userIds where the account is marked for deletion before current time.
      */
-    public List<UUID> getUsersMarkedForDeletion() {
-        return uuidConverter.convertEntity(repository.getUserIdsMarkedForDeletion(dateTimeUtil.getCurrentTimeEpochSeconds()));
+    public List<MarkedForDeletionAt> getUsersMarkedForDeletion() {
+        LocalDateTime currentTime = dateTimeUtil.getCurrentDateTime();
+        long publishedBeforeEpochSeconds = dateTimeUtil.toEpochSecond(currentTime.minus(userProperties.getDeleteAccountRepublishDelay()));
+
+        return repository.getUserIdsMarkedForDeletion(dateTimeUtil.toEpochSecond(currentTime), publishedBeforeEpochSeconds)
+            .stream()
+            .map(tw -> new MarkedForDeletionAt(
+                uuidConverter.convertEntity(tw.getEntity1()),
+                tw.getEntity2(),
+                tw.getEntity3(
+                )))
+            .toList();
     }
 
     @Override

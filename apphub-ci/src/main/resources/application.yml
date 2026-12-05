@@ -55,7 +55,7 @@ services:
     port: 8080
     location: "./apphub-service/apphub-service-platform/apphub-service-platform-main_gateway/target/application.jar"
     moduleName: apphub-service-platform-main_gateway
-    group: 3
+    group: 2
     properties:
       - AUTHORIZATION_CERTIFICATE
       - DYNAMO_DB_CONFIGURATION
@@ -63,12 +63,12 @@ services:
     port: 8082
     location: "./apphub-service/apphub-service-platform/apphub-service-platform-scheduler/target/application.jar"
     moduleName: apphub-service-platform-scheduler
-    group: 3
+    group: 2
   - name: user
     port: 8085
     location: "./apphub-service/apphub-service-etc/apphub-service-etc-user/target/application.jar"
     moduleName: apphub-service-etc-user
-    group: 2
+    group: 1
     properties:
       - PSQL_HOST
       - DYNAMO_DB_CONFIGURATION
@@ -76,7 +76,7 @@ services:
     port: 8092
     location: "./apphub-service/apphub-service-platform/apphub-service-platform-authorization/target/application.jar"
     moduleName: apphub-service-platform-authorization
-    group: 2
+    group: 1
     properties:
       - AUTHORIZATION_CERTIFICATE
 
@@ -85,7 +85,7 @@ services:
     port: 8099
     location: "./apphub-service/apphub-service-platform/apphub-service-platform-storage/target/application.jar"
     moduleName: apphub-service-platform-storage
-    group: 2
+    group: 1
     optional: true
     properties:
       - S3_CONFIGURATION
@@ -95,7 +95,7 @@ services:
     port: 8088
     location: "./apphub-service/apphub-service-etc/apphub-service-etc-modules/target/application.jar"
     moduleName: apphub-service-etc-modules
-    group: 2
+    group: 1
     optional: true
     properties:
       - PSQL_HOST
@@ -105,7 +105,7 @@ services:
     port: 8091
     location: "./apphub-service/apphub-service-feature/apphub-service-feature-skyxplore/apphub-service-feature-skyxplore-data/target/application.jar"
     moduleName: apphub-service-feature-skyxplore-data
-    group: 2
+    group: 1
     optional: true
     properties:
       - PSQL_HOST
@@ -113,13 +113,13 @@ services:
     port: 8095
     location: "./apphub-service/apphub-service-feature/apphub-service-feature-skyxplore/apphub-service-feature-skyxplore-game/target/application.jar"
     moduleName: apphub-service-feature-skyxplore-game
-    group: 2
+    group: 1
     optional: true
   - name: skyxplore-lobby
     port: 8093
     location: "./apphub-service/apphub-service-feature/apphub-service-feature-skyxplore/apphub-service-feature-skyxplore-lobby/target/application.jar"
     moduleName: apphub-service-feature-skyxplore-lobby
-    group: 2
+    group: 1
     optional: true
 
   #Feature
@@ -127,13 +127,13 @@ services:
     port: 8086
     location: "./apphub-service/apphub-service-feature/apphub-service-feature-training/target/application.jar"
     moduleName: apphub-service-feature-training
-    group: 2
+    group: 1
     optional: true
   - name: notebook
     port: 8090
     location: "./apphub-service/apphub-service-feature/apphub-service-feature-notebook/target/application.jar"
     moduleName: apphub-service-feature-notebook
-    group: 2
+    group: 1
     optional: true
     properties:
       - DYNAMO_DB_CONFIGURATION
@@ -141,7 +141,7 @@ services:
     port: 8098
     location: "./apphub-service/apphub-service-feature/apphub-service-feature-task_manager/target/application.jar"
     moduleName: apphub-service-feature-task_manager
-    group: 2
+    group: 1
     optional: true
     properties:
       - DYNAMO_DB_CONFIGURATION
@@ -149,7 +149,7 @@ services:
     port: 8096
     location: "./apphub-service/apphub-service-feature/apphub-service-feature-community/target/application.jar"
     moduleName: apphub-service-feature-community
-    group: 2
+    group: 1
     optional: true
     properties:
       - PSQL_HOST
@@ -157,7 +157,7 @@ services:
     port: 8097
     location: "./apphub-service/apphub-service-feature/apphub-service-feature-calendar/target/application.jar"
     moduleName: apphub-service-feature-calendar
-    group: 2
+    group: 1
     optional: true
     properties:
       - DYNAMO_DB_CONFIGURATION
@@ -167,7 +167,7 @@ services:
     port: 8087
     location: "./apphub-service/apphub-service-feature/apphub-service-feature-elite_base/apphub-service-feature-elite_base-processor/target/application.jar"
     moduleName: apphub-service-feature-elite_base-processor
-    group: 2
+    group: 1
     optional: true
     properties:
       - PSQL_HOST
@@ -175,7 +175,7 @@ services:
     port: 8083
     location: "./apphub-service/apphub-service-feature/apphub-service-feature-elite_base/apphub-service-feature-elite_base-db_cache/target/application.jar"
     moduleName: apphub-service-feature-elite_base-db_cache
-    group: 2
+    group: 1
     optional: true
     properties:
       - PSQL_HOST
@@ -183,5 +183,5 @@ services:
     port: 8100
     location: "./apphub-service/apphub-service-feature/apphub-service-feature-elite_base/apphub-service-feature-elite_base-receiver/target/application.jar"
     moduleName: apphub-service-feature-elite_base-receiver
-    group: 2
+    group: 1
     optional: true

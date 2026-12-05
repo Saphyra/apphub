@@ -56,6 +56,7 @@ class DbBackupService {
             .collect(Collectors.toMap(BiWrapper::getEntity1, BiWrapper::getEntity2));
 
         tables = tables.stream()
+            .filter(tableName -> tableSizes.getOrDefault(tableName, 0L) > 0)
             .sorted((o1, o2) -> Long.compare(tableSizes.getOrDefault(o2, Long.MAX_VALUE), tableSizes.getOrDefault(o1, Long.MAX_VALUE)))
             .toList();
 
@@ -89,8 +90,10 @@ class DbBackupService {
             LIMIT 1
             """;
 
-        try (Connection conn = DriverManager.getConnection(dbUrl, username, password);
-             var ps = conn.prepareStatement(sql)) {
+        try (
+            Connection conn = DriverManager.getConnection(dbUrl, username, password);
+            var ps = conn.prepareStatement(sql)
+        ) {
             ps.setString(1, schema);
             ps.setString(2, table);
 
@@ -101,6 +104,20 @@ class DbBackupService {
                 }
 
                 long estimate = rs.getLong("estimated_rows");
+
+                // If the estimated row count is zero, fall back to an exact count query.
+                if (estimate == 0) {
+                    try (Statement stmt = conn.createStatement();
+                         ResultSet rsExact = stmt.executeQuery("SELECT COUNT(*) FROM " + schema + "." + table)) {
+                        if (rsExact.next()) {
+                            long exactCount = rsExact.getLong(1);
+                            log.info("Exact size for table {}: {} rows", tableName, exactCount);
+                            return exactCount;
+                        }
+                    } catch (Exception ex) {
+                        log.warn("Failed to get exact row count for {}. Using estimated value.", tableName, ex);
+                    }
+                }
 
                 log.info("Estimated size for table {}: {} rows", tableName, estimate);
 

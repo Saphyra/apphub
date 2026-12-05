@@ -8,7 +8,6 @@ import com.github.saphyra.apphub.integration.action.frontend.skyxplore.main_menu
 import com.github.saphyra.apphub.integration.core.SeleniumTest;
 import com.github.saphyra.apphub.integration.framework.AwaitilityWrapper;
 import com.github.saphyra.apphub.integration.framework.BiWrapper;
-import com.github.saphyra.apphub.integration.framework.SleepUtil;
 import com.github.saphyra.apphub.integration.framework.ToastMessageUtil;
 import com.github.saphyra.apphub.integration.framework.endpoints.skyxplore.SkyXploreGameEndpoints;
 import com.github.saphyra.apphub.integration.framework.endpoints.skyxplore.SkyXploreLobbyEndpoints;
@@ -27,6 +26,17 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Slf4j
 public class GameCrudTest extends SeleniumTest {
+    /**
+     * Tests creating a lobby, starting a game, and handling various error scenarios.
+     *
+     * <ul>
+     *   <li>Create lobby with valid name; verify navigation to lobby page.</li>
+     *   <li>Attempt to start game when members not ready; expect error toast.</li>
+     *   <li>Start game successfully after all members are ready.</li>
+     *   <li>Recreate lobby from existing game and accept invitation.</li>
+     *   <li>Verify errors for missing players, incomplete readiness, and unavailable friends.</li>
+     * </ul>
+     */
     @Test(groups = {"fe", "skyxplore"})
     public void gameCrud() {
         List<WebDriver> drivers = extractDrivers(3);
@@ -127,8 +137,6 @@ public class GameCrudTest extends SeleniumTest {
         AwaitilityWrapper.createDefault()
             .until(() -> SkyXploreLobbyPageActions.getOnlineFriends(driver2).isEmpty())
             .assertTrue("Friend is still marked as active despite accepting invitation.");
-
-        SleepUtil.sleep(5000);
 
         SkyXploreLobbyPageActions.startGameCreation(driver1);
 

@@ -29,6 +29,7 @@ Ensures one credential belongs to one user
 - `pk`: `USER_ID#userId`
 - `sk`: `MARKED_FOR_DELETION`
 - `marked_for_deletion_at`: `timestamp`
+- `published_at`: `timestamp`
 
 ### marked_for_deletion_at-index
 

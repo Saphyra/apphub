@@ -73,11 +73,30 @@
             </div>
         </form>
     </fieldset>
+
+    <fieldset>
+        <legend>Delete old backups from S3</legend>
+
+        <form action="/db-backup/cleanup" method="GET">
+            <label class="inline">
+                Delete backups older than...
+                <input type="number" name="value" value="90" required>
+            </label>
+            <select name="chrono_unit">
+                <option value="DAYS">Days</option>
+                <option value="HOURS">Hours</option>
+            </select>
+            <div>
+                <input type="submit" value="Delete backups">
+            </div>
+        </form>
+    </fieldset>
+
+    <ul class="menu">
+        <li><a href="/db-backup/backup">Backup</a></li>
+        <li><a href="/db-backup/restore">Restore</a></li>
+    </ul>
 </div>
 
-<ul class="menu">
-    <li><a href="/db-backup/backup">Backup</a></li>
-    <li><a href="/db-backup/restore">Restore</a></li>
-</ul>
 </body>
 </html>

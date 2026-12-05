@@ -3,6 +3,8 @@ package com.github.saphyra.apphub.service.user.config;
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
 import com.github.saphyra.apphub.lib.common_util.SleepService;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
+import com.github.saphyra.apphub.lib.config.rabbitmq.message.account_deleted.AccountDeletedRabbitMqConsumerConfig;
+import com.github.saphyra.apphub.lib.config.rabbitmq.message.account_deleted.AccountDeletedRabbitMqPublisherConfig;
 import com.github.saphyra.apphub.lib.config.rabbitmq.message.disabled_roles_changed.DisabledRolesChangedRabbitMqPublisherConfig;
 import com.github.saphyra.apphub.service.user.UserApplication;
 import lombok.extern.slf4j.Slf4j;
@@ -19,7 +21,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @EnableJpaRepositories(basePackageClasses = UserApplication.class)
 @EntityScan(basePackageClasses = UserApplication.class)
 @ComponentScan(basePackages = "com.github.saphyra.util")
-@Import(DisabledRolesChangedRabbitMqPublisherConfig.class)
+@Import({DisabledRolesChangedRabbitMqPublisherConfig.class, AccountDeletedRabbitMqPublisherConfig.class, AccountDeletedRabbitMqConsumerConfig.class})
 class UserBeanConfiguration {
     @Bean
     UuidConverter uuidConverter() {

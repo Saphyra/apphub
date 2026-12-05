@@ -80,13 +80,6 @@ public class ErrorReporterControllerImplTest {
     private GetErrorReportsResponse getErrorReportsResponse;
 
     @Test
-    public void reportError() {
-        underTest.reportError(errorReport);
-
-        verify(reportErrorService).saveReport(errorReport);
-    }
-
-    @Test
     public void getErrorReports() {
         given(errorReportOverviewQueryService.query(getErrorReportsRequest)).willReturn(getErrorReportsResponse);
 

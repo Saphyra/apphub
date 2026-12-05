@@ -16,6 +16,7 @@ class UserDaoConstants {
      static final String COLUMN_PASSWORD_FAILURE_COUNT = "password_failure_count";
      static final String COLUMN_LOCKED_UNTIL = "locked_until";
      static final String COLUMN_MARKED_FOR_DELETION_AT = "marked_for_deletion_at";
+     static final String COLUMN_PUBLISHED_AT = "published_at";
      static final String COLUMN_USER_ID = "user_id";
 
      static final String GSI_MARKED_FOR_DELETION_AT = "marked_for_deletion_at-index";

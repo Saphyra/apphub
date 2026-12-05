@@ -14,7 +14,6 @@ public class GenericEndpoints {
     public static final String REGISTER_PROCESSOR = "/platform/event-gateway";
     public static final String HEARTBEAT = "/platform/event-gateway/{serviceName}";
     public static final String SEND_EVENT = "/internal/event-gateway";
-    public static final String EVENT_DELETE_ACCOUNT = "/event/delete-account";
 
     //WebSocket
     public static final String EVENT_WEB_SOCKET_SEND_PING_EVENT = "/event/web-socket/send-ping";

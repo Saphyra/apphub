@@ -2,6 +2,7 @@ package com.github.saphyra.apphub.ci.util;
 
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -33,7 +34,7 @@ public class DateTimeUtil {
         return LocalDate.now();
     }
 
-    public Long getCurrentTimeEpochMillis() {
+    public long getCurrentTimeEpochMillis() {
         return getCurrentDateTime()
             .toInstant(ZoneOffset.UTC)
             .toEpochMilli();
@@ -72,5 +73,15 @@ public class DateTimeUtil {
 
     public OffsetDateTime getCurrentOffsetDateTime() {
         return OffsetDateTime.now(ZoneOffset.UTC);
+    }
+
+    public LocalDateTime parse(String str) {
+        return LocalDateTime.parse(str);
+    }
+
+    public LocalDateTime epochSecondsToLocalDateTime(long referenceTimestamp) {
+        return Instant.ofEpochSecond(referenceTimestamp)
+                .atZone(ZoneOffset.UTC)
+                .toLocalDateTime();
     }
 }

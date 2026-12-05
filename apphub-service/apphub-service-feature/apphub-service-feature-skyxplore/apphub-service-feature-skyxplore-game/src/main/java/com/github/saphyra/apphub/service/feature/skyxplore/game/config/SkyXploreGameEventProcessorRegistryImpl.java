@@ -1,15 +1,12 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.config;
 
-import com.github.saphyra.apphub.api.platform.event_gateway.model.request.RegisterProcessorRequest;
-import com.github.saphyra.apphub.lib.config.common.GenericEndpoints;
 import com.github.saphyra.apphub.api.feature.skyxplore.GenericSkyXploreEndpoints;
-import com.github.saphyra.apphub.lib.event.DeleteAccountEvent;
+import com.github.saphyra.apphub.api.platform.event_gateway.model.request.RegisterProcessorRequest;
 import com.github.saphyra.apphub.lib.event.EmptyEvent;
 import com.github.saphyra.apphub.lib.event.processor.EventProcessorRegistry;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.util.Arrays;
 import java.util.List;
 
 @Component
@@ -24,12 +21,7 @@ public class SkyXploreGameEventProcessorRegistryImpl implements EventProcessorRe
 
     @Override
     public List<RegisterProcessorRequest> getRequests() {
-        return Arrays.asList(
-            RegisterProcessorRequest.builder()
-                .host(host)
-                .eventName(DeleteAccountEvent.EVENT_NAME)
-                .url(GenericEndpoints.EVENT_DELETE_ACCOUNT)
-                .build(),
+        return List.of(
             RegisterProcessorRequest.builder()
                 .host(host)
                 .eventName(EmptyEvent.SKYXPLORE_GAME_CLEANUP_EVENT_NAME)

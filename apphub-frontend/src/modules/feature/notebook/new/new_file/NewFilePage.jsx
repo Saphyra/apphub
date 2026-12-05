@@ -24,7 +24,14 @@ const NewFilePage = () => {
     const [parentId, setParentId] = useState(parent === "null" ? null : parent);
     const [listItemTitle, setListItemTitle] = useState("");
     const [file, setFile] = useState(null);
-    const [displaySpinner, setDisplaySpinner] = useState(false);
+    const [spinnerCount, setSpinnerCount] = useState(0);
+    const handleDisplaySpinner = (show) => {
+        if (show) {
+            setSpinnerCount(c => c + 1);
+        } else {
+            setSpinnerCount(c => Math.max(0, c - 1));
+        }
+    };
 
     useEffect(() => NotificationService.displayStoredMessages(), []);
     useEffect(() => updateListItemTitle(), [file]);
@@ -42,7 +49,7 @@ const NewFilePage = () => {
     }
 
     const save = async () => {
-        const fileUploadSuccessful = await create(listItemTitle, file, parentId, setDisplaySpinner);
+        const fileUploadSuccessful = await create(listItemTitle, file, parentId, handleDisplaySpinner);
         if (fileUploadSuccessful) {
             window.location.href = NOTEBOOK_PAGE;
         };
@@ -63,7 +70,7 @@ const NewFilePage = () => {
                 <ParentSelector
                     parentId={parentId}
                     setParentId={setParentId}
-                    setDisplaySpinner={setDisplaySpinner}
+                    setDisplaySpinner={handleDisplaySpinner}
                 />
 
                 <div id="notebook-new-file-content-wrapper">
@@ -102,7 +109,7 @@ const NewFilePage = () => {
 
             <ToastContainer />
 
-            {displaySpinner && <Spinner />}
+            {spinnerCount > 0 && <Spinner />}
         </div>
     );
 }

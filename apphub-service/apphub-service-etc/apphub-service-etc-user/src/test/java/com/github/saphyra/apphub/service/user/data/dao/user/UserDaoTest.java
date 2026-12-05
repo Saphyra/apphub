@@ -62,6 +62,7 @@ class UserDaoTest {
         .passwordFailureCount(PASSWORD_FAILURE_COUNT)
         .roles(ROLES)
         .build();
+    private static final Long PUBLISHED_AT_EPOCH = 324L;
 
     @Mock
     private UserRepository userRepository;
@@ -276,7 +277,7 @@ class UserDaoTest {
     void updateMarkedForDeletion_markForDeletion() {
         underTest.updateMarkedForDeletion(USER);
 
-        then(userRepository).should().markForDeletion(USER_ID.toString(), MARKED_FOR_DELETION_AT_EPOCH);
+        then(userRepository).should().markForDeletion(USER_ID.toString(), MARKED_FOR_DELETION_AT_EPOCH, null);
     }
 
     @Test
@@ -388,15 +389,6 @@ class UserDaoTest {
         then(userRepository).should().trySaveCredential(USER_ID.toString(), USERNAME);
         then(userRepository).should().save(any(ProfileEntity.class));
         then(userRepository).should(never()).deleteCredential(any());
-    }
-
-    @Test
-    void getUsersMarkedForDeletion() {
-        given(userRepository.getUserIdsMarkedForDeletion(any(Long.class))).willReturn(List.of(USER_ID.toString()));
-
-        List<UUID> result = underTest.getUsersMarkedForDeletion();
-
-        assertThat(result).containsExactly(USER_ID);
     }
 
     @Test
