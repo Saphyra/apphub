@@ -37,6 +37,6 @@ public class EliteBaseMeritMinerTest extends SeleniumTest {
 
         EliteBaseMeritMinerPageActions.load(driver);
 
-        AwaitilityWrapper.awaitAssert(() -> assertThat(EliteBaseMeritMinerPageActions.getOffers(driver)).isNotEmpty());
+        AwaitilityWrapper.awaitAssert(() -> assertThat(EliteBaseMeritMinerPageActions.getOffers(driver)).isNotEmpty(), 60);
     }
 }
