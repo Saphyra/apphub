@@ -15,7 +15,7 @@ public class SkyXploreDataEventControllerImplTest {
     private GameCleanupService gameCleanupService;
 
     @InjectMocks
-    private SkyXploreDataEventControllerImpl underTest;
+    private SkyXploreDataScheduler underTest;
 
     @Test
     public void deleteGames() {

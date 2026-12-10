@@ -70,13 +70,6 @@ public class SkyXploreGameControllerImplTest {
     }
 
     @Test
-    public void cleanUpExpiredGames() {
-        underTest.cleanUpExpiredGames();
-
-        verify(expiredGameCleanupService).cleanUp();
-    }
-
-    @Test
     public void exitGame() {
         given(accessToken.getUserId()).willReturn(USER_ID);
 

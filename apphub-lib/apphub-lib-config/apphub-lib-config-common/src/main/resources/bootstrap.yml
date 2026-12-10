@@ -51,15 +51,6 @@ feign:
         connectTimeout: 5000
         readTimeout: 30000
 
-event:
-  processor:
-    heartbeat:
-      interval: 60000
-    registration:
-      failure:
-        delay:
-          milliseconds: 5000
-
 aws:
   dynamoDb:
     maxBatchRetryCount: 10
@@ -80,7 +71,6 @@ baseUrls: # Base urls used for RestClients
   adminPanel: http://${serviceHosts.adminPanel}
   user: http://${serviceHosts.user}
   authorization: http://${serviceHosts.authorization}
-  eventGateway: http://${serviceHosts.eventGateway}
   mainGateway: http://${serviceHosts.mainGateway}
   storage: http://${serviceHosts.storage}
   skyxploreData: http://${serviceHosts.skyxploreData}
@@ -114,6 +104,16 @@ endpoint:
       authorization:
         pattern: /api/authorization/**
         method: POST
+
+interval:
+  monitoring:
+    reportMemoryStatus: "* * * * * ?" #Every second
+    reportInMemoryDaoStatus: "* * * * * ?" #Every second
+    sendCollectedMetrics: "*/5 * * * * ?" #Every 5 seconds
+  webSocket:
+    pingRequest: 1000
+    connectionCleanup: 3000
+
 logging:
   level:
     root: info

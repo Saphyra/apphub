@@ -34,11 +34,6 @@ public class SkyXploreGameControllerImpl implements SkyXploreGameController {
     }
 
     @Override
-    public void cleanUpExpiredGames() {
-        expiredGameCleanupService.cleanUp();
-    }
-
-    @Override
     public void exitGame(AccessToken accessToken) {
         log.info("{} wants to leave the game.", accessToken.getUserId());
         exitFromGameService.exitFromGame(accessToken.getUserId());

@@ -6,6 +6,7 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.config.CommonSky
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import static java.util.Objects.nonNull;
@@ -18,6 +19,7 @@ class ExpiredGameCleanupService {
     private final DateTimeUtil dateTimeUtil;
     private final CommonSkyXploreConfiguration configuration;
 
+    @Scheduled(fixedRateString = "${game.cleanup.interval}")
     void cleanUp() {
         log.info("Cleaning up expired games...");
         gameDao.getAll()

@@ -12,12 +12,10 @@ import static com.github.saphyra.apphub.integration.framework.Constants.ENVIRONM
 import static com.github.saphyra.apphub.integration.framework.Constants.ENVIRONMENT_PRODUCTION;
 
 public class ServiceConstants {
-    public static final String SERVICE_NAME_EVENT_GATEWAY = "event-gateway";
     public static final String SERVICE_NAME_ADMIN_PANEL = "admin-panel";
     public static final String SERVICE_NAME_MAIN_GATEWAY = "main-gateway";
     public static final String SERVICE_NAME_MODULES = "modules";
     public static final String SERVICE_NAME_NOTEBOOK = "notebook";
-    public static final String SERVICE_NAME_SCHEDULER = "scheduler";
     public static final String SERVICE_NAME_SKYXPLORE_DATA = "skyxplore-data";
     public static final String SERVICE_NAME_SKYXPLORE_GAME = "skyxplore-game";
     public static final String SERVICE_NAME_SKYXPLORE_LOBBY = "skyxplore-lobby";
@@ -34,12 +32,10 @@ public class ServiceConstants {
     public static final String SERVICE_NAME_TASK_MANAGER = "task-manager";
 
     public static final List<String> LOCAL_SERVICES = ImmutableList.of(
-        SERVICE_NAME_EVENT_GATEWAY,
         SERVICE_NAME_ADMIN_PANEL,
         SERVICE_NAME_MAIN_GATEWAY,
         SERVICE_NAME_MODULES,
         SERVICE_NAME_NOTEBOOK,
-        SERVICE_NAME_SCHEDULER,
         SERVICE_NAME_SKYXPLORE_DATA,
         SERVICE_NAME_SKYXPLORE_GAME,
         SERVICE_NAME_SKYXPLORE_LOBBY,
@@ -58,12 +54,10 @@ public class ServiceConstants {
     public static final List<String> MINIKUBE_SERVICES = LOCAL_SERVICES;
 
     public static final List<String> PRODUCTION_SERVICES = ImmutableList.of(
-        SERVICE_NAME_EVENT_GATEWAY,
         SERVICE_NAME_ADMIN_PANEL,
         SERVICE_NAME_MAIN_GATEWAY,
         SERVICE_NAME_MODULES,
         SERVICE_NAME_NOTEBOOK,
-        SERVICE_NAME_SCHEDULER,
         SERVICE_NAME_USER,
         SERVICE_NAME_CALENDAR,
         SERVICE_NAME_STORAGE,

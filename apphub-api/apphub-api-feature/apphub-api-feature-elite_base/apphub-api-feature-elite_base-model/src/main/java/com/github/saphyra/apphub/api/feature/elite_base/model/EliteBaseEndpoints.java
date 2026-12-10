@@ -1,12 +1,6 @@
 package com.github.saphyra.apphub.api.feature.elite_base.model;
 
 public class EliteBaseEndpoints {
-    //Events
-    public static final String EVENT_PROCESS_MESSAGES = "/event/elite-base/messages/process";
-    public static final String EVENT_RESET_UNHANDLED_MESSAGES = "/event/elite-base/messages/unhandled/reset";
-    public static final String EVENT_DELETE_EXPIRED_MESSAGES = "/event/elite-base/messages/delete-expired";
-    public static final String EVENT_MIGRATION_ELITE_BASE_RESET_MESSAGE_STATUS_ERROR = "/event/elite-base/migration/message/status/error/reset";
-
     //Etc
     public static final String ELITE_BASE_STAR_SYSTEMS_SEARCH = "/api/elite-base/star-systems/search";
     public static final String ELITE_BASE_GET_POWERS = "/api/elite-base/powers";

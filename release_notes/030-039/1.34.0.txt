@@ -3,6 +3,10 @@
 ===BUGFIXES===
 
 ===PLATFORM CHANGES===
+    Delete event gateway
+    Delete scheduler
+    Delete feature migration tasks
+    Every service is responsible for its own scheduling
 
 ===TECHNICAL DEBTS===
 

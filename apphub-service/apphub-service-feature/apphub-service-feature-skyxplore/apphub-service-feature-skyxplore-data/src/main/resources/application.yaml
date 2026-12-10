@@ -13,6 +13,7 @@ setting:
 
 game:
   deletion:
+    interval: 60000
     expirationMinutes: 10
   load:
     itemsPerPage: 1000

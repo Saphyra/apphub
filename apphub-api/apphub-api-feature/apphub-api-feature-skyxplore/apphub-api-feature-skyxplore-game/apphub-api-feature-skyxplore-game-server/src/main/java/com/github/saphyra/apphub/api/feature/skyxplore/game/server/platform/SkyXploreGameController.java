@@ -1,11 +1,10 @@
 package com.github.saphyra.apphub.api.feature.skyxplore.game.server.platform;
 
+import com.github.saphyra.apphub.api.feature.skyxplore.SkyXploreGameEndpoints;
 import com.github.saphyra.apphub.lib.common_domain.AccessToken;
 import com.github.saphyra.apphub.lib.common_domain.Constants;
 import com.github.saphyra.apphub.lib.common_domain.OneParamRequest;
 import com.github.saphyra.apphub.lib.common_domain.OneParamResponse;
-import com.github.saphyra.apphub.api.feature.skyxplore.GenericSkyXploreEndpoints;
-import com.github.saphyra.apphub.api.feature.skyxplore.SkyXploreGameEndpoints;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,12 +20,6 @@ public interface SkyXploreGameController {
      */
     @GetMapping(SkyXploreGameEndpoints.SKYXPLORE_GET_GAME_ID_OF_USER)
     OneParamResponse<UUID> getGameId(@RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);
-
-    /**
-     * If the game is abandoned by the users, it will be shut down and removed from the memory eventually
-     */
-    @PostMapping(GenericSkyXploreEndpoints.EVENT_SKYXPLORE_GAME_CLEANUP)
-    void cleanUpExpiredGames();
 
     @DeleteMapping(SkyXploreGameEndpoints.SKYXPLORE_EXIT_GAME)
     void exitGame(@RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);

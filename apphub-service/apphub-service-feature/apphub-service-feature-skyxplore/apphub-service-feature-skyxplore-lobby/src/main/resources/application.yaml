@@ -3,6 +3,7 @@ spring:
     name: skyxplore-lobby
 
 lobby:
+  lobbyCleanupInterval: 300000
   expirationMinutes: 10
   invitation:
     floodingLimitSeconds: 10
