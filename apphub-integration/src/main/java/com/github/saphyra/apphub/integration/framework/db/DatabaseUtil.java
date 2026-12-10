@@ -94,7 +94,7 @@ public class DatabaseUtil {
     }
 
     public static boolean materialTraderExists() {
-        String sql = "SELECT count(*) FROM elite_base.station_service WHERE service='MATERIAL_TRADER' limit 1";
+        String sql = "SELECT count(*) FROM elite_base.station_service_v2 WHERE service='MATERIAL_TRADER' limit 1";
 
         try {
             return query(

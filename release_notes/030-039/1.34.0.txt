@@ -17,4 +17,5 @@
         Backup Database
         Restart ApphubCI
     Post deployment
+        Drop schema event_gateway
         Backup Database

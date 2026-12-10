@@ -2,7 +2,6 @@ package com.github.saphyra.apphub.service.feature.elite_base.processor.service.n
 
 import com.github.saphyra.apphub.api.feature.elite_base.model.MaterialType;
 import com.github.saphyra.apphub.api.feature.elite_base.model.material_trader.NearestMaterialTraderResponse;
-import com.github.saphyra.apphub.lib.common_util.LazyLoadedField;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.common.BufferSynchronizationService;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.EconomyEnum;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.body.Body;
@@ -28,7 +27,6 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -107,8 +105,6 @@ class NearestMaterialTraderServiceTest {
             .stationName(STATION_NAME)
             .bodyId(BODY_ID)
             .economy(EconomyEnum.INDUSTRIAL)
-            .services(LazyLoadedField.loaded(List.of(StationServiceEnum.MATERIAL_TRADER)))
-            .economies(LazyLoadedField.loaded(Collections.emptyList()))
             .build();
         stationDao.save(station);
         saveStationService(station.getId(), StationServiceEnum.MATERIAL_TRADER);
@@ -150,8 +146,6 @@ class NearestMaterialTraderServiceTest {
             .stationName(STATION_NAME)
             .bodyId(BODY_ID)
             .economy(EconomyEnum.INDUSTRIAL)
-            .services(LazyLoadedField.loaded(List.of(StationServiceEnum.MATERIAL_TRADER)))
-            .economies(LazyLoadedField.loaded(Collections.emptyList()))
             .build();
         stationDao.save(station);
         saveStationService(station.getId(), StationServiceEnum.MATERIAL_TRADER);
@@ -193,9 +187,7 @@ class NearestMaterialTraderServiceTest {
             .stationName(STATION_NAME)
             .bodyId(BODY_ID)
             .economy(EconomyEnum.INDUSTRIAL)
-            .services(LazyLoadedField.loaded(List.of(StationServiceEnum.MATERIAL_TRADER)))
             .economy(EconomyEnum.INDUSTRIAL)
-            .economies(LazyLoadedField.loaded(Collections.emptyList()))
             .build();
         stationDao.save(station);
         saveStationService(station.getId(), StationServiceEnum.MATERIAL_TRADER);
@@ -243,9 +235,7 @@ class NearestMaterialTraderServiceTest {
             .stationName(STATION_NAME)
             .bodyId(BODY_ID)
             .economy(EconomyEnum.INDUSTRIAL)
-            .services(LazyLoadedField.loaded(List.of(StationServiceEnum.MATERIAL_TRADER)))
             .economy(EconomyEnum.INDUSTRIAL)
-            .economies(LazyLoadedField.loaded(Collections.emptyList()))
             .build();
         stationDao.save(station);
         saveStationService(station.getId(), StationServiceEnum.MATERIAL_TRADER);
