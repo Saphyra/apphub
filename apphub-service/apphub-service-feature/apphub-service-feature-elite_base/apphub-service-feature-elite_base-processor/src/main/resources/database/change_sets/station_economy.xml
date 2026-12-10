@@ -22,4 +22,12 @@
             <column name="station_id"/>
         </createIndex>
     </changeSet>
+
+    <changeSet id="drop-table-station_economy" author="Saphyra">
+        <preConditions>
+            <tableExists tableName="station_economy" schemaName="elite_base"/>
+        </preConditions>
+
+        <dropTable schemaName="elite_base" tableName="station_economy"/>
+    </changeSet>
 </databaseChangeLog>

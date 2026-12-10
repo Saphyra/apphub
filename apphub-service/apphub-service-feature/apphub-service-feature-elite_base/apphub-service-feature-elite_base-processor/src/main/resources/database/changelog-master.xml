@@ -19,7 +19,6 @@
     <include file="database/change_sets/star_system.xml"/>
     <include file="database/change_sets/body-v3.xml"/>
     <include file="database/change_sets/minor_faction.xml"/>
-    <include file="database/change_sets/station.xml"/>
     <include file="database/change_sets/station-v2.xml"/>
     <include file="database/change_sets/station_economy.xml"/>
     <include file="database/change_sets/station_economy-v2.xml"/>
@@ -31,7 +30,6 @@
     <include file="database/change_sets/commodity_average_price.xml"/>
     <include file="database/change_sets/last_update-v2.xml"/>
     <include file="database/change_sets/body_data-v2.xml"/>
-    <include file="database/change_sets/body_ring.xml"/>
     <include file="database/change_sets/body_ring-v2.xml"/>
     <include file="database/change_sets/body_material.xml"/>
     <include file="database/change_sets/body_material-v2.xml"/>
@@ -40,19 +38,14 @@
     <include file="database/change_sets/star_system_power_mapping-v2.xml"/>
     <include file="database/change_sets/minor_faction_state-v2.xml"/>
     <include file="database/change_sets/minor_faction_conflict-v2.xml"/>
-    <include file="database/change_sets/conflicting_minor_faction.xml"/>
     <include file="database/change_sets/conflicting_minor_faction-v2.xml"/>
     <include file="database/change_sets/star_system_data.xml"/>
     <include file="database/change_sets/material_trader_override.xml"/>
     <include file="database/change_sets/powerplay_conflict.xml"/>
     <include file="database/change_sets/powerplay_conflict-v2.xml"/>
     <include file="database/change_sets/item_type.xml"/>
-    <include file="database/change_sets/item_commodity.xml"/>
     <include file="database/change_sets/item_commodity-v2.xml"/>
-    <include file="database/change_sets/item_fc_material.xml"/>
     <include file="database/change_sets/item_fc_material-v2.xml"/>
-    <include file="database/change_sets/item_equipment.xml"/>
     <include file="database/change_sets/item_equipment-v2.xml"/>
-    <include file="database/change_sets/item_spaceship.xml"/>
     <include file="database/change_sets/item_spaceship-v2.xml"/>
 </databaseChangeLog>
