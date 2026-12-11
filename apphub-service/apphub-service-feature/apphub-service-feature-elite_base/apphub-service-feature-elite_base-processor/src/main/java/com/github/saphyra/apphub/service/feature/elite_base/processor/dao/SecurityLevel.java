@@ -13,6 +13,9 @@ public enum SecurityLevel {
     LOW("$SYSTEM_SECURITY_low;"),
     MEDIUM("$SYSTEM_SECURITY_medium;"),
     HIGH("$SYSTEM_SECURITY_high;"),
+    LOW_CRIMINAL("$GALAXY_MAP_SECURITY_low_criminal;"),
+    MEDIUM_CRIMINAL("$GALAXY_MAP_SECURITY_medium_criminal;"),
+    HIGH_CRIMINAL("$GALAXY_MAP_SECURITY_high_criminal;"),
     ;
 
     @Getter
