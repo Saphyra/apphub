@@ -29,6 +29,7 @@
     <include file="database/change_sets/fleet_carrier-v2.xml"/>
     <include file="database/change_sets/commodity_average_price.xml"/>
     <include file="database/change_sets/last_update-v2.xml"/>
+    <include file="database/change_sets/last_update-v3.xml"/>
     <include file="database/change_sets/body_data-v2.xml"/>
     <include file="database/change_sets/body_ring-v2.xml"/>
     <include file="database/change_sets/body_material.xml"/>

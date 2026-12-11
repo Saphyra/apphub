@@ -11,6 +11,9 @@
 ===TECHNICAL DEBTS===
 
 ===ETC===
+    EliteBase
+        Subpartitioned LastUpdate partitions
+        FK for LastUpdate partitions
 
 ===Manual Release Steps===
     Pre deployment

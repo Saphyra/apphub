@@ -10,6 +10,7 @@ import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.last_u
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.last_update.LastUpdateDao;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.last_update.LastUpdateFactory;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.message_processing.structure.commodity.EdCommodity;
+import com.github.saphyra.apphub.service.feature.elite_base.processor.message_processing.util.ObjectTypeUtil;
 import com.google.common.util.concurrent.Striped;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
@@ -113,7 +114,7 @@ public class CommoditySaver {
                 List<String> commodityNames = commodities.stream()
                     .map(CommodityData::getName)
                     .toList();
-                itemTypeDao.saveAll(type, commodityNames);
+                itemTypeDao.saveAll(ObjectTypeUtil.getItemType(type), commodityNames);
             }
 
             tradingDaoSupport.deleteAll(type, deletedCommodities);

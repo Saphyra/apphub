@@ -4,9 +4,9 @@ import com.github.saphyra.apphub.api.feature.elite_base.model.commodity_trading.
 import com.github.saphyra.apphub.api.feature.elite_base.model.commodity_trading.CommodityTradingResponse;
 import com.github.saphyra.apphub.lib.common_domain.AccessToken;
 import com.github.saphyra.apphub.lib.monitoring.instrument.MonitoringInstruments;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.ObjectType;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.trading.commodity.avg_price.CommodityAveragePrice;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.trading.commodity.avg_price.CommodityAveragePriceDao;
+import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.type.ItemType;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.type.ItemTypeDao;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -63,7 +63,7 @@ class CommodityTradingControllerImplTest {
 
     @Test
     void getCommodities() {
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         assertThat(underTest.getCommodities(accessToken)).containsExactly(COMMODITY_NAME);
     }
