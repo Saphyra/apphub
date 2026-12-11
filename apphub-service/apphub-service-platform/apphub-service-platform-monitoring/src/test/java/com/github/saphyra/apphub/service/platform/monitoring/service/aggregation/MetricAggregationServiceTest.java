@@ -43,7 +43,10 @@ class MetricAggregationServiceTest {
     private MetricDataDaoSelector metricDataDaoSelector;
 
     @Mock
-    private MetricDataDao metricDataDao;
+    private MetricDataDao sourceMetricDataDao;
+
+    @Mock
+    private MetricDataDao targetMetricDataDao;
 
     @Spy
     private final ExecutorServiceBean executorServiceBean = ExecutorServiceBeeaTestUtils.create(mock(ErrorReporterService.class));
@@ -80,23 +83,24 @@ class MetricAggregationServiceTest {
 
     @Test
     void aggregate() {
-        given(metricDataDao.findOldest(MetricDataType.SECOND)).willReturn(Optional.of(oldestMetricData));
+        given(sourceMetricDataDao.findOldest(MetricDataType.SECOND)).willReturn(Optional.of(oldestMetricData));
         given(oldestMetricData.getTimestamp()).willReturn(OLDEST_TIMESTAMP);
         given(dataProvider.getExpirationTime()).willReturn(CURRENT_TIME);
         given(dataProvider.step(CURRENT_TIME)).willReturn(OLDEST_TIMESTAMP);
         given(dataProvider.step(OLDEST_TIMESTAMP)).willReturn(OLDEST_TIMESTAMP.minusSeconds(1));
-        given(metricDataDao.getByTypeBetween(MetricDataType.SECOND, OLDEST_TIMESTAMP, CURRENT_TIME)).willReturn(List.of(toAggregate));
+        given(sourceMetricDataDao.getByTypeBetween(MetricDataType.SECOND, OLDEST_TIMESTAMP, CURRENT_TIME)).willReturn(List.of(toAggregate));
         given(toAggregate.getMetricId()).willReturn(METRIC_ID);
         given(toAggregate.getService()).willReturn(SERVICE);
         Map<String, Double> properties = Map.of(KEY, VALUE);
         given(metricPropertyAggregator.aggregateProperties(METRIC_ID, List.of(toAggregate))).willReturn(properties);
         given(dataProvider.getResultType()).willReturn(MetricDataType.MINUTE);
         given(metricDataFactory.create(METRIC_ID, SERVICE, CURRENT_TIME, MetricDataType.MINUTE, properties)).willReturn(aggregated);
-        given(metricDataDaoSelector.selectDao(MetricDataType.SECOND)).willReturn(metricDataDao);
+        given(metricDataDaoSelector.selectDao(MetricDataType.SECOND)).willReturn(sourceMetricDataDao);
+        given(metricDataDaoSelector.selectDao(MetricDataType.MINUTE)).willReturn(targetMetricDataDao);
 
         underTest.aggregate(MetricDataType.SECOND);
 
-        then(metricDataDao).should().save(aggregated);
-        then(metricDataDao).should().deleteAll(List.of(toAggregate));
+        then(targetMetricDataDao).should().save(aggregated);
+        then(sourceMetricDataDao).should().deleteAll(List.of(toAggregate));
     }
 }
