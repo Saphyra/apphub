@@ -49,6 +49,7 @@ public enum StationServiceEnum {
     COLONISATION_CONTRIBUTION("colonisationcontribution"),
     REFINERY("refinery"),
     INITIATIVES("initiatives"),
+    UNDERWORLD_CONTACT("UnderworldContact"),
     ;
 
     private final List<String> value;
