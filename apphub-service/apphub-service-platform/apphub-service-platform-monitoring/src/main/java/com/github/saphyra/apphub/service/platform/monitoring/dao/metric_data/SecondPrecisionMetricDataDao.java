@@ -1,6 +1,7 @@
 package com.github.saphyra.apphub.service.platform.monitoring.dao.metric_data;
 
 import com.github.saphyra.apphub.api.platform.monitoring.model.MetricDataType;
+import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 
@@ -16,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 @Component
-//TODO unit test
+@Slf4j
 class SecondPrecisionMetricDataDao implements MetricDataDao {
     private final Map<UUID, MetricData> repository = new ConcurrentHashMap<>();
 
@@ -64,6 +65,8 @@ class SecondPrecisionMetricDataDao implements MetricDataDao {
     @Override
     public void deleteAll(List<MetricData> metricData) {
         metricData.forEach(data -> repository.remove(data.getMetricDataId()));
+
+        log.info("Deleted {} metrics. Second precision repository size: {}", metricData.size(), repository.size());
     }
 
     @Override

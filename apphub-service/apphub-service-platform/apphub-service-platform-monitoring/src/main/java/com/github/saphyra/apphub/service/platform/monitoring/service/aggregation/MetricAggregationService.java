@@ -43,12 +43,14 @@ public class MetricAggregationService {
     }
 
     @Transactional
-    public void aggregate(MetricDataType metricDataType) {
-        MetricAggregationDataProvider dataProvider = aggregationDataProviders.get(metricDataType);
+    public void aggregate(MetricDataType sourcePrecision) {
+        MetricAggregationDataProvider dataProvider = aggregationDataProviders.get(sourcePrecision);
+        MetricDataType targetPrecision = dataProvider.getResultType();
 
-        MetricDataDao metricDataDao = metricDataDaoSelector.selectDao(metricDataType);
+        MetricDataDao sourceMetricDataDao = metricDataDaoSelector.selectDao(sourcePrecision);
+        MetricDataDao targetMetricDataDao = metricDataDaoSelector.selectDao(targetPrecision);
 
-        LocalDateTime oldestRecordTimestamp = metricDataDao.findOldest(metricDataType)
+        LocalDateTime oldestRecordTimestamp = sourceMetricDataDao.findOldest(sourcePrecision)
             .map(metricData -> {
                 log.info("Oldest record: {}", metricData);
                 return metricData;
@@ -59,32 +61,32 @@ public class MetricAggregationService {
         LocalDateTime expirationStart = dataProvider.step(expirationEnd);
         while (expirationEnd.isAfter(oldestRecordTimestamp)) {
             //Map<<MetricId, Service>, List<MetricDataToAggregate>>
-            Map<BiWrapper<UUID, String>, List<MetricData>> metrics = metricDataDao.getByTypeBetween(metricDataType, expirationStart, expirationEnd)
+            Map<BiWrapper<UUID, String>, List<MetricData>> metrics = sourceMetricDataDao.getByTypeBetween(sourcePrecision, expirationStart, expirationEnd)
                 .stream()
                 .collect(Collectors.groupingBy(metricData -> new BiWrapper<>(metricData.getMetricId(), metricData.getService())));
 
-            log.info("Aggregating {} metric of type {} between {} and {}", metrics.size(), metricDataType, expirationStart, expirationEnd);
+            log.info("Aggregating {} metric of type {} between {} and {}", metrics.size(), sourcePrecision, expirationStart, expirationEnd);
 
             LocalDateTime timestamp = expirationEnd;
             executorServiceBean.processCollectionWithWait(
                 metrics.entrySet(),
-                entry -> aggregate(metricDataDao, dataProvider, timestamp, entry.getKey().getEntity1(), entry.getKey().getEntity2(), entry.getValue())
+                entry -> aggregate(sourceMetricDataDao, targetMetricDataDao, dataProvider, timestamp, entry.getKey().getEntity1(), entry.getKey().getEntity2(), entry.getValue())
             );
 
             expirationEnd = expirationStart;
             expirationStart = dataProvider.step(expirationStart);
         }
 
-        log.info("{} aggregation finished. Oldest record timestamp: {}, expirationStart: {}, expirationEnd: {}", metricDataType, oldestRecordTimestamp, expirationStart, expirationEnd);
+        log.info("{} aggregation finished. Oldest record timestamp: {}, expirationStart: {}, expirationEnd: {}", sourcePrecision, oldestRecordTimestamp, expirationStart, expirationEnd);
     }
 
-    private Void aggregate(MetricDataDao metricDataDao, MetricAggregationDataProvider dataProvider, LocalDateTime timestamp, UUID metricId, String service, List<MetricData> metrics) {
+    private Void aggregate(MetricDataDao sourceMetricDataDao, MetricDataDao targetMetricDataDao, MetricAggregationDataProvider dataProvider, LocalDateTime timestamp, UUID metricId, String service, List<MetricData> metrics) {
         log.info("Aggregating {} metric of type {} for metricId {} and service {} to timestamp: {}", metrics.size(), dataProvider.getType(), metricId, service, timestamp);
         Map<String, Double> aggregatedProperties = metricPropertyAggregator.aggregateProperties(metricId, metrics);
         MetricData aggregated = metricDataFactory.create(metricId, service, timestamp, dataProvider.getResultType(), aggregatedProperties);
 
-        metricDataDao.save(aggregated);
-        metricDataDao.deleteAll(metrics);
+        targetMetricDataDao.save(aggregated);
+        sourceMetricDataDao.deleteAll(metrics);
 
         return null;
     }
