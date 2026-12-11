@@ -1,0 +1,24 @@
+===FEATURES===
+
+===BUGFIXES===
+
+===PLATFORM CHANGES===
+    Delete event gateway
+    Delete scheduler
+    Delete feature migration tasks
+    Every service is responsible for its own scheduling
+
+===TECHNICAL DEBTS===
+
+===ETC===
+    EliteBase
+        Subpartitioned LastUpdate partitions
+        FK for LastUpdate partitions
+
+===Manual Release Steps===
+    Pre deployment
+        Backup Database
+        Restart ApphubCI
+    Post deployment
+        Drop schema event_gateway
+        Backup Database

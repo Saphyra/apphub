@@ -9,6 +9,7 @@ import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.t
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.last_update.LastUpdate;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.last_update.LastUpdateDao;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.last_update.LastUpdateFactory;
+import com.github.saphyra.apphub.service.feature.elite_base.processor.message_processing.util.ObjectTypeUtil;
 import com.google.common.util.concurrent.Striped;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -82,7 +83,7 @@ public class LoadoutSaver {
                 .filter(loadout -> !lowercaseItems.contains(loadout.getItemName()))
                 .toList();
 
-            itemTypeDao.saveAll(type, lowercaseItems);
+            itemTypeDao.saveAll(ObjectTypeUtil.getItemType(type), lowercaseItems);
 
             loadoutDaoSupport.deleteAll(type, deletedItems);
             loadoutDaoSupport.saveAll(type, newItems);

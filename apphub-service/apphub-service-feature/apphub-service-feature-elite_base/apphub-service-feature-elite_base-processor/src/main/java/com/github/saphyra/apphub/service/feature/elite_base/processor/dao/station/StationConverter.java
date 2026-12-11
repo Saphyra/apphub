@@ -1,11 +1,7 @@
 package com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station;
 
-import com.github.saphyra.apphub.lib.common_util.LazyLoadedField;
 import com.github.saphyra.apphub.lib.common_util.converter.ConverterBase;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station.station_economy.StationEconomyDao;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station.station_service.StationService;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station.station_service.StationServiceDao;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -15,8 +11,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 class StationConverter extends ConverterBase<StationEntity, Station> {
     private final UuidConverter uuidConverter;
-    private final StationEconomyDao stationEconomyDao;
-    private final StationServiceDao stationServiceDao;
 
     @Override
     protected StationEntity processDomainConversion(Station domain) {
@@ -46,8 +40,6 @@ class StationConverter extends ConverterBase<StationEntity, Station> {
             .marketId(entity.getMarketId())
             .allegiance(entity.getAllegiance())
             .economy(entity.getEconomy())
-            .services(new LazyLoadedField<>(() -> stationServiceDao.getByStationId(stationId).stream().map(StationService::getService).toList()))
-            .economies(new LazyLoadedField<>(() -> stationEconomyDao.getByStationId(stationId)))
             .controllingFactionId(uuidConverter.convertEntity(entity.getControllingFactionId()))
             .build();
     }

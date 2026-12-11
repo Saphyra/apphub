@@ -5,27 +5,29 @@ import com.github.saphyra.apphub.api.feature.elite_base.model.commodity_trading.
 import com.github.saphyra.apphub.lib.common_util.DateTimeConverter;
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
-import com.github.saphyra.apphub.lib.sql_builder.condition.BetweenCondition;
+import com.github.saphyra.apphub.lib.sql_builder.SqlBuilder;
 import com.github.saphyra.apphub.lib.sql_builder.column.Column;
-import com.github.saphyra.apphub.lib.sql_builder.operation.Equation;
 import com.github.saphyra.apphub.lib.sql_builder.column.NamedColumn;
-import com.github.saphyra.apphub.lib.sql_builder.value.NumberValue;
-import com.github.saphyra.apphub.lib.sql_builder.operation.Operation;
+import com.github.saphyra.apphub.lib.sql_builder.column.QualifiedColumn;
+import com.github.saphyra.apphub.lib.sql_builder.condition.BetweenCondition;
+import com.github.saphyra.apphub.lib.sql_builder.condition.InCondition;
 import com.github.saphyra.apphub.lib.sql_builder.condition.OperationCondition;
 import com.github.saphyra.apphub.lib.sql_builder.core.DefaultSegmentProvider;
 import com.github.saphyra.apphub.lib.sql_builder.keyword.OrderType;
 import com.github.saphyra.apphub.lib.sql_builder.keyword.PowerSegment;
-import com.github.saphyra.apphub.lib.sql_builder.column.QualifiedColumn;
-import com.github.saphyra.apphub.lib.sql_builder.table.QualifiedTable;
-import com.github.saphyra.apphub.lib.sql_builder.query.SelectQuery;
-import com.github.saphyra.apphub.lib.sql_builder.SqlBuilder;
+import com.github.saphyra.apphub.lib.sql_builder.operation.Equation;
+import com.github.saphyra.apphub.lib.sql_builder.operation.Operation;
 import com.github.saphyra.apphub.lib.sql_builder.operation.SquareRootSegment;
 import com.github.saphyra.apphub.lib.sql_builder.operation.SubtractSegment;
 import com.github.saphyra.apphub.lib.sql_builder.operation.SumSegment;
+import com.github.saphyra.apphub.lib.sql_builder.query.SelectQuery;
+import com.github.saphyra.apphub.lib.sql_builder.table.QualifiedTable;
+import com.github.saphyra.apphub.lib.sql_builder.value.ListValue;
+import com.github.saphyra.apphub.lib.sql_builder.value.NumberValue;
 import com.github.saphyra.apphub.lib.sql_builder.value.WrappedValue;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.common.EliteBaseProcessorProperties;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.ItemLocationType;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.ObjectType;
+import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.ItemLocationType;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.star_system.StarSystem;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.service.commodity_trading.offer.Offer;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.util.ConversionUtils;
@@ -48,18 +50,18 @@ import static com.github.saphyra.apphub.service.feature.elite_base.processor.com
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_ITEM_NAME;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_LAST_UPDATE;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_LOCATION_TYPE;
+import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_OBJECT_TYPE;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_SELL_PRICE;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_STAR_NAME;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_STAR_SYSTEM_ID;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_STATION_ID;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_STOCK;
-import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_OBJECT_TYPE;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_X_POS;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_Y_POS;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_Z_POS;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.SCHEMA;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.TABLE_ITEM_COMMODITY_V2;
-import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.TABLE_LAST_UPDATE_V2;
+import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.TABLE_LAST_UPDATE_V3;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.TABLE_STAR_SYSTEM;
 
 @Slf4j
@@ -157,7 +159,7 @@ abstract class OfferDaoBase implements OfferDao {
             ))
             .and()
             .condition(new OperationCondition(
-                new QualifiedColumn(TABLE_LAST_UPDATE_V2, COLUMN_LAST_UPDATE),
+                new QualifiedColumn(TABLE_LAST_UPDATE_V3, COLUMN_LAST_UPDATE),
                 Operation.GREATER_OR_EQUAL,
                 new WrappedValue(dateTimeConverter.convertDomain(dateTimeUtil.getCurrentDateTime().minus(maxAge)))
             ))
@@ -171,14 +173,14 @@ abstract class OfferDaoBase implements OfferDao {
 
     private void addJoins(SelectQuery query) {
         query.innerJoin(
-            new QualifiedTable(SCHEMA, TABLE_LAST_UPDATE_V2),
+            new QualifiedTable(SCHEMA, TABLE_LAST_UPDATE_V3),
             new Equation(
                 new DefaultSegmentProvider("COALESCE(%s.%s, %s.%s)".formatted(TABLE_ITEM_COMMODITY_V2, COLUMN_FLEET_CARRIER_ID, TABLE_ITEM_COMMODITY_V2, COLUMN_STATION_ID)),
-                new QualifiedColumn(TABLE_LAST_UPDATE_V2, COLUMN_EXTERNAL_REFERENCE)
+                new QualifiedColumn(TABLE_LAST_UPDATE_V3, COLUMN_EXTERNAL_REFERENCE)
             ),
-            new Equation(
-                new QualifiedColumn(TABLE_LAST_UPDATE_V2, COLUMN_OBJECT_TYPE),
-                new WrappedValue(ObjectType.COMMODITY.name())
+            new InCondition(
+                new QualifiedColumn(TABLE_LAST_UPDATE_V3, COLUMN_OBJECT_TYPE),
+                new ListValue(List.of(ObjectType.STATION_COMMODITY.name(), ObjectType.FC_COMMODITY.name()))
             )
         );
         query.innerJoin(
@@ -210,7 +212,7 @@ abstract class OfferDaoBase implements OfferDao {
             COLUMN_LOCATION_TYPE
         ));
 
-        query.column(new QualifiedColumn(TABLE_LAST_UPDATE_V2, COLUMN_LAST_UPDATE));
+        query.column(new QualifiedColumn(TABLE_LAST_UPDATE_V3, COLUMN_LAST_UPDATE));
         query.column(new QualifiedColumn(TABLE_STAR_SYSTEM, COLUMN_STAR_NAME));
         query.column(new NamedColumn(
             new SquareRootSegment(

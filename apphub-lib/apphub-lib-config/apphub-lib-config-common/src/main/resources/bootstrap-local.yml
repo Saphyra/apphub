@@ -9,7 +9,6 @@ postgreSqlHost: localhost
 serviceHosts:
   frontend: localhost:3000
   adminPanel: localhost:8089
-  eventGateway: localhost:8081
   skyxploreData: localhost:8091
   skyxploreGame: localhost:8095
   skyxploreLobby: localhost:8093

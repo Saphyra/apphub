@@ -6,11 +6,11 @@ import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.lib.monitoring.instrument.MonitoringInstruments;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.common.MessageProcessingDelayedException;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.common.PerformanceReportingKey;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.ObjectType;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.star_system.StarSystem;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.message_processing.saver.LoadoutSaver;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.message_processing.saver.StarSystemSaver;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.message_processing.structure.outfitting.OutfittingMessage;
+import com.github.saphyra.apphub.service.feature.elite_base.processor.message_processing.util.ObjectTypeUtil;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.message_processing.util.StationSaveResult;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.message_processing.util.StationSaverUtil;
 import lombok.RequiredArgsConstructor;
@@ -63,7 +63,7 @@ class OutfittingMessageProcessor implements MessageProcessor {
         monitoringInstruments.wrap(
             () -> loadoutSaver.save(
                 outfittingMessage.getTimestamp(),
-                ObjectType.EQUIPMENT,
+                ObjectTypeUtil.getEquipmentObjectType(saveResult.getLocationType()),
                 saveResult.getLocationType(),
                 saveResult.getExternalReference(),
                 outfittingMessage.getMarketId(),

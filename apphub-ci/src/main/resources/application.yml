@@ -28,13 +28,6 @@ liquibase:
 
 services:
   #Crucial platform
-  - name: event-gateway
-    port: 8081
-    location: "./apphub-service/apphub-service-platform/apphub-service-platform-event_gateway/target/application.jar"
-    moduleName: apphub-service-platform-event_gateway
-    group: 0
-    properties:
-      - PSQL_HOST
   - name: admin-panel
     port: 8089
     location: "./apphub-service/apphub-service-etc/apphub-service-etc-admin_panel/target/application.jar"
@@ -59,11 +52,6 @@ services:
     properties:
       - AUTHORIZATION_CERTIFICATE
       - DYNAMO_DB_CONFIGURATION
-  - name: scheduler
-    port: 8082
-    location: "./apphub-service/apphub-service-platform/apphub-service-platform-scheduler/target/application.jar"
-    moduleName: apphub-service-platform-scheduler
-    group: 2
   - name: user
     port: 8085
     location: "./apphub-service/apphub-service-etc/apphub-service-etc-user/target/application.jar"

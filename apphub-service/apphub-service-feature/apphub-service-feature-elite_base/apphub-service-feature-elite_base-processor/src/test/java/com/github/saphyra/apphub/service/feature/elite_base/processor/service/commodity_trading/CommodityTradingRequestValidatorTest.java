@@ -6,7 +6,7 @@ import com.github.saphyra.apphub.api.feature.elite_base.model.commodity_trading.
 import com.github.saphyra.apphub.api.feature.elite_base.model.commodity_trading.OrderCommoditiesBy;
 import com.github.saphyra.apphub.api.feature.elite_base.model.commodity_trading.TradeMode;
 import com.github.saphyra.apphub.lib.common_util.ValidationUtil;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.ObjectType;
+import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.type.ItemType;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.type.ItemTypeDao;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.star_system.star_system_data.Power;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.star_system.star_system_data.PowerplayState;
@@ -68,7 +68,7 @@ class CommodityTradingRequestValidatorTest {
             .itemName("invalid-commodity-name")
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "commodity", String.format(ValidationUtil.MUST_BE_ONE_OF, List.of(COMMODITY_NAME)));
     }
@@ -82,7 +82,7 @@ class CommodityTradingRequestValidatorTest {
             .maxStarSystemDistance(null)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "maxStarSystemDistance", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -97,7 +97,7 @@ class CommodityTradingRequestValidatorTest {
             .maxStationDistance(null)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "maxStationDistance", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -113,7 +113,7 @@ class CommodityTradingRequestValidatorTest {
             .includeUnknownStationDistance(null)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "includeUnknownStationDistance", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -130,7 +130,7 @@ class CommodityTradingRequestValidatorTest {
             .includeUnknownLandingPad(null)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "includeUnknownLandingPad", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -148,7 +148,7 @@ class CommodityTradingRequestValidatorTest {
             .maxTimeSinceLastUpdated(null)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "maxTimeSinceLastUpdated", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -167,7 +167,7 @@ class CommodityTradingRequestValidatorTest {
             .includeSurfaceStations(null)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "includeSurfaceStations", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -187,7 +187,7 @@ class CommodityTradingRequestValidatorTest {
             .includeFleetCarriers(null)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "includeFleetCarriers", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -208,7 +208,7 @@ class CommodityTradingRequestValidatorTest {
             .minPrice(0)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "minPrice", ValidationUtil.TOO_LOW);
     }
@@ -230,7 +230,7 @@ class CommodityTradingRequestValidatorTest {
             .maxPrice(MIN_PRICE - 1)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "maxPrice", ValidationUtil.TOO_LOW);
     }
@@ -254,7 +254,7 @@ class CommodityTradingRequestValidatorTest {
             .orderBy(null)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "orderBy", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -279,7 +279,7 @@ class CommodityTradingRequestValidatorTest {
             .order(null)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "order", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -305,7 +305,7 @@ class CommodityTradingRequestValidatorTest {
             .offset(-1)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "offset", ValidationUtil.TOO_LOW);
     }
@@ -331,7 +331,7 @@ class CommodityTradingRequestValidatorTest {
             .offset(0)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "controllingPowers", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -358,7 +358,7 @@ class CommodityTradingRequestValidatorTest {
             .offset(0)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "controllingPowerRelation", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -386,7 +386,7 @@ class CommodityTradingRequestValidatorTest {
             .offset(0)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "powers", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -415,7 +415,7 @@ class CommodityTradingRequestValidatorTest {
             .offset(0)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "powersRelation", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -445,7 +445,7 @@ class CommodityTradingRequestValidatorTest {
             .offset(0)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "powerplayState", ValidationUtil.INVALID_VALUE);
     }
@@ -476,7 +476,7 @@ class CommodityTradingRequestValidatorTest {
             .offset(0)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         ExceptionValidator.validateInvalidParam(() -> underTest.validate(request), "minTradeAmount", ValidationUtil.MUST_NOT_BE_NULL);
     }
@@ -507,7 +507,7 @@ class CommodityTradingRequestValidatorTest {
             .offset(0)
             .build();
 
-        given(itemTypeDao.getItemNames(ObjectType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
+        given(itemTypeDao.getItemNames(ItemType.TRADING_TYPES)).willReturn(List.of(COMMODITY_NAME));
 
         underTest.validate(request);
     }

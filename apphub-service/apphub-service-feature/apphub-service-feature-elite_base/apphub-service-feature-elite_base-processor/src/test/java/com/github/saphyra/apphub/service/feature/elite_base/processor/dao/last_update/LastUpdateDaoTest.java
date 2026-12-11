@@ -60,11 +60,11 @@ class LastUpdateDaoTest {
     @Test
     void shouldSave_newEntity() {
         given(domain.getExternalReference()).willReturn(EXTERNAL_REFERENCE);
-        given(domain.getType()).willReturn(ObjectType.COMMODITY);
+        given(domain.getType()).willReturn(ObjectType.STATION_COMMODITY);
 
         LastUpdateId id = LastUpdateId.builder()
             .externalReference(EXTERNAL_REFERENCE)
-            .objectType(ObjectType.COMMODITY)
+            .objectType(ObjectType.STATION_COMMODITY)
             .build();
         given(cache.getIfPresent(id)).willReturn(null);
         given(repository.findById(id)).willReturn(Optional.empty());

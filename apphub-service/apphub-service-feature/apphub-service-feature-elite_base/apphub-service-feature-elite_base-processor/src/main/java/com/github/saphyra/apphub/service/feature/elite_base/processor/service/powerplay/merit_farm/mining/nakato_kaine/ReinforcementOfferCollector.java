@@ -67,7 +67,7 @@ class ReinforcementOfferCollector {
                     .commodityName(offer.getItemName())
                     .demand(offer.getDemand())
                     .price(offer.getBuyPrice())
-                    .lastUpdate(lastUpdateDao.findByIdOrDefault(offer.getExternalReference(), ObjectType.COMMODITY).getLastUpdate())
+                    .lastUpdate(lastUpdateDao.findByIdOrDefault(offer.getExternalReference(), ObjectType.STATION_COMMODITY).getLastUpdate())
                     .activityType(PowerplayActivityType.REINFORCEMENT)
                     .build();
             })
