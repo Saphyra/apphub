@@ -1,6 +1,8 @@
 ===FEATURES===
 
 ===BUGFIXES===
+    Monitoring
+        Aggregation did not distinguish Second precision and other daos making it use the wrong one ending up metrics not saved and deleted causing OOM
 
 ===PLATFORM CHANGES===
 
