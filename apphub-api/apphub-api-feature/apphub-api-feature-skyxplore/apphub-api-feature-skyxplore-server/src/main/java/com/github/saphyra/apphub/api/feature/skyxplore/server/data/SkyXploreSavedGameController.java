@@ -1,0 +1,32 @@
+package com.github.saphyra.apphub.api.feature.skyxplore.server.data;
+
+import com.github.saphyra.apphub.api.feature.skyxplore.SkyXploreDataEndpoints;
+import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
+import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameModel;
+import com.github.saphyra.apphub.api.feature.skyxplore.response.SavedGameResponse;
+import com.github.saphyra.apphub.api.feature.skyxplore.response.game.GameViewForLobbyCreation;
+import com.github.saphyra.apphub.lib.common_domain.AccessToken;
+import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
+import com.github.saphyra.apphub.lib.common_domain.Constants;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+
+import java.util.List;
+import java.util.UUID;
+
+public interface SkyXploreSavedGameController {
+    @GetMapping(SkyXploreDataEndpoints.SKYXPLORE_GET_GAMES)
+    List<SavedGameResponse> getSavedGames(@RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);
+
+    @DeleteMapping(SkyXploreDataEndpoints.SKYXPLORE_DELETE_GAME)
+    void deleteGame(@PathVariable("gameId") UUID gameId, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);
+
+    @GetMapping(SkyXploreDataEndpoints.SKYXPLORE_INTERNAL_GET_GAME_FOR_LOBBY_CREATION)
+    GameViewForLobbyCreation getGameForLobbyCreation(@PathVariable("gameId") UUID gameId, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);
+
+    @GetMapping(SkyXploreDataEndpoints.SKYXPLORE_INTERNAL_GET_GAME_MODEL)
+    GameModel getGameModel(@PathVariable("gameId") UUID gameId);
+}

@@ -1,0 +1,7 @@
+TODO delete SkyXplore libs
+TODO delete old SkyXplore API modules
+TODO Look for unused files in common.ws package (WS communication between data and game is removed)
+TODO Check if common.ws has to be split to game and lobby
+TODO drop saved game tables
+TODO Delete SkyXplore Data and Lobby from bootstrap, rename SkyXplore game to SkyXplore
+TODO update API path to /api/skyxplore

@@ -14,6 +14,8 @@
     EliteBase
         Subpartitioned LastUpdate partitions
         FK for LastUpdate partitions
+    SkyXplore
+        Merge the 3 services
 
 ===Manual Release Steps===
     Pre deployment
@@ -22,3 +24,4 @@
     Post deployment
         Drop schema event_gateway
         Backup Database
+        Delete RabbitMQ queues of the old skyxplore services
