@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick.impl;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
@@ -24,7 +23,7 @@ public class ProcessDeletionTickTask implements TickTask {
 
     @Override
     public boolean shouldProcess(Game game) {
-        return game.getTick().get() % 100 == 0;
+        return game.getTick() % 100 == 0;
     }
 
     @Override
@@ -37,10 +36,7 @@ public class ProcessDeletionTickTask implements TickTask {
             .filter(process -> process.getStatus() == ProcessStatus.READY_TO_DELETE)
             .toList();
 
-        processesToRemove.stream()
-            .peek(Process::cleanup)
-            .forEach(process -> game.getProgressDiff()
-                .delete(process.getProcessId(), GameItemType.PROCESS, process.isExisting()));
+        processesToRemove.forEach(Process::cleanup);
         processes.removeAll(processesToRemove);
     }
 }

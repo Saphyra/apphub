@@ -7,7 +7,6 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.priority.Priorities;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.priority.Priority;
@@ -60,9 +59,6 @@ class RestProcessTest {
 
     @Mock
     private Priority priority;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @BeforeEach
     void setUp() {
@@ -120,7 +116,6 @@ class RestProcessTest {
             .willReturn(false)
             .willReturn(false)
             .willReturn(true);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
 
         underTest.work();
@@ -128,18 +123,17 @@ class RestProcessTest {
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
 
-        verify(helper).allocateCitizen(progressDiff, gameData, PROCESS_ID, CITIZEN_ID);
-        verify(helper).increaseMorale(progressDiff, gameData, CITIZEN_ID);
+        verify(helper).allocateCitizen(gameData, PROCESS_ID, CITIZEN_ID);
+        verify(helper).increaseMorale(gameData, CITIZEN_ID);
     }
 
     @Test
     void cleanup() {
         given(applicationContextProxy.getBean(RestProcessHelper.class)).willReturn(helper);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         underTest.cleanup();
 
-        verify(helper).releaseCitizen(progressDiff, gameData, PROCESS_ID);
+        verify(helper).releaseCitizen(gameData, PROCESS_ID);
     }
 
     @Test

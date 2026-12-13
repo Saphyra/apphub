@@ -2,8 +2,8 @@ package com.github.saphyra.apphub.service.feature.skyxplore.data;
 
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.service.feature.skyxplore.config.SkyXploreProperties;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.game.GameDao;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.setting.dao.SettingDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.setting.dao.SettingDao;
 import jakarta.transaction.Transactional;
 import lombok.Builder;
 import lombok.RequiredArgsConstructor;

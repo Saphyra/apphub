@@ -8,7 +8,6 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_request.ProductionRequest;
@@ -50,9 +49,6 @@ class ProductionDispatcherProcessTest {
 
     @Mock
     private ProductionDispatcherProcessHelper helper;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private UuidConverter uuidConverter;
@@ -154,11 +150,8 @@ class ProductionDispatcherProcessTest {
         given(game.getData()).willReturn(gameData);
         given(gameData.getProcesses()).willReturn(processes);
         given(processes.getByExternalReference(PROCESS_ID)).willReturn(List.of(process));
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(gameData.getProductionRequests()).willReturn(productionRequests);
-        given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
         given(productionRequests.findById(PRODUCTION_REQUEST_ID)).willReturn(Optional.of(productionRequest));
-        given(productionRequest.isExisting()).willReturn(true);
 
         underTest.cleanup();
 
@@ -166,8 +159,6 @@ class ProductionDispatcherProcessTest {
 
         then(process).should().cleanup();
         then(productionRequests).should().remove(productionRequest);
-        then(progressDiff).should().delete(PRODUCTION_REQUEST_ID, GameItemType.PRODUCTION_REQUEST, true);
-        then(progressDiff).should().save(underTest.toModel());
     }
 
     @Test

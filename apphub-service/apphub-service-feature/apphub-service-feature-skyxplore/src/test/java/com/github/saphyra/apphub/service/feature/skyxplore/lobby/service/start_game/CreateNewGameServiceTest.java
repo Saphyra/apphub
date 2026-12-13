@@ -2,11 +2,11 @@ package com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.start_
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.SkyXploreGameSettings;
 import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
-import com.github.saphyra.apphub.api.feature.skyxplore.server.game.platform.SkyXploreGameCreationController;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEvent;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEventName;
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.lobby.SkyXploreLobbyWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation.GameCreationService;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.LobbyAlliance;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.Lobby;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.LobbyPlayer;
@@ -39,7 +39,7 @@ public class CreateNewGameServiceTest {
     private SkyXploreLobbyWebSocketHandler lobbyWebSocketHandler;
 
     @Mock
-    private SkyXploreGameCreationController gameCreationController;
+    private GameCreationService gameCreationService;
 
     @Mock
     private AllianceSetupValidator allianceSetupValidator;
@@ -71,12 +71,12 @@ public class CreateNewGameServiceTest {
         given(lobby.getSettings()).willReturn(settings);
         given(lobby.getLobbyName()).willReturn(GAME_NAME);
         given(lobbyPlayer.getUserId()).willReturn(USER_ID);
-        given(gameCreationController.createGame(any(SkyXploreGameCreationRequest.class))).willReturn(GAME_ID);
+        given(gameCreationService.queueCreation(any(SkyXploreGameCreationRequest.class))).willReturn(GAME_ID);
 
         underTest.createNewGame(lobby);
 
         ArgumentCaptor<SkyXploreGameCreationRequest> gameCreationRequestArgumentCaptor = ArgumentCaptor.forClass(SkyXploreGameCreationRequest.class);
-        verify(gameCreationController).createGame(gameCreationRequestArgumentCaptor.capture());
+        verify(gameCreationService).queueCreation(gameCreationRequestArgumentCaptor.capture());
         SkyXploreGameCreationRequest gameCreationRequest = gameCreationRequestArgumentCaptor.getValue();
         assertThat(gameCreationRequest.getHost()).isEqualTo(USER_ID);
         assertThat(gameCreationRequest.getPlayers()).containsEntry(USER_ID, ALLIANCE_ID);

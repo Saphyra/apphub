@@ -11,7 +11,6 @@ import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.buildin
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.resource.ResourceData;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.resource.ResourceDataService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModule;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_order.ProductionOrder;
@@ -92,9 +91,6 @@ class ProductionProcessHelperTest {
     @Mock
     private BuildingModule buildingModule;
 
-    @Mock
-    private GameProgressDiff progressDiff;
-
     @Test
     void createWorkProcess() {
         given(game.getData()).willReturn(gameData);
@@ -139,10 +135,9 @@ class ProductionProcessHelperTest {
         given(buildingModuleService.getUsableConstructionAreaContainers(gameData, CONSTRUCTION_AREA_ID, StorageType.CONTAINER)).willReturn(Stream.of(buildingModule));
         given(buildingModule.getBuildingModuleId()).willReturn(BUILDING_MODULE_ID);
         given(storageCapacityService.getFreeContainerCapacity(gameData, BUILDING_MODULE_ID, StorageType.CONTAINER)).willReturn(AMOUNT);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         assertThat(underTest.resourcesProduced(game, LOCATION, PRODUCTION_ORDER_ID, AMOUNT)).isTrue();
 
-        then(storedResourceFactory).should().save(progressDiff, gameData, LOCATION, RESOURCE_DATA_ID, AMOUNT, BUILDING_MODULE_ID, ContainerType.STORAGE);
+        then(storedResourceFactory).should().save(gameData, LOCATION, RESOURCE_DATA_ID, AMOUNT, BUILDING_MODULE_ID, ContainerType.STORAGE);
     }
 }

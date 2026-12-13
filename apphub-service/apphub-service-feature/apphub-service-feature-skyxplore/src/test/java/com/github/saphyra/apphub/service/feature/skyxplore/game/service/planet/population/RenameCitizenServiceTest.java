@@ -1,14 +1,11 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.population;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.CitizenModel;
 import com.github.saphyra.apphub.lib.common_util.ValidationUtil;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizen;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.CitizenConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizens;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.event_loop.EventLoop;
 import com.github.saphyra.apphub.test.common.ExceptionValidator;
@@ -35,13 +32,9 @@ public class RenameCitizenServiceTest {
     private static final UUID USER_ID = UUID.randomUUID();
     private static final UUID CITIZEN_ID = UUID.randomUUID();
     private static final String NEW_NAME = "new-name";
-    private static final UUID GAME_ID = UUID.randomUUID();
 
     @Mock
     private GameCache gameCache;
-
-    @Mock
-    private CitizenConverter citizenConverter;
 
     @InjectMocks
     private RenameCitizenService underTest;
@@ -56,9 +49,6 @@ public class RenameCitizenServiceTest {
     private Citizen citizen;
 
     @Mock
-    private CitizenModel citizenModel;
-
-    @Mock
     private EventLoop eventLoop;
 
     @Mock
@@ -66,9 +56,6 @@ public class RenameCitizenServiceTest {
 
     @Mock
     private Citizens citizens;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Captor
     private ArgumentCaptor<Runnable> argumentCaptor;
@@ -94,10 +81,7 @@ public class RenameCitizenServiceTest {
         given(gameData.getCitizens()).willReturn(citizens);
         given(citizens.findByCitizenIdValidated(CITIZEN_ID)).willReturn(citizen);
         given(game.getEventLoop()).willReturn(eventLoop);
-        given(game.getGameId()).willReturn(GAME_ID);
         given(eventLoop.processWithWait(any(Runnable.class))).willReturn(executionResult);
-        given(citizenConverter.toModel(GAME_ID, citizen)).willReturn(citizenModel);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         underTest.renameCitizen(USER_ID, CITIZEN_ID, NEW_NAME);
 
@@ -106,7 +90,6 @@ public class RenameCitizenServiceTest {
             .run();
 
         verify(citizen).setName(NEW_NAME);
-        verify(progressDiff).save(citizenModel);
         then(executionResult).should().getOrThrow();
     }
 }

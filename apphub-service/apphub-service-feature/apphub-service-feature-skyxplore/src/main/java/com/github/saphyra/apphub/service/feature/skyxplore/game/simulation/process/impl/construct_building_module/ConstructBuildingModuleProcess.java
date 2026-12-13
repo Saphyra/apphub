@@ -106,7 +106,7 @@ public class ConstructBuildingModuleProcess implements Process {
             return;
         }
 
-        helper.finishConstruction(game.getProgressDiff(), gameData, constructionId);
+        helper.finishConstruction(gameData, constructionId);
         status = ProcessStatus.READY_TO_DELETE;
     }
 
@@ -118,9 +118,6 @@ public class ConstructBuildingModuleProcess implements Process {
             .forEach(Process::cleanup);
 
         status = ProcessStatus.READY_TO_DELETE;
-
-        game.getProgressDiff()
-            .save(toModel());
     }
 
     @Override

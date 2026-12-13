@@ -1,7 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore;
 
 import com.github.saphyra.apphub.lib.config.common.GenericEndpoints;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameDataProxy;
 import com.github.saphyra.apphub.test.rest_assured.RequestFactory;
 import com.github.saphyra.apphub.test.rest_assured.UrlFactory;
 import org.junit.jupiter.api.Test;
@@ -10,7 +9,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -21,9 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class SkyXploreApplicationTest {
     @LocalServerPort
     private int serverPort;
-
-    @MockitoBean
-    private GameDataProxy gameDataProxy;
 
     @Test
     void startup() {

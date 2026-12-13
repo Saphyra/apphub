@@ -1,13 +1,12 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.chat.messaging;
 
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.chat.ChatRoom;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.player.Player;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -29,13 +28,12 @@ class ChatRoomMemberFilter {
 
             return chatRoom.map(ChatRoom::getMembers)
                 .map(userIds -> filterConnectedPlayers(userIds, players))
-                .orElse(Arrays.asList(from));
+                .orElse(List.of(from));
         }
 
         return findRoom(room, chatRooms)
             .map(chatRoom -> filterConnectedPlayers(chatRoom.getMembers(), players))
-            .orElse(Arrays.asList(from));
-
+            .orElse(List.of(from));
     }
 
     private Optional<ChatRoom> findAllianceRoomOf(UUID from, List<ChatRoom> chatRooms) {

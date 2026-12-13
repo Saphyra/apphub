@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.terraform;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
@@ -59,10 +58,7 @@ public class CancelTerraformationService {
                     .getConstructions()
                     .remove(terraformation);
 
-                allocationRemovalService.removeAllocationsAndReservations(game.getProgressDiff(), game.getData(), terraformation.getConstructionId());
-
-                game.getProgressDiff()
-                    .delete(terraformation.getConstructionId(), GameItemType.CONSTRUCTION, terraformation.isExisting());
+                allocationRemovalService.removeAllocationsAndReservations(game.getData(), terraformation.getConstructionId());
             })
             .getOrThrow();
     }

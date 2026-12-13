@@ -2,12 +2,12 @@ package com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.main.
 
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEventName;
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
-import com.github.saphyra.apphub.service.feature.skyxplore.config.SkyXploreProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.main.SkyXploreGameMainWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.config.SkyXploreProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.character.dao.CharacterDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.chat.SystemMessage;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.player.Player;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

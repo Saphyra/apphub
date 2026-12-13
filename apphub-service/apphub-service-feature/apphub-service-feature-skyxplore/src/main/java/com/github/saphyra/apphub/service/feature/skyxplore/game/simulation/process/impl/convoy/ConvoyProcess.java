@@ -10,7 +10,6 @@ import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.lib.common_util.collection.StringStringMap;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.ProcessParamKeys;
@@ -76,21 +75,20 @@ public class ConvoyProcess implements Process {
     @Override
     public void work() {
         ConvoyProcessHelper helper = applicationContextProxy.getBean(ConvoyProcessHelper.class);
-        GameProgressDiff progressDiff = game.getProgressDiff();
         GameData gameData = game.getData();
 
         if (status == ProcessStatus.CREATED) {
             log.info("Loading resources...");
-            helper.loadResources(progressDiff, gameData, convoyId);
+            helper.loadResources(gameData, convoyId);
 
             status = ProcessStatus.IN_PROGRESS;
         }
 
         if (helper.move(game, location, processId, convoyId)) {
             log.info("Convoy reached its destination.");
-            if (helper.unloadResources(progressDiff, gameData, convoyId)) {
+            if (helper.unloadResources(gameData, convoyId)) {
                 log.info("Convoy unloaded its resources.");
-                helper.releaseCitizen(progressDiff, gameData, processId);
+                helper.releaseCitizen(gameData, processId);
                 status = ProcessStatus.DONE;
             }
         }
@@ -100,20 +98,16 @@ public class ConvoyProcess implements Process {
     public void cleanup() {
         log.info("Cleaning up {}", this);
 
-        GameProgressDiff progressDiff = game.getProgressDiff();
-
         GameData gameData = game.getData();
         ConvoyProcessHelper helper = applicationContextProxy.getBean(ConvoyProcessHelper.class);
-        helper.releaseCitizen(progressDiff, gameData, processId);
-        helper.cleanup(progressDiff, gameData, convoyId);
+        helper.releaseCitizen(gameData, processId);
+        helper.cleanup(gameData, convoyId);
 
         gameData.getProcesses()
             .getByExternalReference(processId)
             .forEach(Process::cleanup);
 
         status = ProcessStatus.READY_TO_DELETE;
-
-        progressDiff.save(toModel());
     }
 
     @Override

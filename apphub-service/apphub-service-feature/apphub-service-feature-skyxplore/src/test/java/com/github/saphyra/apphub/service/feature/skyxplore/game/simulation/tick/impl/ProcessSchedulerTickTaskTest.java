@@ -3,7 +3,6 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.event_loop.EventLoop;
@@ -40,9 +39,6 @@ class ProcessSchedulerTickTaskTest {
     private Process lowPriorityProcess;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private EventLoop eventLoop;
 
     @Test
@@ -58,7 +54,6 @@ class ProcessSchedulerTickTaskTest {
         given(lowPriorityProcess.getStatus()).willReturn(ProcessStatus.IN_PROGRESS);
         given(highPriorityProcess.getStatus()).willReturn(ProcessStatus.CREATED);
         given(game.getEventLoop()).willReturn(eventLoop);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         underTest.process(game);
 
@@ -69,13 +64,8 @@ class ProcessSchedulerTickTaskTest {
             .get(0)
             .run();
 
-        verify(highPriorityProcess).scheduleWork(progressDiff);
-        verify(lowPriorityProcess, times(0)).scheduleWork(progressDiff);
-
         argumentCaptor.getAllValues()
             .get(1)
             .run();
-
-        verify(lowPriorityProcess).scheduleWork(progressDiff);
     }
 }

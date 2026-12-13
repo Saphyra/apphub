@@ -1,10 +1,10 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.start_game;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreLoadGameRequest;
-import com.github.saphyra.apphub.api.feature.skyxplore.server.game.platform.SkyXploreGameCreationController;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEvent;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEventName;
 import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.lobby.SkyXploreLobbyWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation.LoadGameService;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.Lobby;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 @Slf4j
 class LobbyLoadGameService {
     private final SkyXploreLobbyWebSocketHandler lobbyWebSocketHandler;
-    private final SkyXploreGameCreationController gameCreationController;
+    private final LoadGameService loadGameService;
 
     void loadGame(Lobby lobby) {
         SkyXploreLoadGameRequest request = SkyXploreLoadGameRequest.builder()
@@ -26,7 +26,7 @@ class LobbyLoadGameService {
             .players(new ArrayList<>(lobby.getPlayers().keySet()))
             .build();
 
-        gameCreationController.loadGame(request);
+        loadGameService.loadGame();
         lobby.setGameCreationStarted(true);
 
         WebSocketEvent event = WebSocketEvent.builder()

@@ -6,7 +6,6 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.QueueItemType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.queue.QueueItem;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.queue.service.QueueService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.building_module.CancelConstructionOfBuildingModuleService;
@@ -25,7 +24,6 @@ import java.util.stream.Collectors;
 @Slf4j
 class ConstructBuildingModuleQueueService implements QueueService {
     private final GameCache gameCache;
-    private final ConstructionConverter constructionConverter;
     private final CancelConstructionOfBuildingModuleService cancelConstructionOfBuildingModuleService;
     private final WorkPointsUtil workPointsUtil;
 
@@ -59,12 +57,7 @@ class ConstructBuildingModuleQueueService implements QueueService {
             .findByIdValidated(itemId);
 
         game.getEventLoop()
-            .processWithWait(() -> {
-                construction.setPriority(priority);
-
-                game.getProgressDiff()
-                    .save(constructionConverter.toModel(gameData.getGameId(), construction));
-            })
+            .processWithWait(() -> construction.setPriority(priority))
             .getOrThrow();
     }
 

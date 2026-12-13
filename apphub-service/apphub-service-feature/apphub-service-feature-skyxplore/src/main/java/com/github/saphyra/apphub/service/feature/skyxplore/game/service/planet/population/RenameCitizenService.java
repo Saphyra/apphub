@@ -4,7 +4,6 @@ import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizen;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.CitizenConverter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -18,7 +17,6 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 @Slf4j
 class RenameCitizenService {
     private final GameCache gameCache;
-    private final CitizenConverter citizenConverter;
 
     void renameCitizen(UUID userId, UUID citizenId, String newName) {
         if (isBlank(newName)) {
@@ -35,11 +33,7 @@ class RenameCitizenService {
             .findByCitizenIdValidated(citizenId);
 
         game.getEventLoop()
-            .processWithWait(() -> {
-                citizen.setName(newName);
-                game.getProgressDiff()
-                    .save(citizenConverter.toModel(game.getGameId(), citizen));
-            })
+            .processWithWait(() -> citizen.setName(newName))
             .getOrThrow();
     }
 }

@@ -1,8 +1,6 @@
 package com.github.saphyra.apphub.api.feature.skyxplore;
 
 public class SkyXploreGameEndpoints {
-    public static final String SKYXPLORE_INTERNAL_CREATE_GAME = "/internal/skyxplore/game";
-    public static final String SKYXPLORE_INTERNAL_LOAD_GAME = "/internal/skyxplore/game";
     public static final String SKYXPLORE_INTERNAL_DELETE_GAME = "/internal/skyxplore/game/{gameId}";
     public static final String SKYXPLORE_GAME_SAVE = "/api/skyxplore/game";
     public static final String SKYXPLORE_GAME_IS_HOST = "/api/skyxplore/game/host";

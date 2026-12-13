@@ -8,7 +8,6 @@ import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.priority.Priorities;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.priority.Priority;
@@ -50,9 +49,6 @@ class StorageSettingProcessTest {
 
     @Mock
     private GameData gameData;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private StorageSettingProcessHelper helper;
@@ -159,14 +155,13 @@ class StorageSettingProcessTest {
         given(gameData.getProcesses()).willReturn(processes);
         given(processes.getByExternalReference(PROCESS_ID)).willReturn(List.of(process));
         given(applicationContextProxy.getBean(AllocationRemovalService.class)).willReturn(allocationRemovalService);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         underTest.cleanup();
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
 
         verify(process).cleanup();
-        verify(allocationRemovalService).removeAllocationsAndReservations(progressDiff, gameData, PROCESS_ID);
+        verify(allocationRemovalService).removeAllocationsAndReservations(gameData, PROCESS_ID);
     }
 
     @Test

@@ -4,8 +4,8 @@ import com.github.saphyra.apphub.api.feature.skyxplore.response.game.solar_syste
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.lib.common_util.collection.OptionalHashMap;
 import com.github.saphyra.apphub.lib.geometry.Coordinate;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.coordinate.Coordinates;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.planet.Planet;
@@ -81,7 +81,7 @@ class PlanetToLocationResponseConverterTest {
         List<PlanetLocationResponse> result = underTest.mapPlanets(game, SOLAR_SYSTEM_ID, USER_ID);
 
         assertThat(result).hasSize(1);
-        PlanetLocationResponse response = result.get(0);
+        PlanetLocationResponse response = result.getFirst();
         assertThat(response.getPlanetId()).isEqualTo(PLANET_ID);
         assertThat(response.getPlanetName()).isEqualTo(PLANET_NAME);
         assertThat(response.getCoordinate()).isEqualTo(coordinate);

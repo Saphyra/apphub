@@ -10,7 +10,6 @@ import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.lib.common_util.collection.StringStringMap;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.ProcessParamKeys;
@@ -92,12 +91,11 @@ public class WorkProcess implements Process {
     public void work() {
         WorkProcessHelper helper = applicationContextProxy.getBean(WorkProcessHelper.class);
         WorkProcessConditions conditions = applicationContextProxy.getBean(WorkProcessConditions.class);
-        GameProgressDiff progressDiff = game.getProgressDiff();
         GameData gameData = game.getData();
 
         if (status == ProcessStatus.CREATED) {
             if (conditions.canProceed(gameData, externalReference)) {
-                if (helper.tryAllocateCitizen(game.getProgressDiff(), gameData, location, processId, skillType)) {
+                if (helper.tryAllocateCitizen(gameData, location, processId, skillType)) {
                     status = ProcessStatus.IN_PROGRESS;
                 }
             }
@@ -110,27 +108,23 @@ public class WorkProcess implements Process {
 
         int workPointsLeft = requiredWorkPoints - completedWorkPoints;
 
-        int finishedWork = helper.work(progressDiff, gameData, processId, skillType, workPointsLeft);
+        int finishedWork = helper.work(gameData, processId, skillType, workPointsLeft);
         completedWorkPoints += finishedWork;
         log.info("{} workPoints were missing, finished {} work, now {} is completed out of {} total.", workPointsLeft, finishedWork, completedWorkPoints, requiredWorkPoints);
 
         if (completedWorkPoints >= requiredWorkPoints) {
             log.info("Work is finished.");
-            helper.releaseCitizen(progressDiff, gameData, processId);
+            helper.releaseCitizen(gameData, processId);
             status = ProcessStatus.DONE;
         }
     }
 
     @Override
     public void cleanup() {
-        GameProgressDiff progressDiff = game.getProgressDiff();
-
         applicationContextProxy.getBean(WorkProcessHelper.class)
-            .releaseCitizen(progressDiff, game.getData(), processId);
+            .releaseCitizen(game.getData(), processId);
 
         status = ProcessStatus.READY_TO_DELETE;
-
-        progressDiff.save(toModel());
     }
 
     @Override

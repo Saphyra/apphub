@@ -11,13 +11,10 @@ import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.buildin
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.building.module.BuildingModuleDataService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModule;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModuleConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModuleFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area.ConstructionArea;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorageFactory;
@@ -38,8 +35,6 @@ class ConstructBuildingModuleService {
     private final ConstructionAreaDataService constructionAreaDataService;
     private final BuildingModuleFactory buildingModuleFactory;
     private final ConstructionFactory constructionFactory;
-    private final BuildingModuleConverter buildingModuleConverter;
-    private final ConstructionConverter constructionConverter;
     private final ConstructBuildingModuleProcessFactory constructBuildingModuleProcessFactory;
     private final ReservedStorageFactory reservedStorageFactory;
 
@@ -85,10 +80,8 @@ class ConstructBuildingModuleService {
 
         game.getEventLoop()
             .processWithWait(() -> {
-                GameProgressDiff progressDiff = game.getProgressDiff();
-
                 constructionRequirements.getRequiredResources()
-                    .forEach((dataId, amount) -> reservedStorageFactory.save(progressDiff, gameData, constructionArea.getSurfaceId(), ContainerType.SURFACE, construction.getConstructionId(), dataId, amount));
+                    .forEach((dataId, amount) -> reservedStorageFactory.save(gameData, constructionArea.getSurfaceId(), ContainerType.SURFACE, construction.getConstructionId(), dataId, amount));
 
                 ConstructBuildingModuleProcess process = constructBuildingModuleProcessFactory.create(game, construction);
                 log.info("{} created.", process);
@@ -99,10 +92,6 @@ class ConstructBuildingModuleService {
                     .add(construction);
                 gameData.getProcesses()
                     .add(process);
-
-                progressDiff.save(buildingModuleConverter.convert(gameData.getGameId(), buildingModule));
-                progressDiff.save(process.toModel());
-                progressDiff.save(constructionConverter.toModel(gameData.getGameId(), construction));
             })
             .getOrThrow();
     }

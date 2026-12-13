@@ -8,7 +8,6 @@ import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorage;
@@ -67,9 +66,6 @@ class StorageSettingProcessFactoryTest {
     private ProcessModel model;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private ReservedStorage reservedStorage;
 
     @Mock
@@ -103,16 +99,14 @@ class StorageSettingProcessFactoryTest {
 
     @Test
     void save() {
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData()).willReturn(gameData);
         given(storageSetting.getStorageSettingId()).willReturn(STORAGE_SETTING_ID);
         given(storageSetting.getLocation()).willReturn(LOCATION);
         given(idGenerator.randomUuid()).willReturn(PROCESS_ID);
-        given(reservedStorageFactory.save(progressDiff, gameData, CONTAINER_ID, ContainerType.STORAGE, PROCESS_ID, RESOURCE_DATA_ID, AMOUNT)).willReturn(reservedStorage);
+        given(reservedStorageFactory.save(gameData, CONTAINER_ID, ContainerType.STORAGE, PROCESS_ID, RESOURCE_DATA_ID, AMOUNT)).willReturn(reservedStorage);
         given(reservedStorage.getReservedStorageId()).willReturn(RESERVED_STORAGE_ID);
         given(gameData.getProcesses()).willReturn(processes);
         given(storageSetting.getDataId()).willReturn(RESOURCE_DATA_ID);
-        given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
 
         StorageSettingProcess result = underTest.save(game, storageSetting, CONTAINER_ID, AMOUNT);
 
@@ -123,6 +117,5 @@ class StorageSettingProcessFactoryTest {
         assertThat(result.isExisting()).isFalse();
 
         then(processes).should().add(result);
-        then(progressDiff).should().save(result.toModel());
     }
 }

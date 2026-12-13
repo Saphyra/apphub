@@ -10,7 +10,6 @@ import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.lib.common_util.collection.StringStringMap;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage.AllocationRemovalService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
@@ -109,19 +108,15 @@ public class ResourceDeliveryProcess implements Process {
     public void cleanup() {
         log.info("Cleaning up {}", this);
 
-        GameProgressDiff progressDiff = game.getProgressDiff();
-
         GameData gameData = game.getData();
         applicationContextProxy.getBean(AllocationRemovalService.class)
-            .removeAllocationsAndReservations(progressDiff, gameData, resourceDeliveryRequestId);
+            .removeAllocationsAndReservations(gameData, resourceDeliveryRequestId);
 
         gameData.getProcesses()
             .getByExternalReference(processId)
             .forEach(Process::cleanup);
 
         status = ProcessStatus.READY_TO_DELETE;
-
-        progressDiff.save(toModel());
     }
 
     @Override

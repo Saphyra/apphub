@@ -10,7 +10,6 @@ import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.lib.common_util.collection.StringStringMap;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_request.ProductionRequest;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
@@ -105,7 +104,6 @@ public class ProductionDispatcherProcess implements Process {
     public void cleanup() {
         log.info("Cleaning up {}", this);
 
-        GameProgressDiff progressDiff = game.getProgressDiff();
         GameData gameData = game.getData();
 
         gameData.getProcesses()
@@ -114,15 +112,9 @@ public class ProductionDispatcherProcess implements Process {
 
         gameData.getProductionRequests()
             .findById(productionRequestId)
-            .ifPresent(productionRequest -> {
-                gameData.getProductionRequests()
-                    .remove(productionRequest);
-                progressDiff.delete(productionRequestId, GameItemType.PRODUCTION_REQUEST, productionRequest.isExisting());
-            });
+            .ifPresent(productionRequest -> gameData.getProductionRequests().remove(productionRequest));
 
         status = ProcessStatus.READY_TO_DELETE;
-
-        progressDiff.save(toModel());
     }
 
     @Override

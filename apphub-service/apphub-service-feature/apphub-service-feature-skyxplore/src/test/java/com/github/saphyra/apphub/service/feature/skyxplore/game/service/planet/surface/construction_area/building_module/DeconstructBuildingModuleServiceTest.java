@@ -1,18 +1,14 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.building_module;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.DeconstructionModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModule;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModules;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstruction;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.DeconstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.DeconstructionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstructions;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.planet.Planet;
@@ -43,16 +39,12 @@ class DeconstructBuildingModuleServiceTest {
     private static final UUID BUILDING_MODULE_ID = UUID.randomUUID();
     private static final UUID PLANET_ID = UUID.randomUUID();
     private static final UUID CONSTRUCTION_AREA_ID = UUID.randomUUID();
-    private static final UUID GAME_ID = UUID.randomUUID();
 
     @Mock
     private GameCache gameCache;
 
     @Mock
     private DeconstructionFactory deconstructionFactory;
-
-    @Mock
-    private DeconstructionConverter deconstructionConverter;
 
     @Mock
     private DeconstructBuildingModuleProcessFactory deconstructBuildingModuleProcessFactory;
@@ -94,19 +86,10 @@ class DeconstructBuildingModuleServiceTest {
     private EventLoop eventLoop;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
-    private DeconstructionModel deconstructionModel;
-
-    @Mock
     private DeconstructBuildingModuleProcess process;
 
     @Mock
     private Processes processes;
-
-    @Mock
-    private ProcessModel processModel;
 
     @BeforeEach
     void setUp() {
@@ -158,20 +141,14 @@ class DeconstructBuildingModuleServiceTest {
             invocation.getArgument(0, Runnable.class).run();
             return ExecutionResult.success(null);
         });
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(deconstructionFactory.create(BUILDING_MODULE_ID, PLANET_ID)).willReturn(deconstruction);
-        given(gameData.getGameId()).willReturn(GAME_ID);
-        given(deconstructionConverter.toModel(GAME_ID, deconstruction)).willReturn(deconstructionModel);
         given(deconstructBuildingModuleProcessFactory.create(game, deconstruction)).willReturn(process);
-        given(process.toModel()).willReturn(processModel);
         given(gameData.getProcesses()).willReturn(processes);
         given(buildingModule.getConstructionAreaId()).willReturn(CONSTRUCTION_AREA_ID);
 
         assertThat(underTest.deconstructBuildingModule(USER_ID, BUILDING_MODULE_ID)).isEqualTo(CONSTRUCTION_AREA_ID);
 
         then(deconstructions).should().add(deconstruction);
-        then(progressDiff).should().save(deconstructionModel);
         then(processes).should().add(process);
-        then(progressDiff).should().save(processModel);
     }
 }

@@ -9,7 +9,6 @@ import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillTy
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.CitizenProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.ProcessParamKeys;
@@ -63,9 +62,6 @@ class WorkProcessFactoryTest {
     @Mock
     private Processes processes;
 
-    @Mock
-    private GameProgressDiff progressDiff;
-
     @Test
     void getType() {
         assertThat(underTest.getType()).isEqualTo(ProcessType.WORK);
@@ -98,7 +94,6 @@ class WorkProcessFactoryTest {
         given(idGenerator.randomUuid()).willReturn(PROCESS_ID);
         given(game.getData()).willReturn(gameData);
         given(gameData.getProcesses()).willReturn(processes);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         underTest.save(game, LOCATION, EXTERNAL_REFERENCE, REQUIRED_WORK_POINTS, SkillType.MINING);
 
@@ -111,7 +106,5 @@ class WorkProcessFactoryTest {
             .returns(ProcessStatus.CREATED, WorkProcess::getStatus)
             .returns(ProcessType.WORK, WorkProcess::getType)
             .returns(false,  WorkProcess::isExisting);
-
-        then(progressDiff).should().save(processCaptor.getValue().toModel());
     }
 }

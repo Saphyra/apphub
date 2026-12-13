@@ -1,11 +1,9 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.terraform;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
@@ -31,7 +29,6 @@ import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
@@ -60,9 +57,6 @@ public class CancelTerraformationServiceTest {
 
     @Mock
     private Construction terraformation;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private EventLoop eventLoop;
@@ -112,7 +106,6 @@ public class CancelTerraformationServiceTest {
     public void cancelTerraformationQueueItem() {
         given(constructions.findByIdValidated(CONSTRUCTION_ID)).willReturn(terraformation);
         given(eventLoop.processWithWait(any(Runnable.class))).willReturn(executionResult);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(terraformation.isExisting()).willReturn(true);
 
         underTest.cancelTerraformationQueueItem(USER_ID, CONSTRUCTION_ID);
@@ -125,9 +118,8 @@ public class CancelTerraformationServiceTest {
 
         verify(process).cleanup();
         verify(constructions).remove(terraformation);
-        verify(allocationRemovalService).removeAllocationsAndReservations(progressDiff, gameData, CONSTRUCTION_ID);
+        verify(allocationRemovalService).removeAllocationsAndReservations(gameData, CONSTRUCTION_ID);
         verify(executionResult).getOrThrow();
-        then(progressDiff).should().delete(CONSTRUCTION_ID, GameItemType.CONSTRUCTION, true);
     }
 
     @Test
@@ -142,7 +134,6 @@ public class CancelTerraformationServiceTest {
     public void cancelTerraformationOfSurface() {
         given(constructions.findByExternalReferenceValidated(SURFACE_ID)).willReturn(terraformation);
         given(eventLoop.processWithWait(any(Runnable.class))).willReturn(executionResult);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(terraformation.isExisting()).willReturn(true);
 
         underTest.cancelTerraformationOfSurface(USER_ID, SURFACE_ID);
@@ -154,8 +145,7 @@ public class CancelTerraformationServiceTest {
 
         verify(process).cleanup();
         verify(constructions).remove(terraformation);
-        verify(allocationRemovalService).removeAllocationsAndReservations(progressDiff, gameData, CONSTRUCTION_ID);
+        verify(allocationRemovalService).removeAllocationsAndReservations(gameData, CONSTRUCTION_ID);
         verify(executionResult).getOrThrow();
-        then(progressDiff).should().delete(CONSTRUCTION_ID, GameItemType.CONSTRUCTION, true);
     }
 }

@@ -8,7 +8,6 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module_allocation.BuildingModuleAllocation;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module_allocation.BuildingModuleAllocations;
@@ -38,7 +37,6 @@ class ProductionProcessTest {
     private static final UUID LOCATION = UUID.randomUUID();
     private static final int AMOUNT = 10;
     private static final int PRIORITY = 1000;
-    private static final UUID BUILDING_MODULE_ALLOCATION_ID = UUID.randomUUID();
     private static final String PRODUCTION_ORDER_ID_STRING = "production-order-id";
     private static final String BUILDING_MODULE_ID_STRING = "building-module-id";
     private static final UUID GAME_ID = UUID.randomUUID();
@@ -48,9 +46,6 @@ class ProductionProcessTest {
 
     @Mock
     private GameData gameData;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private ProductionProcessHelper helper;
@@ -146,9 +141,6 @@ class ProductionProcessTest {
         given(helper.resourcesProduced(game, LOCATION, PRODUCTION_ORDER_ID, AMOUNT)).willReturn(true);
         given(game.getData().getBuildingModuleAllocations()).willReturn(buildingModuleAllocations);
         given(buildingModuleAllocations.findByProcessId(PROCESS_ID)).willReturn(Optional.of(buildingModuleAllocation));
-        given(buildingModuleAllocation.getBuildingModuleAllocationId()).willReturn(BUILDING_MODULE_ALLOCATION_ID);
-        given(game.getProgressDiff()).willReturn(progressDiff);
-        given(buildingModuleAllocation.isExisting()).willReturn(true);
 
         underTest.work();
 
@@ -156,29 +148,22 @@ class ProductionProcessTest {
 
         then(helper).should().createWorkProcess(game, LOCATION, PROCESS_ID, PRODUCTION_ORDER_ID, AMOUNT);
         then(buildingModuleAllocations).should().remove(buildingModuleAllocation);
-        then(progressDiff).should().delete(BUILDING_MODULE_ALLOCATION_ID, GameItemType.BUILDING_MODULE_ALLOCATION, true);
     }
 
     @Test
     void cleanup() {
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData()).willReturn(gameData);
 
         given(gameData.getBuildingModuleAllocations()).willReturn(buildingModuleAllocations);
         given(buildingModuleAllocations.findByProcessId(PROCESS_ID)).willReturn(Optional.of(buildingModuleAllocation));
-        given(buildingModuleAllocation.getBuildingModuleAllocationId()).willReturn(BUILDING_MODULE_ALLOCATION_ID);
 
         given(gameData.getProcesses()).willReturn(processes);
         given(processes.getByExternalReference(PROCESS_ID)).willReturn(List.of(process));
-        given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
-        given(buildingModuleAllocation.isExisting()).willReturn(true);
 
         underTest.cleanup();
 
         then(buildingModuleAllocations).should().remove(buildingModuleAllocation);
-        then(progressDiff).should().delete(BUILDING_MODULE_ALLOCATION_ID, GameItemType.BUILDING_MODULE_ALLOCATION, true);
         then(process).should().cleanup();
-        then(progressDiff).should().save(underTest.toModel());
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
     }

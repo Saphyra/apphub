@@ -11,6 +11,7 @@ import static java.util.Objects.isNull;
 @Component
 @RequiredArgsConstructor
 @Slf4j
+//TODO wire in if needed
 class GameCreationRequestValidator {
     private final AllianceNameValidator allianceNameValidator;
 

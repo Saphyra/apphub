@@ -9,11 +9,9 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.Game
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModule;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module_allocation.BuildingModuleAllocationFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_order.ProductionOrder;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_order.ProductionOrderConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorage;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorageFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResource;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResourceConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage.StoredResourceAggregator;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.building_module.BuildingModuleService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.production.ProductionProcess;
@@ -36,8 +34,6 @@ class ProductionOrderProcessHelper {
     private final ReservedStorageFactory reservedStorageFactory;
     private final ResourceRequestProcessFactory resourceRequestProcessFactory;
     private final ResourceDataService resourceDataService;
-    private final StoredResourceConverter storedResourceConverter;
-    private final ProductionOrderConverter productionOrderConverter;
     private final ProductionProcessFactory productionProcessFactory;
     private final BuildingModuleAllocationFactory buildingModuleAllocationFactory;
     private final BuildingModuleService buildingModuleService;
@@ -56,7 +52,6 @@ class ProductionOrderProcessHelper {
                 log.info("Ordering {} of {} to work on {}", amount, resourceDataId, productionOrder);
                 UUID containerId = getContainerId(gameData, productionOrder.getConstructionAreaId(), resourceDataId);
                 ReservedStorage reservedStorage = reservedStorageFactory.save(
-                    game.getProgressDiff(),
                     gameData,
                     containerId,
                     ContainerType.STORAGE,
@@ -130,24 +125,19 @@ class ProductionOrderProcessHelper {
         useRequiredResources(game, availableResources, constructionRequirements, amountToStart);
 
         productionOrder.increaseStartedAmount(amountToStart);
-        game.getProgressDiff()
-            .save(productionOrderConverter.toModel(game.getGameId(), productionOrder));
 
         UUID buildingModuleId = maybeProducerBuildingModuleId.get();
         ProductionProcess process = productionProcessFactory.save(game, location, processId, productionOrderId, buildingModuleId, amountToStart);
 
-        buildingModuleAllocationFactory.save(game.getProgressDiff(), game.getData(), buildingModuleId, process.getProcessId());
+        buildingModuleAllocationFactory.save( game.getData(), buildingModuleId, process.getProcessId());
         log.info("Started working on {} resources.", amountToStart);
     }
 
     private void useRequiredResources(Game game, Map<String, List<StoredResource>> availableResources, Map<String, Integer> constructionRequirements, int amountToStart) {
         constructionRequirements.forEach((resourceDataId, amountNeeded) -> {
-            StoredResource storedResource = storedResourceAggregator.aggregate(game.getProgressDiff(), game.getData(), availableResources.get(resourceDataId));
+            StoredResource storedResource = storedResourceAggregator.aggregate(game.getData(), availableResources.get(resourceDataId));
 
             storedResource.decreaseAmount(amountToStart * amountNeeded);
-
-            game.getProgressDiff()
-                .save(storedResourceConverter.toModel(game.getGameId(), storedResource));
         });
     }
 

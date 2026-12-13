@@ -1,7 +1,5 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModule;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResource;
@@ -30,7 +28,7 @@ public class StoredResourceService {
     /**
      * Collects the resources available in different depots so they can be picked up by convoys
      */
-    public List<StoredResource> prepareBatch(GameProgressDiff progressDiff, GameData gameData, UUID location, String dataId, int missingResourceAmount) {
+    public List<StoredResource> prepareBatch(GameData gameData, UUID location, String dataId, int missingResourceAmount) {
         Map<UUID, List<StoredResource>> availableResources = buildingModuleService.getDepots(gameData, location)
             .map(BuildingModule::getBuildingModuleId)
             .flatMap(buildingModuleId -> gameData.getStoredResources().getByContainerId(buildingModuleId).stream())
@@ -40,7 +38,7 @@ public class StoredResourceService {
             .filter(storedResource -> storedResource.getDataId().equals(dataId))
             .collect(Collectors.groupingBy(StoredResource::getContainerId));
 
-        List<StoredResource> aggregated = storedResourceAggregator.aggregate(progressDiff, gameData, availableResources);
+        List<StoredResource> aggregated = storedResourceAggregator.aggregate(gameData, availableResources);
 
         List<StoredResource> result = new ArrayList<>();
         for (StoredResource storedResource : aggregated) {
@@ -51,7 +49,7 @@ public class StoredResourceService {
                 } else {
                     int remaining = storedResource.getAmount() - missingResourceAmount;
 
-                    result.add(split(progressDiff, gameData, storedResource, missingResourceAmount, remaining));
+                    result.add(split(gameData, storedResource, missingResourceAmount, remaining));
                 }
             }
         }
@@ -59,14 +57,13 @@ public class StoredResourceService {
         return result;
     }
 
-    private StoredResource split(GameProgressDiff progressDiff, GameData gameData, StoredResource base, int missingResourceAmount, int remaining) {
-        storedResourceFactory.save(progressDiff, gameData, base.getLocation(), base.getDataId(), remaining, base.getContainerId(), base.getContainerType());
+    private StoredResource split(GameData gameData, StoredResource base, int missingResourceAmount, int remaining) {
+        storedResourceFactory.save(gameData, base.getLocation(), base.getDataId(), remaining, base.getContainerId(), base.getContainerType());
 
         gameData.getStoredResources()
             .remove(base);
-        progressDiff.delete(base.getStoredResourceId(), GameItemType.STORED_RESOURCE, base.isExisting());
 
-        return storedResourceFactory.save(progressDiff, gameData, base.getLocation(), base.getDataId(), missingResourceAmount, base.getContainerId(), base.getContainerType());
+        return storedResourceFactory.save(gameData, base.getLocation(), base.getDataId(), missingResourceAmount, base.getContainerId(), base.getContainerType());
     }
 
 
@@ -79,13 +76,9 @@ public class StoredResourceService {
             .sum();
     }
 
-    public void useResources(GameProgressDiff progressDiff, GameData gameData, UUID allocatedBy) {
+    public void useResources(GameData gameData, UUID allocatedBy) {
         gameData.getStoredResources()
             .getByAllocatedBy(allocatedBy)
-            .forEach(storedResource -> {
-                gameData.getStoredResources()
-                    .remove(storedResource);
-                progressDiff.delete(storedResource.getStoredResourceId(), GameItemType.STORED_RESOURCE, storedResource.isExisting());
-            });
+            .forEach(storedResource -> gameData.getStoredResources().remove(storedResource));
     }
 }

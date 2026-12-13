@@ -10,7 +10,6 @@ import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.priority.PriorityType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.storage_setting.StorageSetting;
@@ -120,10 +119,8 @@ public class StorageSettingProcess implements Process {
             .getByExternalReference(processId)
             .forEach(Process::cleanup);
 
-        GameProgressDiff progressDiff = game.getProgressDiff();
-
         applicationContextProxy.getBean(AllocationRemovalService.class)
-            .removeAllocationsAndReservations(progressDiff, gameData, processId);
+            .removeAllocationsAndReservations(gameData, processId);
 
         status = ProcessStatus.READY_TO_DELETE;
     }

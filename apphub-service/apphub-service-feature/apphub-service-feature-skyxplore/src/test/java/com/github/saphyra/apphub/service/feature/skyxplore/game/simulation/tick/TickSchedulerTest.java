@@ -7,8 +7,6 @@ import com.github.saphyra.apphub.lib.concurrency.ExecutorServiceBeanFactory;
 import com.github.saphyra.apphub.lib.error_report.ErrorReporterService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameModelConverter;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.event_loop.EventLoop;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -51,9 +49,6 @@ class TickSchedulerTest {
     @Mock
     private ErrorReporterService errorReporterService;
 
-    @Mock
-    private GameModelConverter gameModelConverter;
-
     @InjectMocks
     private TickScheduler underTest;
 
@@ -61,9 +56,6 @@ class TickSchedulerTest {
 
     @Mock
     private TickTask tickTask;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private GameModel gameModel;
@@ -94,10 +86,7 @@ class TickSchedulerTest {
         given(context.getDateTimeUtil()).willReturn(dateTimeUtil);
         given(context.getTickTasks()).willReturn(List.of(tickTask));
         given(context.getGameProperties()).willReturn(gameProperties);
-        given(context.getGameModelConverter()).willReturn(gameModelConverter);
         given(gameProperties.getTickTimeMillis()).willReturn(TICK_TIME_MILLIS);
-        given(game.getProgressDiff()).willReturn(progressDiff);
-        given(gameModelConverter.convert(game)).willReturn(gameModel);
 
         given(game.isGamePaused()).willReturn(false);
         given(game.isTerminated())
@@ -122,7 +111,6 @@ class TickSchedulerTest {
         sleepService.sleep(1000);
 
         then(game).should(times(2)).tick();
-        then(progressDiff).should(times(2)).save(gameModel);
         then(tickTask).should().process(game);
     }
 }

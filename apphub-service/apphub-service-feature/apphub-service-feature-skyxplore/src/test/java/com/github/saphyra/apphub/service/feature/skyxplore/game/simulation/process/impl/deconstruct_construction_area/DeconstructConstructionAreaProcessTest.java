@@ -8,7 +8,6 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstruction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstructions;
@@ -70,9 +69,6 @@ class DeconstructConstructionAreaProcessTest {
     private Deconstruction deconstruction;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private Processes processes;
 
     @Mock
@@ -129,7 +125,6 @@ class DeconstructConstructionAreaProcessTest {
         given(applicationContextProxy.getBean(DeconstructConstructionAreaProcessConditions.class)).willReturn(conditions);
         given(applicationContextProxy.getBean(DeconstructConstructionAreaProcessHelper.class)).willReturn(processHelper);
         given(conditions.hasWorkProcesses(gameData, PROCESS_ID)).willReturn(false);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(conditions.workFinished(gameData, PROCESS_ID)).willReturn(false);
         given(conditions.modulesDeconstructed(gameData, CONSTRUCTION_AREA_ID)).willReturn(true);
         given(gameData.getDeconstructions()).willReturn(deconstructions);
@@ -151,7 +146,6 @@ class DeconstructConstructionAreaProcessTest {
         given(applicationContextProxy.getBean(DeconstructConstructionAreaProcessConditions.class)).willReturn(conditions);
         given(applicationContextProxy.getBean(DeconstructConstructionAreaProcessHelper.class)).willReturn(processHelper);
         given(conditions.hasWorkProcesses(gameData, PROCESS_ID)).willReturn(true);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(conditions.workFinished(gameData, PROCESS_ID)).willReturn(true);
         given(conditions.modulesDeconstructed(gameData, CONSTRUCTION_AREA_ID)).willReturn(true);
         given(gameData.getDeconstructions()).willReturn(deconstructions);
@@ -162,7 +156,7 @@ class DeconstructConstructionAreaProcessTest {
         underTest.work();
 
         then(processHelper).should().initiateDeconstructModules(game, DECONSTRUCTION_ID);
-        then(processHelper).should().finishDeconstruction(progressDiff, gameData, DECONSTRUCTION_ID);
+        then(processHelper).should().finishDeconstruction(gameData, DECONSTRUCTION_ID);
         then(processHelper).shouldHaveNoMoreInteractions();
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
@@ -172,13 +166,11 @@ class DeconstructConstructionAreaProcessTest {
     void cleanup() {
         given(gameData.getProcesses()).willReturn(processes);
         given(processes.getByExternalReference(PROCESS_ID)).willReturn(List.of(process));
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData()).willReturn(gameData);
 
         underTest.cleanup();
 
         then(process).should().cleanup();
-        then(progressDiff).should().save(underTest.toModel());
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
     }

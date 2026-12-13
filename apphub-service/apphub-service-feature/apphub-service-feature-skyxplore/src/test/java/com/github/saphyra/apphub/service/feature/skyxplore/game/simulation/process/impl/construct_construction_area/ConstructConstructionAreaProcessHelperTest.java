@@ -1,9 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.construct_construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
@@ -49,9 +47,6 @@ class ConstructConstructionAreaProcessHelperTest {
     private ConstructConstructionAreaProcessHelper underTest;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private GameData gameData;
 
     @Mock
@@ -83,7 +78,6 @@ class ConstructConstructionAreaProcessHelperTest {
 
     @Test
     void startWork() {
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData()).willReturn(gameData);
         given(gameData.getConstructions()).willReturn(constructions);
         given(constructions.findByIdValidated(CONSTRUCTION_ID)).willReturn(construction);
@@ -92,7 +86,7 @@ class ConstructConstructionAreaProcessHelperTest {
 
         underTest.startWork(game, PROCESS_ID, CONSTRUCTION_ID);
 
-        then(storedResourceService).should().useResources(progressDiff, gameData, PROCESS_ID);
+        then(storedResourceService).should().useResources(gameData, PROCESS_ID);
         then(workProcessFactory).should().save(game, LOCATION, PROCESS_ID, REQUIRED_WORK_POINTS, SkillType.BUILDING);
     }
 
@@ -100,12 +94,10 @@ class ConstructConstructionAreaProcessHelperTest {
     void finishConstruction() {
         given(gameData.getConstructions()).willReturn(constructions);
         given(constructions.findByIdValidated(CONSTRUCTION_ID)).willReturn(construction);
-        given(construction.isExisting()).willReturn(true);
 
-        underTest.finishConstruction(progressDiff, gameData, CONSTRUCTION_ID);
+        underTest.finishConstruction(gameData, CONSTRUCTION_ID);
 
-        then(allocationRemovalService).should().removeAllocationsAndReservations(progressDiff, gameData, CONSTRUCTION_ID);
+        then(allocationRemovalService).should().removeAllocationsAndReservations(gameData, CONSTRUCTION_ID);
         then(constructions).should().remove(construction);
-        then(progressDiff).should().delete(CONSTRUCTION_ID, GameItemType.CONSTRUCTION, true);
     }
 }

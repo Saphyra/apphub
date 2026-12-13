@@ -7,7 +7,6 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.priority.PriorityType;
@@ -114,8 +113,7 @@ public class TerraformationProcess implements Process {
             return;
         }
 
-        GameProgressDiff progressDiff = game.getProgressDiff();
-        helper.finishConstruction(progressDiff, gameData, terraformationId);
+        helper.finishConstruction(gameData, terraformationId);
         status = ProcessStatus.READY_TO_DELETE;
     }
 
@@ -127,9 +125,6 @@ public class TerraformationProcess implements Process {
             .forEach(Process::cleanup);
 
         status = ProcessStatus.READY_TO_DELETE;
-
-        game.getProgressDiff()
-            .save(toModel());
     }
 
     @Override

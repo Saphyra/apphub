@@ -2,9 +2,9 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.service.chat.me
 
 import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.chat.ChatRoom;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.player.Player;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -51,7 +51,7 @@ public class ChatRoomMemberFilterTest {
         List<UUID> result = underTest.getMembers(
             SENDER,
             GameConstants.CHAT_ROOM_GENERAL,
-            Arrays.asList(chatRoom),
+            List.of(chatRoom),
             Map.of(
                 PLAYER_ID_1, player1,
                 PLAYER_ID_2, player2
@@ -75,7 +75,7 @@ public class ChatRoomMemberFilterTest {
             new BiWrapper<>(PLAYER_ID_2, player2),
             new BiWrapper<>(SENDER, player3)
         );
-        List<UUID> result = underTest.getMembers(SENDER, GameConstants.CHAT_ROOM_ALLIANCE, Arrays.asList(chatRoom), players);
+        List<UUID> result = underTest.getMembers(SENDER, GameConstants.CHAT_ROOM_ALLIANCE, List.of(chatRoom), players);
 
         assertThat(result).containsExactly(PLAYER_ID_1);
     }
@@ -89,7 +89,7 @@ public class ChatRoomMemberFilterTest {
             new BiWrapper<>(PLAYER_ID_2, player2),
             new BiWrapper<>(PLAYER_ID_3, player3)
         );
-        List<UUID> result = underTest.getMembers(SENDER, GameConstants.CHAT_ROOM_ALLIANCE, Arrays.asList(chatRoom), players);
+        List<UUID> result = underTest.getMembers(SENDER, GameConstants.CHAT_ROOM_ALLIANCE, List.of(chatRoom), players);
 
         assertThat(result).containsExactly(SENDER);
     }
@@ -108,7 +108,7 @@ public class ChatRoomMemberFilterTest {
             new BiWrapper<>(PLAYER_ID_2, player2),
             new BiWrapper<>(PLAYER_ID_3, player3)
         );
-        List<UUID> result = underTest.getMembers(SENDER, CUSTOM_CHAT_ROOM, Arrays.asList(chatRoom), players);
+        List<UUID> result = underTest.getMembers(SENDER, CUSTOM_CHAT_ROOM, List.of(chatRoom), players);
 
         assertThat(result).containsExactly(PLAYER_ID_1);
     }
@@ -122,7 +122,7 @@ public class ChatRoomMemberFilterTest {
             new BiWrapper<>(PLAYER_ID_2, player2),
             new BiWrapper<>(PLAYER_ID_3, player3)
         );
-        List<UUID> result = underTest.getMembers(SENDER, CUSTOM_CHAT_ROOM, Arrays.asList(chatRoom), players);
+        List<UUID> result = underTest.getMembers(SENDER, CUSTOM_CHAT_ROOM, List.of(chatRoom), players);
 
         assertThat(result).containsExactly(SENDER);
     }

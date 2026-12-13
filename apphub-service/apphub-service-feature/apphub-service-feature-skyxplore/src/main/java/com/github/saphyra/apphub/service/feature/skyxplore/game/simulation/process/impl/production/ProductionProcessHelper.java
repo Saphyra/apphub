@@ -76,7 +76,6 @@ class ProductionProcessHelper {
         log.info("<Container, Amount> mapping: {}", containers);
 
         containers.forEach((containerId, amountToStore) -> storedResourceFactory.save(
-            game.getProgressDiff(),
             gameData,
             location,
             productionOrder.getResourceDataId(),

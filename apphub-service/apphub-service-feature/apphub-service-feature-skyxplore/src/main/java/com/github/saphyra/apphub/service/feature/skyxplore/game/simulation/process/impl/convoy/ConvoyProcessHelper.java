@@ -1,22 +1,18 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.convoy;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ContainerType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SurfaceType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.convoy.Convoy;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.coordinate.ReferredCoordinate;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorage;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorageConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.resource_delivery_request.ResourceDeliveryRequest;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResource;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResourceConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResourceFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage.StorageCapacityService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.convoy_movement.ConvoyMovementProcessFactory;
@@ -33,38 +29,31 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Slf4j
 class ConvoyProcessHelper {
-    private final StoredResourceConverter storedResourceConverter;
     private final StoredResourceFactory storedResourceFactory;
     private final ConvoyMovementProcessFactory convoyMovementProcessFactory;
     private final GameProperties gameProperties;
     private final StorageCapacityService storageCapacityService;
-    private final ReservedStorageConverter reservedStorageConverter;
 
-    void releaseCitizen(GameProgressDiff progressDiff, GameData gameData, UUID processId) {
+    void releaseCitizen(GameData gameData, UUID processId) {
         gameData.getCitizenAllocations()
             .findByProcessId(processId)
-            .ifPresent(citizenAllocation -> {
-                gameData.getCitizenAllocations()
-                    .remove(citizenAllocation);
-                progressDiff.delete(citizenAllocation.getCitizenAllocationId(), GameItemType.CITIZEN_ALLOCATION, citizenAllocation.isExisting());
-            });
+            .ifPresent(citizenAllocation -> gameData.getCitizenAllocations().remove(citizenAllocation));
     }
 
-    void loadResources(GameProgressDiff progressDiff, GameData gameData, UUID convoyId) {
+    void loadResources(GameData gameData, UUID convoyId) {
         Convoy convoy = gameData.getConvoys()
             .findByIdValidated(convoyId);
         StoredResource source = gameData.getStoredResources()
             .findByAllocatedByValidated(convoy.getResourceDeliveryRequestId());
         int toDeliver = Math.min(convoy.getCapacity(), source.getAmount());
 
-        extractFromSource(progressDiff, gameData, source, toDeliver);
+        extractFromSource(source, toDeliver);
 
-        storedResourceFactory.save(progressDiff, gameData, source.getLocation(), source.getDataId(), toDeliver, convoyId, ContainerType.CONVOY);
+        storedResourceFactory.save(gameData, source.getLocation(), source.getDataId(), toDeliver, convoyId, ContainerType.CONVOY);
     }
 
-    private void extractFromSource(GameProgressDiff progressDiff, GameData gameData, StoredResource source, int toDeliver) {
+    private void extractFromSource(StoredResource source, int toDeliver) {
         source.decreaseAmount(toDeliver);
-        progressDiff.save(storedResourceConverter.toModel(gameData.getGameId(), source));
         log.info("Modified: {}", source);
     }
 
@@ -102,8 +91,6 @@ class ConvoyProcessHelper {
 
         gameData.getCoordinates()
             .remove(waypoint);
-        game.getProgressDiff()
-            .delete(waypoint.getReferredCoordinateId(), GameItemType.COORDINATE, waypoint.isExisting());
 
         return false;
     }
@@ -124,7 +111,7 @@ class ConvoyProcessHelper {
         return weight * gameProperties.getLogisticsWeightMultiplier();
     }
 
-    boolean unloadResources(GameProgressDiff progressDiff, GameData gameData, UUID convoyId) {
+    boolean unloadResources(GameData gameData, UUID convoyId) {
         StoredResource resource = gameData.getStoredResources()
             .findByContainerIdValidated(convoyId);
         Convoy convoy = gameData.getConvoys()
@@ -141,7 +128,6 @@ class ConvoyProcessHelper {
         }
 
         storedResourceFactory.save(
-            progressDiff,
             gameData,
             resource.getLocation(),
             resource.getDataId(),
@@ -156,27 +142,16 @@ class ConvoyProcessHelper {
         //Resource needed for cleanup / cancel processes
         resource.setAmount(0);
 
-        progressDiff.save(storedResourceConverter.toModel(gameData.getGameId(), resource));
-        progressDiff.save(reservedStorageConverter.toModel(gameData.getGameId(), reservedStorage));
-
         return true;
     }
 
-    void cleanup(GameProgressDiff progressDiff, GameData gameData, UUID convoyId) {
+    void cleanup(GameData gameData, UUID convoyId) {
         gameData.getStoredResources()
             .getByContainerId(convoyId)
-            .forEach(storedResource -> {
-                progressDiff.delete(storedResource.getStoredResourceId(), GameItemType.STORED_RESOURCE, storedResource.isExisting());
-                gameData.getStoredResources()
-                    .remove(storedResource);
-            });
+            .forEach(storedResource -> gameData.getStoredResources().remove(storedResource));
 
         gameData.getConvoys()
             .findById(convoyId)
-            .ifPresent(convoy -> {
-                gameData.getConvoys()
-                    .remove(convoy);
-                progressDiff.delete(convoyId, GameItemType.CONVOY, convoy.isExisting());
-            });
+            .ifPresent(convoy -> gameData.getConvoys().remove(convoy));
     }
 }

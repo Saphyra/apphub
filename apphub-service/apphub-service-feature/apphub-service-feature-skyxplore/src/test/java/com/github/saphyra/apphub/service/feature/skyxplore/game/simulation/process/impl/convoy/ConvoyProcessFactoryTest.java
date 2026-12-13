@@ -7,7 +7,6 @@ import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.ProcessParamKeys;
@@ -38,6 +37,7 @@ class ConvoyProcessFactoryTest {
     @Mock
     private UuidConverter uuidConverter;
 
+    @SuppressWarnings("unused")
     @Mock
     private ApplicationContextProxy applicationContextProxy;
 
@@ -52,9 +52,6 @@ class ConvoyProcessFactoryTest {
 
     @Mock
     private GameData gameData;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private Processes processes;
@@ -86,9 +83,7 @@ class ConvoyProcessFactoryTest {
     void save() {
         given(idGenerator.randomUuid()).willReturn(PROCESS_ID);
         given(game.getData()).willReturn(gameData);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(gameData.getProcesses()).willReturn(processes);
-        given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
 
         ConvoyProcess result = underTest.save(game, LOCATION, EXTERNAL_REFERENCE, CONVOY_ID);
 
@@ -100,6 +95,5 @@ class ConvoyProcessFactoryTest {
             .returns(false, ConvoyProcess::isExisting);
 
         then(processes).should().add(result);
-        then(progressDiff).should().save(result.toModel());
     }
 }

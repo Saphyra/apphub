@@ -1,10 +1,10 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.data.character.service.creation;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.SkyXploreCharacterModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.PlayerModel;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.character.dao.CharacterDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.character.dao.SkyXploreCharacter;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.player.PlayerDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.PlayerDao;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -41,7 +41,7 @@ public class CharacterCreationServiceTest {
     private SkyXploreCharacter character;
 
     @Mock
-    private PlayerModel playerModel;
+    private Player player;
 
     @Test
     public void create() {
@@ -50,13 +50,13 @@ public class CharacterCreationServiceTest {
             .build();
 
         given(converter.convert(USER_ID, model)).willReturn(character);
-        given(playerDao.getByUserId(USER_ID)).willReturn(List.of(playerModel));
+        given(playerDao.getByUserId(USER_ID)).willReturn(List.of(player));
 
         underTest.create(USER_ID, model);
 
         verify(validator).validate(USER_ID, model);
         verify(characterDao).save(character);
-        verify(playerModel).setUsername(PLAYER_NAME);
-        verify(playerDao).save(playerModel);
+        verify(player).setPlayerName(PLAYER_NAME);
+        verify(playerDao).save(player);
     }
 }

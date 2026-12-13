@@ -1,17 +1,14 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage_setting;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.StorageSettingApiModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.StorageSettingModel;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.lib.concurrency.FutureWrapper;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.planet.Planet;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.planet.Planets;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.storage_setting.StorageSetting;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.storage_setting.StorageSettingConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.storage_setting.StorageSettings;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage_setting.query.StorageSettingsResponseQueryService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.event_loop.EventLoop;
@@ -39,7 +36,6 @@ public class StorageSettingEditionServiceTest {
     private static final UUID STORAGE_SETTING_ID = UUID.randomUUID();
     private static final int PRIORITY = 2;
     private static final int TARGET_AMOUNT = 2456;
-    private static final UUID GAME_ID = UUID.randomUUID();
     private static final UUID PLANET_ID = UUID.randomUUID();
 
     @Mock
@@ -47,9 +43,6 @@ public class StorageSettingEditionServiceTest {
 
     @Mock
     private StorageSettingsModelValidator storageSettingsModelValidator;
-
-    @Mock
-    private StorageSettingConverter storageSettingConverter;
 
     @Mock
     private StorageSettingsResponseQueryService storageSettingsResponseQueryService;
@@ -70,9 +63,6 @@ public class StorageSettingEditionServiceTest {
     private StorageSettingApiModel response;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private EventLoop eventLoop;
 
     @Mock
@@ -88,9 +78,6 @@ public class StorageSettingEditionServiceTest {
     private StorageSetting storageSetting;
 
     @Mock
-    private StorageSettingModel model;
-
-    @Mock
     private Planets planets;
 
     @Mock
@@ -104,7 +91,6 @@ public class StorageSettingEditionServiceTest {
         given(gameCache.findByUserIdValidated(USER_ID)).willReturn(game);
         given(game.getData()).willReturn(gameData);
         given(game.getEventLoop()).willReturn(eventLoop);
-        //noinspection unchecked
         given(eventLoop.processWithResponse(any(Callable.class))).willReturn(future);
         given(future.get()).willReturn(executionResult);
         given(executionResult.getOrThrow()).willReturn(List.of(response));
@@ -131,9 +117,7 @@ public class StorageSettingEditionServiceTest {
     public void edit() throws Exception {
         given(gameCache.findByUserIdValidated(USER_ID)).willReturn(game);
         given(game.getData()).willReturn(gameData);
-        given(game.getGameId()).willReturn(GAME_ID);
         given(game.getEventLoop()).willReturn(eventLoop);
-        //noinspection unchecked
         given(eventLoop.processWithResponse(any(Callable.class))).willReturn(future);
         given(future.get()).willReturn(executionResult);
         given(executionResult.getOrThrow()).willReturn(List.of(response));
@@ -144,10 +128,8 @@ public class StorageSettingEditionServiceTest {
 
         given(gameData.getStorageSettings()).willReturn(storageSettings);
         given(storageSettings.findByStorageSettingIdValidated(STORAGE_SETTING_ID)).willReturn(storageSetting);
-        given(storageSettingConverter.toModel(GAME_ID, storageSetting)).willReturn(model);
         given(storageSetting.getLocation()).willReturn(PLANET_ID);
         given(storageSettingsResponseQueryService.getStorageSettings(USER_ID, PLANET_ID)).willReturn(List.of(response));
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         given(gameData.getPlanets()).willReturn(planets);
         given(planets.findByIdValidated(PLANET_ID)).willReturn(planet);
@@ -162,7 +144,6 @@ public class StorageSettingEditionServiceTest {
         then(storageSettingsModelValidator).should().validate(request);
         then(storageSetting).should().setPriority(PRIORITY);
         then(storageSetting).should().setTargetAmount(TARGET_AMOUNT);
-        then(progressDiff).should().save(model);
         assertThat(result).containsExactly(response);
     }
 }

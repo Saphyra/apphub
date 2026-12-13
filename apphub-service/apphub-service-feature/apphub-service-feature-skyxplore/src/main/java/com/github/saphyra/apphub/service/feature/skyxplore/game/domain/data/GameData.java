@@ -1,5 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data;
 
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.alliance.Alliance;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module_allocation.BuildingModuleAllocations;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModules;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizens;
@@ -27,13 +28,18 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
+import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @Builder
 @Data
 public class GameData {
     private final UUID gameId;
+    private AtomicLong tick;
+    private final Map<UUID, Alliance> alliances;
+
     //MAP
     private final int universeSize;
     @Builder.Default
@@ -91,6 +97,7 @@ public class GameData {
     @Builder.Default
     private final CitizenAllocations citizenAllocations = new CitizenAllocations();
 
+    //TODO remove "existing" logic, since now the whole game data is saved to a separate file not only the diff
     public void setExisting() {
         coordinates.setExisting();
         surfaces.setExisting();

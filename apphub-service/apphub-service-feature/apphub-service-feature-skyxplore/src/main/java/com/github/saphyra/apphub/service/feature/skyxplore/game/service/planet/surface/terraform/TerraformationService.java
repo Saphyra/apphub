@@ -9,10 +9,8 @@ import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.Surface
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.terraforming.TerraformingPossibilitiesService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorageFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.surface.Surface;
@@ -33,7 +31,6 @@ class TerraformationService {
     private final GameCache gameCache;
     private final ConstructionFactory constructionFactory;
     private final TerraformationProcessFactory terraformationProcessFactory;
-    private final ConstructionConverter constructionConverter;
     private final ReservedStorageFactory reservedStorageFactory;
 
     void terraform(UUID userId, UUID planetId, UUID surfaceId, String surfaceTypeString) {
@@ -78,10 +75,8 @@ class TerraformationService {
 
         game.getEventLoop()
             .processWithWait(() -> {
-                GameProgressDiff progressDiff = game.getProgressDiff();
-
                 constructionRequirements.getRequiredResources()
-                    .forEach((dataId, amount) -> reservedStorageFactory.save(progressDiff, gameData, surfaceId, ContainerType.SURFACE, terraformation.getConstructionId(), dataId, amount));
+                    .forEach((dataId, amount) -> reservedStorageFactory.save(gameData, surfaceId, ContainerType.SURFACE, terraformation.getConstructionId(), dataId, amount));
 
                 gameData.getConstructions()
                     .add(terraformation);
@@ -90,9 +85,6 @@ class TerraformationService {
 
                 gameData.getProcesses()
                     .add(terraformationProcess);
-
-                progressDiff.save(terraformationProcess.toModel());
-                progressDiff.save(constructionConverter.toModel(gameData.getGameId(), terraformation));
             })
             .getOrThrow();
     }

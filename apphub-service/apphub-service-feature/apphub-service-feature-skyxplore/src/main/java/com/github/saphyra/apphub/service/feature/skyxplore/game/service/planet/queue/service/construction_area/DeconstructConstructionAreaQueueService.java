@@ -7,7 +7,6 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.QueueItemType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstruction;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.DeconstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.queue.QueueItem;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.queue.service.QueueService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.common.CancelDeconstructionFacade;
@@ -27,7 +26,6 @@ import java.util.stream.Collectors;
 class DeconstructConstructionAreaQueueService implements QueueService {
     private final GameProperties gameProperties;
     private final GameCache gameCache;
-    private final DeconstructionConverter deconstructionConverter;
     private final CancelDeconstructionFacade cancelDeconstructionFacade;
     private final WorkPointsUtil workPointsUtil;
 
@@ -61,12 +59,7 @@ class DeconstructConstructionAreaQueueService implements QueueService {
             .findByIdValidated(itemId);
 
         game.getEventLoop()
-            .processWithWait(() -> {
-                deconstruction.setPriority(priority);
-
-                game.getProgressDiff()
-                    .save(deconstructionConverter.toModel(gameData.getGameId(), deconstruction));
-            })
+            .processWithWait(() -> deconstruction.setPriority(priority))
             .getOrThrow();
     }
 

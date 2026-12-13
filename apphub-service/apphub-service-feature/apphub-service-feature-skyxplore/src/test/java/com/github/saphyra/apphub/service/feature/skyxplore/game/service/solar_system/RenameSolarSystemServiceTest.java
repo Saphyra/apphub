@@ -1,16 +1,13 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.solar_system;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.SolarSystemModel;
 import com.github.saphyra.apphub.lib.common_util.ValidationUtil;
 import com.github.saphyra.apphub.lib.common_util.collection.OptionalHashMap;
 import com.github.saphyra.apphub.lib.common_util.collection.OptionalMap;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.solar_system.SolarSystem;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.solar_system.SolarSystemConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.solar_system.SolarSystems;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.event_loop.EventLoop;
 import com.github.saphyra.apphub.test.common.ExceptionValidator;
@@ -36,13 +33,9 @@ public class RenameSolarSystemServiceTest {
     private static final UUID USER_ID = UUID.randomUUID();
     private static final UUID SOLAR_SYSTEM_ID = UUID.randomUUID();
     private static final String NEW_NAME = "new-name";
-    private static final UUID GAME_ID = UUID.randomUUID();
 
     @Mock
     private GameCache gameCache;
-
-    @Mock
-    private SolarSystemConverter solarSystemConverter;
 
     @InjectMocks
     private RenameSolarSystemService underTest;
@@ -57,9 +50,6 @@ public class RenameSolarSystemServiceTest {
     private SolarSystem solarSystem;
 
     @Mock
-    private SolarSystemModel model;
-
-    @Mock
     private EventLoop eventLoop;
 
     @Mock
@@ -67,9 +57,6 @@ public class RenameSolarSystemServiceTest {
 
     @Mock
     private SolarSystems solarSystems;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Test
     public void blankName() {
@@ -96,9 +83,6 @@ public class RenameSolarSystemServiceTest {
 
         OptionalMap<UUID, String> customNames = new OptionalHashMap<>();
         given(solarSystem.getCustomNames()).willReturn(customNames);
-        given(solarSystemConverter.toModel(GAME_ID, solarSystem)).willReturn(model);
-        given(gameData.getGameId()).willReturn(GAME_ID);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         underTest.rename(USER_ID, SOLAR_SYSTEM_ID, NEW_NAME);
 
@@ -107,7 +91,6 @@ public class RenameSolarSystemServiceTest {
         argumentCaptor.getValue()
             .run();
 
-        verify(progressDiff).save(model);
         assertThat(customNames).containsEntry(USER_ID, NEW_NAME);
     }
 }

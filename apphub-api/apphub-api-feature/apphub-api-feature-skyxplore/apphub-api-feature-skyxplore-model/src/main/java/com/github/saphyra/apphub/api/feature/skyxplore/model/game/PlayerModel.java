@@ -11,6 +11,7 @@ import java.util.UUID;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
+//TODO make it independent from GameItem
 public class PlayerModel extends GameItem {
     private UUID userId;
     private UUID allianceId;

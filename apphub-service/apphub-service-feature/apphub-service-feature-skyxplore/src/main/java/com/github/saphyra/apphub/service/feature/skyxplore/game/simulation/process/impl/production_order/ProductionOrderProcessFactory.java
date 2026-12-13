@@ -54,8 +54,6 @@ public class ProductionOrderProcessFactory implements ProcessFactory {
             .game(game)
             .build();
 
-        game.getProgressDiff()
-            .save(process.toModel());
         game.getData()
             .getProcesses()
             .add(process);

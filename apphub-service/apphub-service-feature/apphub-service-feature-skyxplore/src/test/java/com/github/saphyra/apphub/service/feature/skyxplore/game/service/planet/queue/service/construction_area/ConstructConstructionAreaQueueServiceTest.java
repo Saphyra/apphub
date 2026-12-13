@@ -1,15 +1,12 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.queue.service.construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ConstructionModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.QueueItemType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area.ConstructionArea;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area.ConstructionAreas;
@@ -44,13 +41,9 @@ class ConstructConstructionAreaQueueServiceTest {
     private static final Integer PRIORITY = 4;
     private static final String DATA_ID = "data-id";
     private static final UUID USER_ID = UUID.randomUUID();
-    private static final UUID GAME_ID = UUID.randomUUID();
 
     @Mock
     private GameCache gameCache;
-
-    @Mock
-    private ConstructionConverter constructionConverter;
 
     @Mock
     private CancelConstructionAreaConstructionService cancelConstructionAreaConstructionService;
@@ -81,12 +74,6 @@ class ConstructConstructionAreaQueueServiceTest {
 
     @Mock
     private EventLoop eventLoop;
-
-    @Mock
-    private GameProgressDiff gameProgressDiff;
-
-    @Mock
-    private ConstructionModel constructionModel;
 
     @Test
     void getType() {
@@ -127,14 +114,10 @@ class ConstructConstructionAreaQueueServiceTest {
             invocation.getArgument(0, Runnable.class).run();
             return ExecutionResult.success(null);
         });
-        given(game.getProgressDiff()).willReturn(gameProgressDiff);
-        given(gameData.getGameId()).willReturn(GAME_ID);
-        given(constructionConverter.toModel(GAME_ID, construction)).willReturn(constructionModel);
 
         underTest.setPriority(USER_ID, LOCATION, CONSTRUCTION_ID, PRIORITY);
 
         then(construction).should().setPriority(PRIORITY);
-        then(gameProgressDiff).should().save(constructionModel);
     }
 
     @Test

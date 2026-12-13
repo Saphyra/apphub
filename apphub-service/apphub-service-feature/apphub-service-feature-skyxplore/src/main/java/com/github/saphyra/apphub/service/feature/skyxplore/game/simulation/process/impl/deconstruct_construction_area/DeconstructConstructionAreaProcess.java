@@ -7,7 +7,6 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstruction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.priority.PriorityType;
@@ -95,7 +94,6 @@ public class DeconstructConstructionAreaProcess implements Process {
     public void work() {
         DeconstructConstructionAreaProcessConditions conditions = applicationContextProxy.getBean(DeconstructConstructionAreaProcessConditions.class);
         DeconstructConstructionAreaProcessHelper helper = applicationContextProxy.getBean(DeconstructConstructionAreaProcessHelper.class);
-        GameProgressDiff progressDiff = game.getProgressDiff();
 
         if (status == ProcessStatus.CREATED) {
             helper.initiateDeconstructModules(game, deconstructionId);
@@ -118,7 +116,7 @@ public class DeconstructConstructionAreaProcess implements Process {
             return;
         }
 
-        helper.finishDeconstruction(progressDiff, gameData, deconstructionId);
+        helper.finishDeconstruction(gameData, deconstructionId);
         status = ProcessStatus.READY_TO_DELETE;
     }
 
@@ -130,9 +128,6 @@ public class DeconstructConstructionAreaProcess implements Process {
             .forEach(Process::cleanup);
 
         status = ProcessStatus.READY_TO_DELETE;
-
-        game.getProgressDiff()
-            .save(toModel());
     }
 
     @Override

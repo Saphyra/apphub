@@ -44,7 +44,5 @@ class RestSchedulerTickTask implements TickTask {
         RestProcess restProcess = restProcessFactory.create(game, citizen, restForTicks);
         gameData.getProcesses()
             .add(restProcess);
-        game.getProgressDiff()
-            .save(restProcess.toModel());
     }
 }

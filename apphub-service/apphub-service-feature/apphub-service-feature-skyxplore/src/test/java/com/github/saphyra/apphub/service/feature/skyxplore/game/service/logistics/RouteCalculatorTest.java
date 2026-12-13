@@ -1,7 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.logistics;
 
 import com.github.saphyra.apphub.lib.geometry.Coordinate;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.coordinate.ReferredCoordinate;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.coordinate.ReferredCoordinateFactory;
@@ -60,9 +59,6 @@ class RouteCalculatorTest {
     private StoredResources storedResources;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private GameData gameData;
 
     @Mock
@@ -75,12 +71,12 @@ class RouteCalculatorTest {
         given(gameData.getStoredResources()).willReturn(storedResources);
         given(storedResources.findByAllocatedByValidated(RESOURCE_DELIVERY_REQUEST_ID)).willReturn(storedResource);
         given(resourceDeliveryRequest.getReservedStorageId()).willReturn(RESERVED_STORAGE_ID);
-        given(referredCoordinateFactory.save(eq(progressDiff), eq(gameData), eq(REFERENCE_ID), any(), any()))
+        given(referredCoordinateFactory.save(eq(gameData), eq(REFERENCE_ID), any(), any()))
             .willAnswer(invocation ->
                 ReferredCoordinate.builder()
-                    .referenceId(invocation.getArgument(2, UUID.class))
-                    .coordinate(invocation.getArgument(3, Coordinate.class))
-                    .order(invocation.getArgument(4, Integer.class))
+                    .referenceId(invocation.getArgument(1, UUID.class))
+                    .coordinate(invocation.getArgument(2, Coordinate.class))
+                    .order(invocation.getArgument(3, Integer.class))
                     .build()
             );
     }
@@ -91,7 +87,7 @@ class RouteCalculatorTest {
         given(coordinateFinder.getCoordinateByReservedStorageId(gameData, RESERVED_STORAGE_ID)).willReturn(coordinate1);
         given(mapWeighter.getWeightedMap(gameData, LOCATION)).willReturn(Map.of(coordinate1, WEIGHT_LOW));
 
-        CustomAssertions.singleListAssertThat(underTest.calculateAndSaveForResourceDeliveryRequestId(progressDiff, gameData, LOCATION, REFERENCE_ID, RESOURCE_DELIVERY_REQUEST_ID))
+        CustomAssertions.singleListAssertThat(underTest.calculateAndSaveForResourceDeliveryRequestId(gameData, LOCATION, REFERENCE_ID, RESOURCE_DELIVERY_REQUEST_ID))
             .returns(REFERENCE_ID, ReferredCoordinate::getReferenceId)
             .returns(coordinate1, ReferredCoordinate::getCoordinate)
             .returns(0, ReferredCoordinate::getOrder);
@@ -125,12 +121,12 @@ class RouteCalculatorTest {
 
         Coordinate[] expectedRoute = new Coordinate[]{c00, c10, c20, c21, c22, c12, c02};
 
-        assertThat(underTest.calculateAndSaveForResourceDeliveryRequestId(progressDiff, gameData, LOCATION, REFERENCE_ID, RESOURCE_DELIVERY_REQUEST_ID))
+        assertThat(underTest.calculateAndSaveForResourceDeliveryRequestId(gameData, LOCATION, REFERENCE_ID, RESOURCE_DELIVERY_REQUEST_ID))
             .extracting(ReferredCoordinate::getCoordinate)
             .containsExactly(expectedRoute);
 
         for (int i = 0; i < expectedRoute.length; i++) {
-            then(referredCoordinateFactory).should().save(progressDiff, gameData, REFERENCE_ID, expectedRoute[i], i);
+            then(referredCoordinateFactory).should().save(gameData, REFERENCE_ID, expectedRoute[i], i);
         }
     }
 }

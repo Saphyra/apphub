@@ -14,6 +14,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Data
 @Builder(toBuilder = true)
+//TODO unused?
 public class SkyXploreGameCreationRequest {
     private UUID host;
     private Map<UUID, UUID> players; //<UserId, AllianceId>

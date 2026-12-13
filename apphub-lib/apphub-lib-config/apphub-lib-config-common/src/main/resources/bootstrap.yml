@@ -27,9 +27,6 @@ spring:
   threads:
     virtual:
       enabled: true
-liquibase:
-  changelog:
-    location: classpath:database/changelog-master.xml
 
 postgreSqlHost: ${PSQL_HOST}
 
@@ -44,12 +41,6 @@ hystryx:
       isolation:
         thread:
           timeoutInMilliseconds: 10000
-feign:
-  client:
-    config:
-      default:
-        connectTimeout: 5000
-        readTimeout: 30000
 
 aws:
   dynamoDb:

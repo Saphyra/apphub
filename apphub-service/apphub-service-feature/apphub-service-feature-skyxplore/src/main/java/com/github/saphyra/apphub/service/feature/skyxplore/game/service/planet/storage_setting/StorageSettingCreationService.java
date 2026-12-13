@@ -6,7 +6,6 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.StorageSettingFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.storage_setting.StorageSetting;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.storage_setting.StorageSettingConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage_setting.query.StorageSettingsResponseQueryService;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -23,7 +22,6 @@ public class StorageSettingCreationService {
     private final GameCache gameCache;
     private final StorageSettingsModelValidator storageSettingsModelValidator;
     private final StorageSettingFactory storageSettingFactory;
-    private final StorageSettingConverter storageSettingConverter;
     private final StorageSettingsResponseQueryService storageSettingsResponseQueryService;
 
     @SneakyThrows
@@ -44,9 +42,6 @@ public class StorageSettingCreationService {
                 game.getData()
                     .getStorageSettings()
                     .add(storageSetting);
-
-                game.getProgressDiff()
-                    .save(storageSettingConverter.toModel(game.getGameId(), storageSetting));
 
                 return storageSettingsResponseQueryService.getStorageSettings(userId, planetId);
             })

@@ -1,18 +1,14 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.DeconstructionModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area.ConstructionArea;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area.ConstructionAreas;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstruction;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.DeconstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.DeconstructionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstructions;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.planet.Planet;
@@ -41,16 +37,12 @@ class DeconstructConstructionAreaServiceTest {
     private static final UUID CONSTRUCTION_AREA_ID = UUID.randomUUID();
     private static final UUID USER_ID = UUID.randomUUID();
     private static final UUID PLANET_ID = UUID.randomUUID();
-    private static final UUID GAME_ID = UUID.randomUUID();
 
     @Mock
     private GameCache gameCache;
 
     @Mock
     private DeconstructionFactory deconstructionFactory;
-
-    @Mock
-    private DeconstructionConverter deconstructionConverter;
 
     @Mock
     private DeconstructConstructionAreaProcessFactory deconstructConstructionAreaProcessFactory;
@@ -95,19 +87,10 @@ class DeconstructConstructionAreaServiceTest {
     private EventLoop eventLoop;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
-    private DeconstructionModel deconstructionModel;
-
-    @Mock
     private DeconstructConstructionAreaProcess process;
 
     @Mock
     private Processes processes;
-
-    @Mock
-    private ProcessModel processModel;
 
     @Test
     void forbiddenOperation() {
@@ -172,24 +155,18 @@ class DeconstructConstructionAreaServiceTest {
         given(gameData.getDeconstructions()).willReturn(deconstructions);
         given(deconstructions.findByExternalReference(CONSTRUCTION_AREA_ID)).willReturn(Optional.empty());
         given(game.getEventLoop()).willReturn(eventLoop);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(eventLoop.processWithWait(any())).willAnswer(invocation -> {
             invocation.getArgument(0, Runnable.class).run();
             return ExecutionResult.success(null);
         });
         given(deconstructionFactory.create(CONSTRUCTION_AREA_ID, PLANET_ID)).willReturn(deconstruction);
-        given(gameData.getGameId()).willReturn(GAME_ID);
-        given(deconstructionConverter.toModel(GAME_ID, deconstruction)).willReturn(deconstructionModel);
         given(deconstructConstructionAreaProcessFactory.create(game, deconstruction)).willReturn(process);
         given(gameData.getProcesses()).willReturn(processes);
-        given(process.toModel()).willReturn(processModel);
 
         underTest.deconstructConstructionArea(USER_ID, CONSTRUCTION_AREA_ID);
 
         then(deconstructions).should().add(deconstruction);
-        then(progressDiff).should().save(deconstructionModel);
         then(processes).should().add(process);
-        then(progressDiff).should().save(processModel);
         then(cancelConstructionOfBuildingModuleService).should().cancelConstructionOfConstructionAreaBuildingModules(game, CONSTRUCTION_AREA_ID);
     }
 }

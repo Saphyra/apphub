@@ -3,6 +3,7 @@ package com.github.saphyra.apphub.service.feature.skyxplore.config;
 import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
 import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
+import com.github.saphyra.apphub.lib.common_util.DateTimeConverter;
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
 import com.github.saphyra.apphub.lib.common_util.Random;
 import com.github.saphyra.apphub.lib.common_util.RomanNumberConverter;
@@ -32,6 +33,11 @@ import java.util.concurrent.BlockingQueue;
 @Configuration
 @Import(AccountDeletedRabbitMqConsumerConfig.class)
 public class SkyXploreBeanConfiguration {
+    @Bean
+    DateTimeConverter dateTimeConverter() {
+        return new DateTimeConverter();
+    }
+
     @Bean
     Random random() {
         return new Random();

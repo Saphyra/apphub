@@ -52,7 +52,6 @@ public class StorageSettingProcessFactory implements ProcessFactory {
         UUID processId = idGenerator.randomUuid();
 
         ReservedStorage reservedStorage = reservedStorageFactory.save(
-            game.getProgressDiff(),
             game.getData(),
             containerId,
             ContainerType.STORAGE,
@@ -76,8 +75,6 @@ public class StorageSettingProcessFactory implements ProcessFactory {
         game.getData()
             .getProcesses()
             .add(process);
-        game.getProgressDiff()
-            .save(process.toModel());
 
         return process;
     }

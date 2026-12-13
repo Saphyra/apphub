@@ -1,10 +1,8 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.deconstruct_building_module;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModule;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstruction;
@@ -33,7 +31,7 @@ class DeconstructBuildingModuleProcessHelper {
         workProcessFactory.save(game, deconstruction.getLocation(), processId, requiredWorkPoints, SkillType.BUILDING);
     }
 
-    void finishDeconstruction(GameProgressDiff progressDiff, GameData gameData, UUID deconstructionId) {
+    void finishDeconstruction(GameData gameData, UUID deconstructionId) {
         Deconstruction deconstruction = gameData.getDeconstructions()
             .findByIdValidated(deconstructionId);
 
@@ -43,10 +41,8 @@ class DeconstructBuildingModuleProcessHelper {
 
         gameData.getBuildingModules()
             .remove(buildingModule);
-        progressDiff.delete(buildingModuleId, GameItemType.BUILDING_MODULE, buildingModule.isExisting());
 
         gameData.getDeconstructions()
             .remove(deconstruction);
-        progressDiff.delete(deconstructionId, GameItemType.DECONSTRUCTION, deconstruction.isExisting());
     }
 }

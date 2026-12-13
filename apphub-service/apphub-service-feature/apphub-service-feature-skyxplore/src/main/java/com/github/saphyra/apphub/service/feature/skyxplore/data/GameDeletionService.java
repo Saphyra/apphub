@@ -1,13 +1,12 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.data;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItem;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameModel;
 import com.github.saphyra.apphub.lib.common_domain.DeleteByUserIdDao;
 import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.game.GameDao;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.player.PlayerDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDto;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.PlayerDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +32,7 @@ public class GameDeletionService implements DeleteByUserIdDao {
         log.info("Processing games for deletion of user {}", userId);
         List<UUID> deletedGameIds = gameDao.getByHost(userId)
             .stream()
-            .map(GameItem::getGameId)
+            .map(GameDto::getGameId)
             .peek(gameId -> log.info("Deleting game by id {} of host {}", gameId, userId))
             .peek(this::markGameForDeletion)
             .toList();
@@ -41,15 +40,15 @@ public class GameDeletionService implements DeleteByUserIdDao {
         playerDao.getByUserId(userId)
             .stream()
             .filter(playerModel -> !deletedGameIds.contains(playerModel.getGameId()))
-            .peek(playerModel -> log.info("Setting player {} to AI", playerModel.getId()))
+            .peek(playerModel -> log.info("Setting player {} to AI", playerModel.getPlayerId()))
             .peek(playerModel -> playerModel.setAi(true))
-            .peek(playerModel -> playerModel.setUsername(playerModel.getUsername() + " (AI)"))
+            .peek(playerModel -> playerModel.setPlayerName(playerModel.getPlayerName() + " (AI)"))
             .forEach(playerDao::save);
     }
 
     @Transactional
     public void deleteByGameId(UUID gameId, UUID userId) {
-        GameModel gameModel = gameDao.findById(gameId)
+        GameDto gameModel = gameDao.findById(gameId)
             .orElseThrow(() -> ExceptionFactory.notLoggedException(HttpStatus.NOT_FOUND, ErrorCode.GAME_NOT_FOUND, "Game not found with id " + gameId));
 
         if (!gameModel.getHost().equals(userId)) {
@@ -62,10 +61,10 @@ public class GameDeletionService implements DeleteByUserIdDao {
     private void markGameForDeletion(UUID gameId) {
         gameCache.delete(gameId);
 
-        GameModel gameModel = gameDao.findByIdValidated(gameId);
-        gameModel.setMarkedForDeletion(true);
-        gameModel.setMarkedForDeletionAt(dateTimeUtil.getCurrentDateTime());
+        GameDto game = gameDao.findByIdValidated(gameId);
+        game.setMarkedForDeletion(true);
+        game.setMarkedForDeletionAt(dateTimeUtil.getCurrentDateTime());
 
-        gameDao.save(gameModel);
+        gameDao.save(game);
     }
 }

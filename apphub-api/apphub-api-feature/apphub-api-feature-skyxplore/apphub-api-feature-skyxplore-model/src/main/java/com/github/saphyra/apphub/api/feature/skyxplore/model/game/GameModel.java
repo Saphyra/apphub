@@ -12,6 +12,7 @@ import java.util.UUID;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
+//TODO make it independent from GameItem
 public class GameModel extends GameItem {
     private UUID host;
     private String name;

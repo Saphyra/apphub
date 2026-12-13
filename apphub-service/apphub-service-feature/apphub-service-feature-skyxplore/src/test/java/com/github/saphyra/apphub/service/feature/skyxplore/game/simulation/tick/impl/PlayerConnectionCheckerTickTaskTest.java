@@ -3,12 +3,12 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick
 import com.github.saphyra.apphub.lib.common_domain.OneParamResponse;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEventName;
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.main.SkyXploreGameMainWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.PauseGameService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick.TickTaskOrder;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.main.SkyXploreGameMainWebSocketHandler;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -18,7 +18,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
@@ -59,14 +58,14 @@ class PlayerConnectionCheckerTickTaskTest {
 
     @Test
     void shouldProcess(){
-        given(game.getTick()).willReturn(new AtomicLong(10));
+        given(game.getTick()).willReturn(10L);
 
         assertThat(underTest.shouldProcess(game)).isTrue();
     }
 
     @Test
     void shouldNotProcess(){
-        given(game.getTick()).willReturn(new AtomicLong(9));
+        given(game.getTick()).willReturn(9L);
 
         assertThat(underTest.shouldProcess(game)).isFalse();
     }

@@ -1,12 +1,10 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick.impl;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.CitizenMoraleProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.CitizenProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizen;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizens;
@@ -56,9 +54,6 @@ class RestSchedulerTickTaskTest {
     private GameData gameData;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private Citizen allocatedCitizen;
 
     @Mock
@@ -91,12 +86,6 @@ class RestSchedulerTickTaskTest {
     @Mock
     private Processes processes;
 
-    @Mock
-    private ProcessModel idleModel;
-
-    @Mock
-    private ProcessModel tiredModel;
-
     @Test
     void getOrder() {
         assertThat(underTest.getOrder()).isEqualTo(TickTaskOrder.REST_SCHEDULER);
@@ -127,15 +116,10 @@ class RestSchedulerTickTaskTest {
         given(restProcessFactory.create(game, idleCitizen, MIN_REST_TICKS)).willReturn(idleProcess);
         given(restProcessFactory.create(game, tiredCitizen, EXHAUSTED_REST_TICKS)).willReturn(tiredProcess);
         given(gameData.getProcesses()).willReturn(processes);
-        given(idleProcess.toModel()).willReturn(idleModel);
-        given(tiredProcess.toModel()).willReturn(tiredModel);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         underTest.process(game);
 
         verify(processes).add(tiredProcess);
         verify(processes).add(idleProcess);
-        verify(progressDiff).save(idleModel);
-        verify(progressDiff).save(tiredModel);
     }
 }

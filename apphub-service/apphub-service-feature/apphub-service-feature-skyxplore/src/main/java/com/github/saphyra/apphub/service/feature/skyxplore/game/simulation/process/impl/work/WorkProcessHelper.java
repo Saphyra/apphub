@@ -1,10 +1,8 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.work;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizen;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen_allocation.CitizenAllocationFactory;
@@ -27,7 +25,7 @@ class WorkProcessHelper {
     private final CitizenEfficiencyCalculator citizenEfficiencyCalculator;
     private final CitizenUpdateService citizenUpdateService;
 
-    int work(GameProgressDiff progressDiff, GameData gameData, UUID processId, SkillType skillType, int workPointsLeft) {
+    int work(GameData gameData, UUID processId, SkillType skillType, int workPointsLeft) {
         int defaultWorkPointsPerTick = gameProperties.getCitizen()
             .getWorkPointsPerTick();
 
@@ -40,16 +38,16 @@ class WorkProcessHelper {
         int maxWorkPoints = (int) Math.floor(citizenEfficiency * defaultWorkPointsPerTick);
         int completedWorkPoints = Math.min(maxWorkPoints, workPointsLeft);
 
-        citizenUpdateService.updateCitizen(progressDiff, gameData, citizenId, completedWorkPoints, skillType);
+        citizenUpdateService.updateCitizen(gameData, citizenId, completedWorkPoints, skillType);
 
         return completedWorkPoints;
     }
 
-    boolean tryAllocateCitizen(GameProgressDiff progressDiff, GameData gameData, UUID location, UUID processId, SkillType skillType) {
+    boolean tryAllocateCitizen(GameData gameData, UUID location, UUID processId, SkillType skillType) {
         Optional<UUID> maybeAvailableCitizen = getBestSuitableCitizen(gameData, location, skillType);
 
         if (maybeAvailableCitizen.isPresent()) {
-            citizenAllocationFactory.save(progressDiff, gameData, maybeAvailableCitizen.get(), processId);
+            citizenAllocationFactory.save(gameData, maybeAvailableCitizen.get(), processId);
 
             return true;
         }
@@ -67,13 +65,9 @@ class WorkProcessHelper {
             .map(BiWrapper::getEntity1);
     }
 
-    void releaseCitizen(GameProgressDiff progressDiff, GameData gameData, UUID processId) {
+    void releaseCitizen(GameData gameData, UUID processId) {
         gameData.getCitizenAllocations()
             .findByProcessId(processId)
-            .ifPresent(citizenAllocation -> {
-                gameData.getCitizenAllocations()
-                    .remove(citizenAllocation);
-                progressDiff.delete(citizenAllocation.getCitizenAllocationId(), GameItemType.CITIZEN_ALLOCATION, citizenAllocation.isExisting());
-            });
+            .ifPresent(citizenAllocation -> gameData.getCitizenAllocations().remove(citizenAllocation));
     }
 }

@@ -1,7 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.logistics;
 
 import com.github.saphyra.apphub.lib.geometry.Coordinate;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.coordinate.ReferredCoordinate;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.coordinate.ReferredCoordinateFactory;
@@ -36,7 +35,7 @@ public class RouteCalculator {
     private final ReferredCoordinateFactory referredCoordinateFactory;
     private final CoordinateFinder coordinateFinder;
 
-    public List<ReferredCoordinate> calculateAndSaveForResourceDeliveryRequestId(GameProgressDiff progressDiff, GameData gameData, UUID location, UUID referenceId, UUID resourceDeliveryRequestId) {
+    public List<ReferredCoordinate> calculateAndSaveForResourceDeliveryRequestId(GameData gameData, UUID location, UUID referenceId, UUID resourceDeliveryRequestId) {
         ResourceDeliveryRequest request = gameData.getResourceDeliveryRequests()
             .findByIdValidated(resourceDeliveryRequestId);
         StoredResource storedResource = gameData.getStoredResources()
@@ -45,15 +44,15 @@ public class RouteCalculator {
         Coordinate startPoint = coordinateFinder.getCoordinateByStoredResource(gameData, storedResource);
         Coordinate endPoint = coordinateFinder.getCoordinateByReservedStorageId(gameData, request.getReservedStorageId());
 
-        return calculateAndSaveRoute(progressDiff, gameData, location, referenceId, startPoint, endPoint);
+        return calculateAndSaveRoute(gameData, location, referenceId, startPoint, endPoint);
     }
 
-    private List<ReferredCoordinate> calculateAndSaveRoute(GameProgressDiff progressDiff, GameData gameData, UUID location, UUID referenceId, Coordinate startPoint, Coordinate endPoint) {
+    private List<ReferredCoordinate> calculateAndSaveRoute(GameData gameData, UUID location, UUID referenceId, Coordinate startPoint, Coordinate endPoint) {
         List<Coordinate> shortestRoute = calculateRoute(gameData, location, startPoint, endPoint);
 
         List<ReferredCoordinate> result = new ArrayList<>();
         for (int i = 0; i < shortestRoute.size(); i++) {
-            result.add(referredCoordinateFactory.save(progressDiff, gameData, referenceId, shortestRoute.get(i), i));
+            result.add(referredCoordinateFactory.save(gameData, referenceId, shortestRoute.get(i), i));
         }
 
         return result;
@@ -76,7 +75,7 @@ public class RouteCalculator {
                 .mapToInt(map::get)
                 .sum();
             if (routeWeight < shortestRouteWeight) {
-                Coordinate lastWaypoint = route.get(route.size() - 1);
+                Coordinate lastWaypoint = route.getLast();
                 if (lastWaypoint.equals(endPoint)) {
                     shortestRoute = route;
                     shortestRouteWeight = routeWeight;

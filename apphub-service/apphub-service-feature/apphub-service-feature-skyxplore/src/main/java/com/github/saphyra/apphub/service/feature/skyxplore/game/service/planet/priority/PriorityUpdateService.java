@@ -5,7 +5,6 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.PriorityValidator;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.priority.Priority;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.priority.PriorityConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.priority.PriorityType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,7 +19,6 @@ import java.util.UUID;
 public class PriorityUpdateService {
     private final GameCache gameCache;
     private final PriorityValidator priorityValidator;
-    private final PriorityConverter priorityConverter;
 
     public void updatePriority(UUID userId, UUID planetId, String priorityTypeString, Integer newPriority) {
         priorityValidator.validate(newPriority);
@@ -39,12 +37,7 @@ public class PriorityUpdateService {
             .findByLocationAndType(planetId, priorityType);
 
         game.getEventLoop()
-            .processWithWait(() -> {
-                priority.setValue(newPriority);
-
-                game.getProgressDiff()
-                    .save(priorityConverter.toModel(game.getGameId(), priority));
-            })
+            .processWithWait(() -> priority.setValue(newPriority))
             .getOrThrow();
     }
 }

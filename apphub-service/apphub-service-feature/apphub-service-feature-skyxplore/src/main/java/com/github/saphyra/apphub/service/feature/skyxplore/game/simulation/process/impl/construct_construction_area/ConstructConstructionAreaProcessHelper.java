@@ -1,9 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.construct_construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage.AllocationRemovalService;
@@ -33,7 +31,7 @@ class ConstructConstructionAreaProcessHelper {
     }
 
     void startWork(Game game, UUID processId, UUID constructionId) {
-        storedResourceService.useResources(game.getProgressDiff(), game.getData(), processId);
+        storedResourceService.useResources(game.getData(), processId);
 
         Construction construction = game.getData()
             .getConstructions()
@@ -42,16 +40,14 @@ class ConstructConstructionAreaProcessHelper {
         workProcessFactory.save(game, construction.getLocation(), processId, construction.getRequiredWorkPoints(), SkillType.BUILDING);
     }
 
-    void finishConstruction(GameProgressDiff progressDiff, GameData gameData, UUID constructionId) {
+    void finishConstruction(GameData gameData, UUID constructionId) {
         log.info("Finishing constructionArea construction...");
         Construction construction = gameData.getConstructions()
             .findByIdValidated(constructionId);
 
-        allocationRemovalService.removeAllocationsAndReservations(progressDiff, gameData, constructionId);
+        allocationRemovalService.removeAllocationsAndReservations(gameData, constructionId);
 
         gameData.getConstructions()
             .remove(construction);
-
-        progressDiff.delete(constructionId, GameItemType.CONSTRUCTION, construction.isExisting());
     }
 }

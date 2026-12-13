@@ -1,0 +1,19 @@
+package com.github.saphyra.apphub.service.feature.skyxplore.data.saved.save;
+
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+@Data
+@Builder
+public class GameSave {
+    private final UUID gameId;
+    private final UUID gameSaveId;
+    private final LocalDateTime saved;
+    private final UUID storedFileId;
+}

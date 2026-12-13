@@ -1,18 +1,14 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.terraformation;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.SurfaceModel;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SurfaceType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorage;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorages;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.surface.Surface;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.surface.SurfaceConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.surface.Surfaces;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage.AllocationRemovalService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage.StoredResourceService;
@@ -38,7 +34,6 @@ class TerraformationProcessHelperTest {
     private static final UUID RESERVED_STORAGE_ID = UUID.randomUUID();
     private static final Integer REQUIRED_WORK_POINTS = 1000;
     private static final UUID EXTERNAL_REFERENCE = UUID.randomUUID();
-    private static final UUID GAME_ID = UUID.randomUUID();
 
     @Mock
     private WorkProcessFactory workProcessFactory;
@@ -51,9 +46,6 @@ class TerraformationProcessHelperTest {
 
     @Mock
     private StoredResourceService storedResourceService;
-
-    @Mock
-    private SurfaceConverter surfaceConverter;
 
     @InjectMocks
     private TerraformationProcessHelper underTest;
@@ -82,12 +74,6 @@ class TerraformationProcessHelperTest {
     @Mock
     private Surface surface;
 
-    @Mock
-    private SurfaceModel surfaceModel;
-
-    @Mock
-    private GameProgressDiff progressDiff;
-
     @Test
     void createResourceRequestProcess() {
         given(game.getData()).willReturn(gameData);
@@ -110,7 +96,7 @@ class TerraformationProcessHelperTest {
 
         underTest.startWork(game, PROCESS_ID, CONSTRUCTION_ID);
 
-        then(storedResourceService).should().useResources(game.getProgressDiff(), gameData, CONSTRUCTION_ID);
+        then(storedResourceService).should().useResources(gameData, CONSTRUCTION_ID);
         then(workProcessFactory).should().save(game, LOCATION, PROCESS_ID, REQUIRED_WORK_POINTS, SkillType.BUILDING);
     }
 
@@ -122,16 +108,11 @@ class TerraformationProcessHelperTest {
         given(gameData.getSurfaces()).willReturn(surfaces);
         given(surfaces.findByIdValidated(EXTERNAL_REFERENCE)).willReturn(surface);
         given(construction.getData()).willReturn(SurfaceType.LAKE.name());
-        given(gameData.getGameId()).willReturn(GAME_ID);
-        given(surfaceConverter.toModel(GAME_ID, surface)).willReturn(surfaceModel);
-        given(construction.isExisting()).willReturn(true);
 
-        underTest.finishConstruction(progressDiff, gameData, CONSTRUCTION_ID);
+        underTest.finishConstruction(gameData, CONSTRUCTION_ID);
 
-        then(allocationRemovalService).should().removeAllocationsAndReservations(progressDiff, gameData, CONSTRUCTION_ID);
+        then(allocationRemovalService).should().removeAllocationsAndReservations(gameData, CONSTRUCTION_ID);
         then(gameData.getConstructions()).should().remove(construction);
-        then(progressDiff).should().delete(CONSTRUCTION_ID, GameItemType.CONSTRUCTION, true);
         then(surface).should().setSurfaceType(SurfaceType.LAKE);
-        then(progressDiff).should().save(surfaceModel);
     }
 }

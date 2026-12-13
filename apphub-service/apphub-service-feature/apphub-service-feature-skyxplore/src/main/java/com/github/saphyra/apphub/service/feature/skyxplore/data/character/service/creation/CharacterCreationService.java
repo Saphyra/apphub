@@ -1,10 +1,10 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.data.character.service.creation;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.SkyXploreCharacterModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.PlayerModel;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.character.dao.CharacterDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.character.dao.SkyXploreCharacter;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.player.PlayerDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.PlayerDao;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -27,11 +27,11 @@ public class CharacterCreationService {
         characterDao.save(character);
 
         playerDao.getByUserId(userId)
-            .forEach(playerModel -> renamePlayer(playerModel, characterModel.getName()));
+            .forEach(player -> renamePlayer(player, characterModel.getName()));
     }
 
-    private void renamePlayer(PlayerModel playerModel, String name) {
-        playerModel.setUsername(name);
-        playerDao.save(playerModel);
+    private void renamePlayer(Player player, String name) {
+        player.setPlayerName(name);
+        playerDao.save(player);
     }
 }

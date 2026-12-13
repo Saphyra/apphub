@@ -93,18 +93,10 @@ spring:
               uri: http://${serviceHosts.modules}
               predicates:
                 - Path=/api/modules/**
-            - id: skyxplore-data
-              uri: http://${serviceHosts.skyxploreData}
+            - id: skyxplore
+              uri: http://${serviceHosts.skyxplore}
               predicates:
-                - Path=/api/skyxplore/data/**
-            - id: skyxplore-lobby
-              uri: http://${serviceHosts.skyxploreLobby}
-              predicates:
-                - Path=/api/skyxplore/lobby/**
-            - id: skyxplore-game
-              uri: http://${serviceHosts.skyxploreGame}
-              predicates:
-                - Path=/api/skyxplore/game/**
+                - Path=/api/skyxplore/**
             - id: training
               uri: http://${serviceHosts.training}
               predicates:

@@ -5,8 +5,8 @@ import com.github.saphyra.apphub.api.feature.skyxplore.request.CreateChatRoomReq
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.ChatRoomResponse;
 import com.github.saphyra.apphub.api.feature.skyxplore.server.game.platform.SkyXploreGameChatController;
 import com.github.saphyra.apphub.lib.common_domain.AccessToken;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.chat.create.CreateChatRoomService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

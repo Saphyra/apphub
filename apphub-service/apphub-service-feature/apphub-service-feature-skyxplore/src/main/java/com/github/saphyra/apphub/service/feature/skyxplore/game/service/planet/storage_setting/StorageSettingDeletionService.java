@@ -1,7 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage_setting;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.StorageSettingApiModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
@@ -47,8 +46,6 @@ public class StorageSettingDeletionService {
                     game.getData()
                         .getStorageSettings()
                         .remove(storageSetting);
-                    game.getProgressDiff()
-                        .delete(storageSettingId, GameItemType.STORAGE_SETTING, storageSetting.isExisting());
 
                     return storageSettingsResponseQueryService.getStorageSettings(userId, storageSetting.getLocation());
                 })

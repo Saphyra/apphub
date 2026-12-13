@@ -1,11 +1,9 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.common;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModule;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModules;
@@ -75,9 +73,6 @@ class CancelDeconstructionFacadeTest {
     private Process constructionAreaProcess;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private BuildingModules buildingModules;
 
     @Mock
@@ -121,7 +116,6 @@ class CancelDeconstructionFacadeTest {
         given(constructionAreaDeconstruction.getDeconstructionId()).willReturn(CONSTRUCTION_AREA_DECONSTRUCTION_ID);
         given(gameData.getProcesses()).willReturn(processes);
         given(processes.findByExternalReferenceAndTypeValidated(CONSTRUCTION_AREA_DECONSTRUCTION_ID, ProcessType.DECONSTRUCT_CONSTRUCTION_AREA)).willReturn(constructionAreaProcess);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(constructionAreaDeconstruction.getExternalReference()).willReturn(CONSTRUCTION_AREA_ID);
         given(gameData.getBuildingModules()).willReturn(buildingModules);
         given(buildingModules.getByConstructionAreaId(CONSTRUCTION_AREA_ID)).willReturn(List.of(buildingModule));
@@ -129,17 +123,13 @@ class CancelDeconstructionFacadeTest {
         given(deconstructions.findByExternalReference(BUILDING_MODULE_ID)).willReturn(Optional.of(buildingModuleDeconstruction));
         given(buildingModuleDeconstruction.getDeconstructionId()).willReturn(BUILDING_MODULE_DECONSTRUCTION_ID);
         given(processes.findByExternalReferenceAndTypeValidated(BUILDING_MODULE_DECONSTRUCTION_ID, ProcessType.DECONSTRUCT_BUILDING_MODULE)).willReturn(buildingModuleProcess);
-        given(buildingModuleDeconstruction.isExisting()).willReturn(true);
-        given(constructionAreaDeconstruction.isExisting()).willReturn(true);
 
         underTest.cancelDeconstructionOfConstructionArea(USER_ID, CONSTRUCTION_AREA_DECONSTRUCTION_ID);
 
         then(constructionAreaProcess).should().cleanup();
         then(deconstructions).should().remove(constructionAreaDeconstruction);
-        then(progressDiff).should().delete(CONSTRUCTION_AREA_DECONSTRUCTION_ID, GameItemType.DECONSTRUCTION, true);
         then(buildingModuleProcess).should().cleanup();
         then(deconstructions).should().remove(buildingModuleDeconstruction);
-        then(progressDiff).should().delete(BUILDING_MODULE_DECONSTRUCTION_ID, GameItemType.DECONSTRUCTION, true);
     }
 
     @Test
@@ -178,15 +168,12 @@ class CancelDeconstructionFacadeTest {
         given(gameData.getProcesses()).willReturn(processes);
         given(buildingModuleDeconstruction.getDeconstructionId()).willReturn(BUILDING_MODULE_DECONSTRUCTION_ID);
         given(processes.findByExternalReferenceAndTypeValidated(BUILDING_MODULE_DECONSTRUCTION_ID, ProcessType.DECONSTRUCT_BUILDING_MODULE)).willReturn(buildingModuleProcess);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(deconstructions.findByExternalReference(CONSTRUCTION_AREA_ID)).willReturn(Optional.empty());
-        given(buildingModuleDeconstruction.isExisting()).willReturn(true);
 
         underTest.cancelDeconstructionOfBuildingModule(USER_ID, BUILDING_MODULE_DECONSTRUCTION_ID);
 
         then(buildingModuleProcess).should().cleanup();
         then(deconstructions).should().remove(buildingModuleDeconstruction);
-        then(progressDiff).should().delete(BUILDING_MODULE_DECONSTRUCTION_ID, GameItemType.DECONSTRUCTION, true);
     }
 
     @Test
@@ -211,7 +198,6 @@ class CancelDeconstructionFacadeTest {
         given(gameData.getProcesses()).willReturn(processes);
         given(buildingModuleDeconstruction.getDeconstructionId()).willReturn(BUILDING_MODULE_DECONSTRUCTION_ID);
         given(processes.findByExternalReferenceAndTypeValidated(BUILDING_MODULE_DECONSTRUCTION_ID, ProcessType.DECONSTRUCT_BUILDING_MODULE)).willReturn(buildingModuleProcess);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(deconstructions.findByExternalReference(CONSTRUCTION_AREA_ID)).willReturn(Optional.of(constructionAreaDeconstruction));
         given(constructionAreaDeconstruction.getDeconstructionId()).willReturn(CONSTRUCTION_AREA_DECONSTRUCTION_ID);
         given(processes.findByExternalReferenceAndTypeValidated(CONSTRUCTION_AREA_DECONSTRUCTION_ID, ProcessType.DECONSTRUCT_CONSTRUCTION_AREA)).willReturn(constructionAreaProcess);
@@ -219,16 +205,12 @@ class CancelDeconstructionFacadeTest {
         given(buildingModules.getByConstructionAreaId(CONSTRUCTION_AREA_ID)).willReturn(List.of(buildingModule));
         given(buildingModule.getBuildingModuleId()).willReturn(BUILDING_MODULE_ID);
         given(deconstructions.findByExternalReference(BUILDING_MODULE_ID)).willReturn(Optional.of(buildingModuleDeconstruction));
-        given(buildingModuleDeconstruction.isExisting()).willReturn(true);
-        given(constructionAreaDeconstruction.isExisting()).willReturn(true);
 
         underTest.cancelDeconstructionOfBuildingModule(USER_ID, BUILDING_MODULE_DECONSTRUCTION_ID);
 
         then(buildingModuleProcess).should(times(2)).cleanup();
         then(deconstructions).should(times(2)).remove(buildingModuleDeconstruction);
-        then(progressDiff).should(times(2)).delete(BUILDING_MODULE_DECONSTRUCTION_ID, GameItemType.DECONSTRUCTION, true);
         then(constructionAreaProcess).should().cleanup();
         then(deconstructions).should().remove(constructionAreaDeconstruction);
-        then(progressDiff).should().delete(CONSTRUCTION_AREA_DECONSTRUCTION_ID, GameItemType.DECONSTRUCTION, true);
     }
 }

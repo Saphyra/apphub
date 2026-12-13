@@ -8,7 +8,6 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
@@ -58,9 +57,6 @@ class ConvoyProcessTest {
     private Process process;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private ConvoyProcessHelper helper;
 
     @BeforeEach
@@ -94,13 +90,12 @@ class ConvoyProcessTest {
     @Test
     void work_notArrived() {
         given(applicationContextProxy.getBean(ConvoyProcessHelper.class)).willReturn(helper);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(helper.move(game, LOCATION, PROCESS_ID, CONVOY_ID)).willReturn(false);
         given(game.getData()).willReturn(gameData);
 
         underTest.work();
 
-        then(helper).should().loadResources(progressDiff, gameData, CONVOY_ID);
+        then(helper).should().loadResources(gameData, CONVOY_ID);
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.IN_PROGRESS);
     }
@@ -108,14 +103,13 @@ class ConvoyProcessTest {
     @Test
     void work_waitingForUnload() {
         given(applicationContextProxy.getBean(ConvoyProcessHelper.class)).willReturn(helper);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(helper.move(game, LOCATION, PROCESS_ID, CONVOY_ID)).willReturn(true);
-        given(helper.unloadResources(progressDiff, gameData, CONVOY_ID)).willReturn(false);
+        given(helper.unloadResources(gameData, CONVOY_ID)).willReturn(false);
         given(game.getData()).willReturn(gameData);
 
         underTest.work();
 
-        then(helper).should().loadResources(progressDiff, gameData, CONVOY_ID);
+        then(helper).should().loadResources(gameData, CONVOY_ID);
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.IN_PROGRESS);
     }
@@ -123,15 +117,14 @@ class ConvoyProcessTest {
     @Test
     void work_done() {
         given(applicationContextProxy.getBean(ConvoyProcessHelper.class)).willReturn(helper);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(helper.move(game, LOCATION, PROCESS_ID, CONVOY_ID)).willReturn(true);
-        given(helper.unloadResources(progressDiff, gameData, CONVOY_ID)).willReturn(true);
+        given(helper.unloadResources(gameData, CONVOY_ID)).willReturn(true);
         given(game.getData()).willReturn(gameData);
 
         underTest.work();
 
-        then(helper).should().loadResources(progressDiff, gameData, CONVOY_ID);
-        then(helper).should().releaseCitizen(progressDiff, gameData, PROCESS_ID);
+        then(helper).should().loadResources(gameData, CONVOY_ID);
+        then(helper).should().releaseCitizen(gameData, PROCESS_ID);
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.DONE);
     }
@@ -139,18 +132,15 @@ class ConvoyProcessTest {
     @Test
     void cleanup() {
         given(applicationContextProxy.getBean(ConvoyProcessHelper.class)).willReturn(helper);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(gameData.getProcesses()).willReturn(processes);
         given(processes.getByExternalReference(PROCESS_ID)).willReturn(List.of(process));
-        given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
         given(game.getData()).willReturn(gameData);
 
         underTest.cleanup();
 
-        then(helper).should().releaseCitizen(progressDiff, gameData, PROCESS_ID);
-        then(helper).should().cleanup(progressDiff, gameData, CONVOY_ID);
+        then(helper).should().releaseCitizen(gameData, PROCESS_ID);
+        then(helper).should().cleanup(gameData, CONVOY_ID);
         then(process).should().cleanup();
-        then(progressDiff).should().save(underTest.toModel());
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
     }

@@ -8,7 +8,6 @@ import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.ProcessParamKeys;
@@ -93,7 +92,7 @@ public class ConvoyMovementProcess implements Process {
             int missingWorkPoints = requiredWorkPoints - completedWorkPoints;
             int workToBeDone = helper.getWorkPointsPerTick(gameData, citizenId, missingWorkPoints);
             log.info("Missing workPoints: {} - Citizen can work {} this tick.", missingWorkPoints, workToBeDone);
-            helper.work(game.getProgressDiff(), gameData, citizenId, SkillType.LOGISTICS, workToBeDone);
+            helper.work(gameData, citizenId, SkillType.LOGISTICS, workToBeDone);
 
             completedWorkPoints += workToBeDone;
             log.info("{} workPoints completed out of {}", completedWorkPoints, requiredWorkPoints);
@@ -107,11 +106,7 @@ public class ConvoyMovementProcess implements Process {
 
     @Override
     public void cleanup() {
-        GameProgressDiff progressDiff = game.getProgressDiff();
-
         status = ProcessStatus.READY_TO_DELETE;
-
-        progressDiff.save(toModel());
     }
 
     @Override

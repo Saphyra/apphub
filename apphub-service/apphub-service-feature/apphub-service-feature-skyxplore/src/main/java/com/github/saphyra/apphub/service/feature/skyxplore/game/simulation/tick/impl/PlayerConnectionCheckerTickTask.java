@@ -3,13 +3,13 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick
 import com.github.saphyra.apphub.lib.common_domain.OneParamResponse;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEventName;
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.main.SkyXploreGameMainWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.PauseGameService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick.TickTask;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick.TickTaskOrder;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.main.SkyXploreGameMainWebSocketHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -35,7 +35,7 @@ public class PlayerConnectionCheckerTickTask implements TickTask {
 
     @Override
     public boolean shouldProcess(Game game) {
-        return game.getTick().get() % 10 == 0;
+        return game.getTick() % 10 == 0;
     }
 
     @Override

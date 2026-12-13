@@ -12,7 +12,6 @@ import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.terrafo
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.terraforming.TerraformingPossibility;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionConverter;
@@ -50,7 +49,6 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
@@ -122,9 +120,6 @@ public class TerraformationServiceTest {
 
     @Mock
     private ConstructionAreas constructionAreas;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private ProcessModel processModel;
@@ -263,7 +258,6 @@ public class TerraformationServiceTest {
         given(gameData.getGameId()).willReturn(GAME_ID);
         given(terraformationProcess.toModel()).willReturn(processModel);
         given(constructionConverter.toModel(GAME_ID, terraformation)).willReturn(constructionModel);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(gameData.getStoredResources()).willReturn(storedResources);
         given(storedResources.getByContainerId(SURFACE_ID)).willReturn(List.of());
 
@@ -276,7 +270,5 @@ public class TerraformationServiceTest {
 
         verify(processes).add(terraformationProcess);
         verify(executionResult).getOrThrow();
-        then(progressDiff).should().save(processModel);
-        then(progressDiff).should().save(constructionModel);
     }
 }

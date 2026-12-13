@@ -57,8 +57,6 @@ public class ProductionDispatcherProcessFactory implements ProcessFactory {
         game.getData()
             .getProcesses()
             .add(process);
-        game.getProgressDiff()
-            .save(process.toModel());
 
         return process;
     }

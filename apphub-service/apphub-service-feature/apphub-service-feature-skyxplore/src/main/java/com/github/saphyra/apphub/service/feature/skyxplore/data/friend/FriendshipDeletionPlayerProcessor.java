@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.data.friend;
 
-import com.github.saphyra.apphub.service.feature.skyxplore.data.game.GameDao;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.player.PlayerDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.PlayerDao;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -24,7 +24,7 @@ public class FriendshipDeletionPlayerProcessor {
     private void process(UUID userId, UUID otherUserId) {
         gameDao.getByHost(userId)
             .stream()
-            .flatMap(gameModel -> playerDao.getByGameId(gameModel.getId()).stream())
+            .flatMap(gameDto -> playerDao.getByGameId(gameDto.getGameId()).stream())
             .filter(playerModel -> otherUserId.equals(playerModel.getUserId()))
             .peek(playerModel -> playerModel.setAi(true))
             .forEach(playerDao::save);

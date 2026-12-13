@@ -7,10 +7,8 @@ import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.ProcessParamKeys;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -38,6 +36,7 @@ class ConvoyMovementProcessFactoryTest {
     @Mock
     private UuidConverter uuidConverter;
 
+    @SuppressWarnings("unused")
     @Mock
     private ApplicationContextProxy applicationContextProxy;
 
@@ -57,13 +56,7 @@ class ConvoyMovementProcessFactoryTest {
     private GameData gameData;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private Processes processes;
-
-    @Mock
-    private Process process;
 
     @Test
     void getType() {
@@ -93,10 +86,7 @@ class ConvoyMovementProcessFactoryTest {
     void save() {
         given(idGenerator.randomUuid()).willReturn(PROCESS_ID);
         given(game.getData()).willReturn(gameData);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData().getProcesses()).willReturn(processes);
-        given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
-        given(uuidConverter.convertDomain(CITIZEN_ID)).willReturn(CITIZEN_ID_STRING);
 
         ConvoyMovementProcess result = underTest.save(game, LOCATION, EXTERNAL_REFERENCE, CITIZEN_ID, REQUIRED_WORK_POINTS);
 
@@ -105,7 +95,6 @@ class ConvoyMovementProcessFactoryTest {
             .returns(ProcessStatus.CREATED, ConvoyMovementProcess::getStatus)
             .returns(EXTERNAL_REFERENCE, ConvoyMovementProcess::getExternalReference);
 
-        then(progressDiff).should().save(result.toModel());
         then(processes).should().add(result);
     }
 }

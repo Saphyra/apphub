@@ -3,10 +3,8 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstruction;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.DeconstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.DeconstructionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.building_module.CancelConstructionOfBuildingModuleService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.deconstruct_construction_area.DeconstructConstructionAreaProcess;
@@ -23,7 +21,6 @@ import java.util.UUID;
 class DeconstructConstructionAreaService {
     private final GameCache gameCache;
     private final DeconstructionFactory deconstructionFactory;
-    private final DeconstructionConverter deconstructionConverter;
     private final DeconstructConstructionAreaProcessFactory deconstructConstructionAreaProcessFactory;
     private final CancelConstructionOfBuildingModuleService cancelConstructionOfBuildingModuleService;
 
@@ -51,16 +48,12 @@ class DeconstructConstructionAreaService {
 
         game.getEventLoop()
             .processWithWait(() -> {
-                GameProgressDiff progressDiff = game.getProgressDiff();
-
                 gameData.getDeconstructions()
                     .add(deconstruction);
-                progressDiff.save(deconstructionConverter.toModel(gameData.getGameId(), deconstruction));
 
                 DeconstructConstructionAreaProcess process = deconstructConstructionAreaProcessFactory.create(game, deconstruction);
                 gameData.getProcesses()
                     .add(process);
-                progressDiff.save(process.toModel());
 
                 cancelConstructionOfBuildingModuleService.cancelConstructionOfConstructionAreaBuildingModules(game, constructionAreaId);
             })

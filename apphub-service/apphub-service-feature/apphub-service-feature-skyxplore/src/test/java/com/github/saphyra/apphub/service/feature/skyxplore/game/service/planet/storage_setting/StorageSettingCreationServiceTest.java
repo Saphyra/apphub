@@ -1,18 +1,15 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage_setting;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.StorageSettingApiModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.StorageSettingModel;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.lib.concurrency.FutureWrapper;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.StorageSettingFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.planet.Planet;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.planet.Planets;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.storage_setting.StorageSetting;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.storage_setting.StorageSettingConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.storage_setting.StorageSettings;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage_setting.query.StorageSettingsResponseQueryService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.event_loop.EventLoop;
@@ -39,7 +36,6 @@ import static org.mockito.Mockito.verify;
 public class StorageSettingCreationServiceTest {
     private static final UUID USER_ID = UUID.randomUUID();
     private static final UUID PLANET_ID = UUID.randomUUID();
-    private static final UUID GAME_ID = UUID.randomUUID();
 
     @Mock
     private GameCache gameCache;
@@ -49,9 +45,6 @@ public class StorageSettingCreationServiceTest {
 
     @Mock
     private StorageSettingFactory storageSettingFactory;
-
-    @Mock
-    private StorageSettingConverter storageSettingConverter;
 
     @Mock
     private StorageSettingsResponseQueryService storageSettingsResponseQueryService;
@@ -69,9 +62,6 @@ public class StorageSettingCreationServiceTest {
     private StorageSettingApiModel request;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private EventLoop eventLoop;
 
     @Mock
@@ -85,9 +75,6 @@ public class StorageSettingCreationServiceTest {
 
     @Mock
     private StorageSetting storageSetting;
-
-    @Mock
-    private StorageSettingModel model;
 
     @Mock
     private StorageSettingApiModel apiModel;
@@ -130,10 +117,7 @@ public class StorageSettingCreationServiceTest {
 
         given(storageSettingFactory.create(request, PLANET_ID)).willReturn(storageSetting);
         given(gameData.getStorageSettings()).willReturn(storageSettings);
-        given(game.getGameId()).willReturn(GAME_ID);
-        given(storageSettingConverter.toModel(GAME_ID, storageSetting)).willReturn(model);
         given(storageSettingsResponseQueryService.getStorageSettings(USER_ID, PLANET_ID)).willReturn(List.of(apiModel));
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         List<StorageSettingApiModel> result = underTest.createStorageSetting(USER_ID, PLANET_ID, request);
 
@@ -144,7 +128,6 @@ public class StorageSettingCreationServiceTest {
             .call();
 
         verify(storageSettings).add(storageSetting);
-        verify(progressDiff).save(model);
         assertThat(result).containsExactly(apiModel);
     }
 }

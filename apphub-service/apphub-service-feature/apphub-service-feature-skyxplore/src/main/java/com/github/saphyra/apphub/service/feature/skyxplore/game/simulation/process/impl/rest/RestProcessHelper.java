@@ -1,14 +1,10 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.rest;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.CitizenMoraleProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizen;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.CitizenConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen_allocation.CitizenAllocation;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen_allocation.CitizenAllocationConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen_allocation.CitizenAllocationFactory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,8 +18,6 @@ import java.util.UUID;
 class RestProcessHelper {
     private final GameProperties gameProperties;
     private final CitizenAllocationFactory citizenAllocationFactory;
-    private final CitizenAllocationConverter citizenAllocationConverter;
-    private final CitizenConverter citizenConverter;
 
     double getMoraleBasedMultiplier(GameData gameData, UUID citizenId) {
         CitizenMoraleProperties moraleProperties = gameProperties.getCitizen()
@@ -39,25 +33,20 @@ class RestProcessHelper {
         return result;
     }
 
-    void allocateCitizen(GameProgressDiff progressDiff, GameData gameData, UUID processId, UUID citizenId) {
+    void allocateCitizen(GameData gameData, UUID processId, UUID citizenId) {
         CitizenAllocation citizenAllocation = citizenAllocationFactory.create(citizenId, processId);
 
         gameData.getCitizenAllocations()
             .add(citizenAllocation);
-        progressDiff.save(citizenAllocationConverter.toModel(gameData.getGameId(), citizenAllocation));
     }
 
-    void releaseCitizen(GameProgressDiff progressDiff, GameData gameData, UUID processId) {
+    void releaseCitizen(GameData gameData, UUID processId) {
         gameData.getCitizenAllocations()
             .findByProcessId(processId)
-            .ifPresent(citizenAllocation -> {
-                gameData.getCitizenAllocations()
-                    .remove(citizenAllocation);
-                progressDiff.delete(citizenAllocation.getCitizenAllocationId(), GameItemType.CITIZEN_ALLOCATION, citizenAllocation.isExisting());
-            });
+            .ifPresent(citizenAllocation -> gameData.getCitizenAllocations().remove(citizenAllocation));
     }
 
-    void increaseMorale(GameProgressDiff progressDiff, GameData gameData, UUID citizenId) {
+    void increaseMorale(GameData gameData, UUID citizenId) {
         Citizen citizen = gameData.getCitizens()
             .findByCitizenIdValidated(citizenId);
 
@@ -66,7 +55,5 @@ class RestProcessHelper {
             .getRegenPerTick();
 
         citizen.increaseMorale(moraleRegen);
-
-        progressDiff.save(citizenConverter.toModel(gameData.getGameId(), citizen));
     }
 }

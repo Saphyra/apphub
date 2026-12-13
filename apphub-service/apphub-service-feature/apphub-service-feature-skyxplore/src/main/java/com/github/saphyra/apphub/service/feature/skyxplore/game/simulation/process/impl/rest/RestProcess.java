@@ -9,7 +9,6 @@ import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.priority.PriorityType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
@@ -103,10 +102,9 @@ public class RestProcess implements Process {
         }
 
         RestProcessHelper helper = applicationContextProxy.getBean(RestProcessHelper.class);
-        GameProgressDiff progressDiff = game.getProgressDiff();
 
         if (!conditions.citizenAllocated(gameData, citizenId)) {
-            helper.allocateCitizen(progressDiff, gameData, processId, citizenId);
+            helper.allocateCitizen(gameData, processId, citizenId);
         }
 
         if (restedForTicks >= restForTicks) {
@@ -115,14 +113,14 @@ public class RestProcess implements Process {
         }
 
         restedForTicks += 1;
-        helper.increaseMorale(progressDiff, gameData, citizenId);
+        helper.increaseMorale(gameData, citizenId);
     }
 
     @Override
     public void cleanup() {
         RestProcessHelper helper = applicationContextProxy.getBean(RestProcessHelper.class);
 
-        helper.releaseCitizen(game.getProgressDiff(), gameData, processId);
+        helper.releaseCitizen(gameData, processId);
     }
 
     @Override

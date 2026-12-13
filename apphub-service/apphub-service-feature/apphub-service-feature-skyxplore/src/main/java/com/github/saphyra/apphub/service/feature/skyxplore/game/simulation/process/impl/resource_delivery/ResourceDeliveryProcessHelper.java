@@ -1,7 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.resource_delivery;
 
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizen;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen_allocation.CitizenAllocation;
@@ -56,14 +55,13 @@ class ResourceDeliveryProcessHelper {
     }
 
     private Integer assembleConvoy(Game game, UUID location, UUID processId, Citizen citizen, UUID resourceDeliveryRequestId, int toDeliver) {
-        GameProgressDiff progressDiff = game.getProgressDiff();
         GameData gameData = game.getData();
 
-        Convoy convoy = convoyFactory.save(progressDiff, gameData, location, resourceDeliveryRequestId, toDeliver);
+        Convoy convoy = convoyFactory.save(gameData, location, resourceDeliveryRequestId, toDeliver);
 
         ConvoyProcess process = convoyProcessFactory.save(game, location, processId, convoy.getConvoyId());
 
-        citizenAllocationFactory.save(progressDiff, gameData, citizen.getCitizenId(), process.getProcessId());
+        citizenAllocationFactory.save(gameData, citizen.getCitizenId(), process.getProcessId());
 
         return convoy.getCapacity();
     }

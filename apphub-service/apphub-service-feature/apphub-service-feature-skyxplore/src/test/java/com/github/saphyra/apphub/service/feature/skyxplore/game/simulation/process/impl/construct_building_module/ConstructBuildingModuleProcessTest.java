@@ -7,7 +7,6 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
@@ -64,9 +63,6 @@ class ConstructBuildingModuleProcessTest {
 
     @Mock
     private ConstructBuildingModuleProcessHelper helper;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private ConstructBuildingModuleProcessConditions conditions;
@@ -150,14 +146,13 @@ class ConstructBuildingModuleProcessTest {
         given(conditions.resourcesAvailable(gameData, PROCESS_ID, CONSTRUCTION_ID)).willReturn(true);
         given(conditions.hasWorkProcesses(gameData, PROCESS_ID)).willReturn(true);
         given(conditions.workFinished(gameData, PROCESS_ID)).willReturn(true);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData()).willReturn(gameData);
 
         underTest.work();
 
         then(helper).should().createResourceRequestProcess(game, LOCATION, PROCESS_ID, CONSTRUCTION_ID);
         then(helper).should(times(0)).startWork(game, PROCESS_ID, CONSTRUCTION_ID);
-        then(helper).should().finishConstruction(progressDiff, gameData, CONSTRUCTION_ID);
+        then(helper).should().finishConstruction(gameData, CONSTRUCTION_ID);
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
     }
@@ -166,13 +161,11 @@ class ConstructBuildingModuleProcessTest {
     void cleanup() {
         given(gameData.getProcesses()).willReturn(processes);
         given(processes.getByExternalReference(PROCESS_ID)).willReturn(List.of(process));
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData()).willReturn(gameData);
 
         underTest.cleanup();
 
         then(process).should().cleanup();
-        then(progressDiff).should().save(underTest.toModel());
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
     }

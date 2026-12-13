@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.production_dispatcher;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProductionRequestModel;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.ConstructionRequirements;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.StorageType;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.resource.ResourceData;
@@ -8,14 +7,12 @@ import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.resourc
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.ProductionProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModule;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_order.ProductionOrder;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_order.ProductionOrderFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_order.ProductionOrders;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_request.ProductionRequest;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_request.ProductionRequestConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_request.ProductionRequests;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorage;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorages;
@@ -47,7 +44,6 @@ class ProductionDispatcherProcessHelperTest {
     private static final UUID CONSTRUCTION_AREA_ID = UUID.randomUUID();
     private static final String RESOURCE_DATA_ID = "resource-data-id";
     private static final UUID PRODUCTION_ORDER_ID = UUID.randomUUID();
-    private static final UUID GAME_ID = UUID.randomUUID();
 
     @Mock
     private StorageCapacityService storageCapacityService;
@@ -63,9 +59,6 @@ class ProductionDispatcherProcessHelperTest {
 
     @Mock
     private ProductionOrderProcessFactory productionOrderProcessFactory;
-
-    @Mock
-    private ProductionRequestConverter productionRequestConverter;
 
     @Mock
     private BuildingModuleService buildingModuleService;
@@ -108,12 +101,6 @@ class ProductionDispatcherProcessHelperTest {
 
     @Mock
     private ProductionProperties productionProperties;
-
-    @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
-    private ProductionRequestModel productionRequestModel;
 
     @BeforeEach
     void setUp() {
@@ -162,18 +149,14 @@ class ProductionDispatcherProcessHelperTest {
         given(storageCapacityService.getOccupiedConstructionAreaCapacity(gameData, CONSTRUCTION_AREA_ID, StorageType.CONTAINER)).willReturn(60);
         given(gameProperties.getProduction()).willReturn(productionProperties);
         given(productionProperties.getProductionOrderMaxDispatchedRatio()).willReturn(0.25);
-        given(productionOrderFactory.save(progressDiff, gameData, PRODUCTION_REQUEST_ID, CONSTRUCTION_AREA_ID, RESOURCE_DATA_ID, 10)).willReturn(productionOrder);
+        given(productionOrderFactory.save(gameData, PRODUCTION_REQUEST_ID, CONSTRUCTION_AREA_ID, RESOURCE_DATA_ID, 10)).willReturn(productionOrder);
         given(productionOrder.getProductionOrderId()).willReturn(PRODUCTION_ORDER_ID);
-        given(game.getGameId()).willReturn(GAME_ID);
-        given(productionRequestConverter.toModel(GAME_ID, productionRequest)).willReturn(productionRequestModel);
         given(productionRequest.getProductionRequestId()).willReturn(PRODUCTION_REQUEST_ID);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
 
         assertThat(underTest.dispatch(game, LOCATION, PROCESS_ID, PRODUCTION_REQUEST_ID, MISSING_AMOUNT)).isEqualTo(10);
 
         then(productionOrderProcessFactory).should().save(game, LOCATION, PROCESS_ID, PRODUCTION_ORDER_ID);
         then(productionRequest).should().increaseDispatchedAmount(10);
-        then(progressDiff).should().save(productionRequestModel);
     }
 }

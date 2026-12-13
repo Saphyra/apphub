@@ -1,7 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.resource_request;
 
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_request.ProductionRequest;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_request.ProductionRequestFactory;
@@ -67,7 +66,6 @@ class ResourceRequestProcessHelper {
     }
 
      int initiateDelivery(Game game, UUID processId, UUID location, UUID reservedStorageId, int missingResourceAmount) {
-        GameProgressDiff progressDiff = game.getProgressDiff();
         GameData gameData = game.getData();
 
         String dataId = gameData.getReservedStorages()
@@ -76,7 +74,7 @@ class ResourceRequestProcessHelper {
 
         log.info("Attempting to deliver {} of {}", missingResourceAmount, dataId);
 
-        List<StoredResource> resourcesToDeliver = storedResourceService.prepareBatch(progressDiff, gameData, location, dataId, missingResourceAmount);
+        List<StoredResource> resourcesToDeliver = storedResourceService.prepareBatch(game.getData(), location, dataId, missingResourceAmount);
         log.info("Resources to deliver: {}", resourcesToDeliver);
 
         logisticsService.requestResourceDelivery(game, processId, location, reservedStorageId, resourcesToDeliver);
@@ -87,7 +85,7 @@ class ResourceRequestProcessHelper {
     }
 
      void createProductionRequest(Game game, UUID location, UUID processId, UUID reservedStorageId, int requestedAmount) {
-        ProductionRequest productionRequest = productionRequestFactory.save(game.getProgressDiff(), game.getData(), reservedStorageId, requestedAmount);
+        ProductionRequest productionRequest = productionRequestFactory.save(game.getData(), reservedStorageId, requestedAmount);
 
         productionDispatcherProcessFactory.save(game, location, processId, productionRequest.getProductionRequestId());
         log.info("Created: {}.", productionRequest);

@@ -3,7 +3,6 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.proc
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.UUID;
@@ -19,7 +18,7 @@ public interface Process extends Comparable<Process> {
 
     ProcessStatus getStatus();
 
-    default void scheduleWork(GameProgressDiff gameProgressDiff) {
+    default void scheduleWork() {
         if (getStatus() == ProcessStatus.READY_TO_DELETE) {
             return;
         }
@@ -33,8 +32,6 @@ public interface Process extends Comparable<Process> {
         } catch (Exception e) {
             throw new RuntimeException("Error occurred during processing of " + this, e);
         }
-
-        gameProgressDiff.save(toModel());
     }
 
     void work();

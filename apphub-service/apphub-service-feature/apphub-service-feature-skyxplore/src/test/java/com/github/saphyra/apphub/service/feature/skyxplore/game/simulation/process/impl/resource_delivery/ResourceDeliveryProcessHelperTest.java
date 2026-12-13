@@ -1,7 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.resource_delivery;
 
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizen;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizens;
@@ -91,9 +90,6 @@ class ResourceDeliveryProcessHelperTest {
     private Game game;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private ConvoyProcess convoyProcess;
 
     @Test
@@ -133,8 +129,7 @@ class ResourceDeliveryProcessHelperTest {
         given(citizenAllocations.stream()).willReturn(Stream.of(citizenAllocation));
         given(citizenAllocation.getCitizenId()).willReturn(UUID.randomUUID());
         given(citizen.getCitizenId()).willReturn(CITIZEN_ID);
-        given(game.getProgressDiff()).willReturn(progressDiff);
-        given(convoyFactory.save(progressDiff, gameData, LOCATION, RESOURCE_DELIVERY_REQUEST_ID, DELIVERY_NEEDED)).willReturn(convoy);
+        given(convoyFactory.save(gameData, LOCATION, RESOURCE_DELIVERY_REQUEST_ID, DELIVERY_NEEDED)).willReturn(convoy);
         given(convoy.getConvoyId()).willReturn(CONVOY_ID);
         given(convoy.getCapacity()).willReturn(CONVOY_CAPACITY);
         given(convoyProcessFactory.save(game, LOCATION, PROCESS_ID, CONVOY_ID)).willReturn(convoyProcess);
@@ -142,6 +137,6 @@ class ResourceDeliveryProcessHelperTest {
 
         assertThat(underTest.assembleConvoy(game, LOCATION, PROCESS_ID, RESOURCE_DELIVERY_REQUEST_ID, DELIVERY_NEEDED)).contains(CONVOY_CAPACITY);
 
-        then(citizenAllocationFactory).should().save(progressDiff, gameData, CITIZEN_ID, PROCESS_ID);
+        then(citizenAllocationFactory).should().save(gameData, CITIZEN_ID, PROCESS_ID);
     }
 }

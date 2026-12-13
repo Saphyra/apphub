@@ -60,8 +60,6 @@ class TickScheduler implements Runnable {
             .process(
                 () -> {
                     game.tick();
-                    game.getProgressDiff()
-                            .save(context.getGameModelConverter().convert(game));
 
                     context.getTickTasks()
                         .stream()

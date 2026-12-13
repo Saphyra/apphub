@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.building_module;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
@@ -67,14 +66,9 @@ public class CancelConstructionOfBuildingModuleService {
         gameData.getConstructions()
             .remove(construction);
 
-        allocationRemovalService.removeAllocationsAndReservations(game.getProgressDiff(), gameData, construction.getConstructionId());
-
-        game.getProgressDiff()
-            .delete(construction.getConstructionId(), GameItemType.CONSTRUCTION, construction.isExisting());
+        allocationRemovalService.removeAllocationsAndReservations(gameData, construction.getConstructionId());
 
         gameData.getBuildingModules()
             .remove(buildingModule);
-        game.getProgressDiff()
-            .delete(buildingModule.getBuildingModuleId(), GameItemType.BUILDING_MODULE, buildingModule.isExisting());
     }
 }

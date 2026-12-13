@@ -9,7 +9,6 @@ import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.ProcessParamKeys;
@@ -100,7 +99,6 @@ public class ProductionProcess implements Process {
     public void cleanup() {
         log.info("Cleaning up {}", this);
 
-        GameProgressDiff progressDiff = game.getProgressDiff();
         GameData gameData = game.getData();
 
         releaseBuildingModuleAllocation();
@@ -110,12 +108,9 @@ public class ProductionProcess implements Process {
             .forEach(Process::cleanup);
 
         status = ProcessStatus.READY_TO_DELETE;
-
-        progressDiff.save(toModel());
     }
 
     private void releaseBuildingModuleAllocation() {
-        GameProgressDiff progressDiff = game.getProgressDiff();
         GameData gameData = game.getData();
 
         gameData.getBuildingModuleAllocations()
@@ -123,7 +118,6 @@ public class ProductionProcess implements Process {
             .ifPresent(buildingModuleAllocation -> {
                 gameData.getBuildingModuleAllocations()
                     .remove(buildingModuleAllocation);
-                progressDiff.delete(buildingModuleAllocation.getBuildingModuleAllocationId(), GameItemType.BUILDING_MODULE_ALLOCATION, buildingModuleAllocation.isExisting());
                 log.info("Allocation for buildingModule {} is deleted.", buildingModuleAllocation.getBuildingModuleId());
             });
     }

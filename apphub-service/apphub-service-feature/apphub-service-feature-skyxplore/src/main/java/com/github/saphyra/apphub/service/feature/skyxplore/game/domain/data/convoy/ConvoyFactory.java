@@ -1,7 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.convoy;
 
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.logistics.ConvoyCapacityCalculator;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.logistics.RouteCalculator;
@@ -16,17 +15,15 @@ import java.util.UUID;
 @Slf4j
 public class ConvoyFactory {
     private final IdGenerator idGenerator;
-    private final ConvoyConverter convoyConverter;
     private final ConvoyCapacityCalculator convoyCapacityCalculator;
     private final RouteCalculator routeCalculator;
 
-    public Convoy save(GameProgressDiff progressDiff, GameData gameData, UUID location, UUID resourceDeliveryRequestId, int requestedCapacity) {
+    public Convoy save(GameData gameData, UUID location, UUID resourceDeliveryRequestId, int requestedCapacity) {
         int capacity = convoyCapacityCalculator.calculate(gameData, location, requestedCapacity);
         Convoy convoy = create(resourceDeliveryRequestId, capacity);
 
-        routeCalculator.calculateAndSaveForResourceDeliveryRequestId(progressDiff, gameData, location, convoy.getConvoyId(), resourceDeliveryRequestId);
+        routeCalculator.calculateAndSaveForResourceDeliveryRequestId(gameData, location, convoy.getConvoyId(), resourceDeliveryRequestId);
 
-        progressDiff.save(convoyConverter.toModel(gameData.getGameId(), convoy));
         gameData.getConvoys()
             .add(convoy);
 

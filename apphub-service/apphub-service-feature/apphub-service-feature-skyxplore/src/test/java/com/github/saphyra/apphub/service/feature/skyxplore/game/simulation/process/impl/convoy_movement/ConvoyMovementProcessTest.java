@@ -7,7 +7,6 @@ import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
@@ -49,9 +48,6 @@ class ConvoyMovementProcessTest {
 
     @Mock
     private UuidConverter uuidConverter;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     private ConvoyMovementProcess underTest;
 
@@ -95,14 +91,13 @@ class ConvoyMovementProcessTest {
     void work_workInProgress() {
         given(applicationContextProxy.getBean(ConvoyMovementProcessHelper.class)).willReturn(helper);
         given(helper.getWorkPointsPerTick(gameData, CITIZEN_ID, REQUIRED_WORK_POINTS - COMPLETED_WORK_POINTS)).willReturn(4);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData()).willReturn(gameData);
 
         underTest.work();
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.IN_PROGRESS);
 
-        then(helper).should().work(progressDiff, gameData, CITIZEN_ID, SkillType.LOGISTICS, 4);
+        then(helper).should().work(gameData, CITIZEN_ID, SkillType.LOGISTICS, 4);
     }
 
     @Test
@@ -110,25 +105,19 @@ class ConvoyMovementProcessTest {
         given(game.getData()).willReturn(gameData);
         given(applicationContextProxy.getBean(ConvoyMovementProcessHelper.class)).willReturn(helper);
         given(helper.getWorkPointsPerTick(gameData, CITIZEN_ID, REQUIRED_WORK_POINTS - COMPLETED_WORK_POINTS)).willReturn(7);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         underTest.work();
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.DONE);
 
-        then(helper).should().work(progressDiff, gameData, CITIZEN_ID, SkillType.LOGISTICS, 7);
+        then(helper).should().work(gameData, CITIZEN_ID, SkillType.LOGISTICS, 7);
     }
 
     @Test
     void cleanup() {
-        given(game.getProgressDiff()).willReturn(progressDiff);
-        given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
-        given(uuidConverter.convertDomain(CITIZEN_ID)).willReturn(CITIZEN_ID_STRING);
-
         underTest.cleanup();
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
-        then(progressDiff).should().save(underTest.toModel());
     }
 
     @Test

@@ -12,6 +12,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+//TODO unused?
 public class SkyXploreLoadGameRequest {
     private UUID host;
     private UUID gameId;

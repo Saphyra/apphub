@@ -66,8 +66,6 @@ public class WorkProcessFactory implements ProcessFactory {
             game.getData()
                 .getProcesses()
                 .add(process);
-            game.getProgressDiff()
-                .save(process.toModel());
 
             workPointsNeeded -= workPoints;
         }

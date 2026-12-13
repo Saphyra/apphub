@@ -1,16 +1,12 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.convoy;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ContainerType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ReservedStorageModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.StoredResourceModel;
 import com.github.saphyra.apphub.lib.geometry.Coordinate;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SurfaceType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.SurfaceProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen_allocation.CitizenAllocation;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen_allocation.CitizenAllocations;
@@ -20,12 +16,10 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.coor
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.coordinate.ReferredCoordinate;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorage;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorageConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.reserved_storage.ReservedStorages;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.resource_delivery_request.ResourceDeliveryRequest;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.resource_delivery_request.ResourceDeliveryRequests;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResource;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResourceConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResourceFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResources;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.surface.Surface;
@@ -52,26 +46,19 @@ import static org.mockito.BDDMockito.then;
 @ExtendWith(MockitoExtension.class)
 class ConvoyProcessHelperTest {
     private static final UUID PROCESS_ID = UUID.randomUUID();
-    private static final UUID CITIZEN_ALLOCATION_ID = UUID.randomUUID();
     private static final UUID CONVOY_ID = UUID.randomUUID();
     private static final UUID RESOURCE_DELIVERY_REQUEST_ID = UUID.randomUUID();
     private static final Integer CAPACITY = 23;
     private static final Integer AMOUNT = 22;
-    private static final UUID GAME_ID = UUID.randomUUID();
     private static final UUID LOCATION = UUID.randomUUID();
     private static final String RESOURCE_DATA_ID = "resource-data-id";
     private static final UUID CITIZEN_ID = UUID.randomUUID();
     private static final UUID SURFACE_ID = UUID.randomUUID();
     private static final Integer LOGISTICS_WEIGHT = 32;
     private static final Integer LOGISTICS_WEIGHT_MULTIPLIER = 245;
-    private static final UUID REFERRED_COORDINATE_ID = UUID.randomUUID();
     private static final UUID RESERVED_STORAGE_ID = UUID.randomUUID();
     private static final UUID CONTAINER_ID = UUID.randomUUID();
     private static final UUID EXTERNAL_REFERENCE = UUID.randomUUID();
-    private static final UUID STORED_RESOURCE_ID = UUID.randomUUID();
-
-    @Mock
-    private StoredResourceConverter storedResourceConverter;
 
     @Mock
     private StoredResourceFactory storedResourceFactory;
@@ -85,14 +72,8 @@ class ConvoyProcessHelperTest {
     @Mock
     private StorageCapacityService storageCapacityService;
 
-    @Mock
-    private ReservedStorageConverter reservedStorageConverter;
-
     @InjectMocks
     private ConvoyProcessHelper underTest;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private GameData gameData;
@@ -114,9 +95,6 @@ class ConvoyProcessHelperTest {
 
     @Mock
     private StoredResource storedResource;
-
-    @Mock
-    private StoredResourceModel storedResourceModel;
 
     @Mock
     private Processes processes;
@@ -157,20 +135,14 @@ class ConvoyProcessHelperTest {
     @Mock
     private ReservedStorage reservedStorage;
 
-    @Mock
-    private ReservedStorageModel reservedStorageModel;
-
     @Test
     void releaseCitizen() {
         given(gameData.getCitizenAllocations()).willReturn(citizenAllocations);
         given(citizenAllocations.findByProcessId(PROCESS_ID)).willReturn(Optional.of(citizenAllocation));
-        given(citizenAllocation.getCitizenAllocationId()).willReturn(CITIZEN_ALLOCATION_ID);
-        given(citizenAllocation.isExisting()).willReturn(true);
 
-        underTest.releaseCitizen(progressDiff, gameData, PROCESS_ID);
+        underTest.releaseCitizen(gameData, PROCESS_ID);
 
         then(citizenAllocations).should().remove(citizenAllocation);
-        then(progressDiff).should().delete(CITIZEN_ALLOCATION_ID, GameItemType.CITIZEN_ALLOCATION, true);
     }
 
     @Test
@@ -183,16 +155,13 @@ class ConvoyProcessHelperTest {
         given(gameData.getStoredResources()).willReturn(storedResources);
         given(storedResources.findByAllocatedByValidated(convoy.getResourceDeliveryRequestId())).willReturn(storedResource);
         given(storedResource.getAmount()).willReturn(AMOUNT);
-        given(storedResourceConverter.toModel(GAME_ID, storedResource)).willReturn(storedResourceModel);
-        given(gameData.getGameId()).willReturn(GAME_ID);
         given(storedResource.getLocation()).willReturn(LOCATION);
         given(storedResource.getDataId()).willReturn(RESOURCE_DATA_ID);
 
-        underTest.loadResources(progressDiff, gameData, CONVOY_ID);
+        underTest.loadResources(gameData, CONVOY_ID);
 
         then(storedResource).should().decreaseAmount(AMOUNT);
-        then(progressDiff).should().save(storedResourceModel);
-        then(storedResourceFactory).should().save(progressDiff, gameData, LOCATION, RESOURCE_DATA_ID, AMOUNT, CONVOY_ID, ContainerType.CONVOY);
+        then(storedResourceFactory).should().save(gameData, LOCATION, RESOURCE_DATA_ID, AMOUNT, CONVOY_ID, ContainerType.CONVOY);
     }
 
     @Test
@@ -236,16 +205,12 @@ class ConvoyProcessHelperTest {
         given(gameProperties.getSurface()).willReturn(surfaceProperties);
         given(surfaceProperties.getLogisticsWeight()).willReturn(Map.of(SurfaceType.DESERT, LOGISTICS_WEIGHT));
         given(gameProperties.getLogisticsWeightMultiplier()).willReturn(LOGISTICS_WEIGHT_MULTIPLIER);
-        given(referredCoordinate.getReferredCoordinateId()).willReturn(REFERRED_COORDINATE_ID);
         given(surface.getSurfaceId()).willReturn(SURFACE_ID);
-        given(game.getProgressDiff()).willReturn(progressDiff);
-        given(referredCoordinate.isExisting()).willReturn(true);
 
         assertThat(underTest.move(game, LOCATION, PROCESS_ID, CONVOY_ID)).isFalse();
 
         then(convoyMovementProcessFactory).should().save(game, LOCATION, PROCESS_ID, CITIZEN_ID, LOGISTICS_WEIGHT * LOGISTICS_WEIGHT_MULTIPLIER);
         then(coordinates).should().remove(referredCoordinate);
-        then(game.getProgressDiff()).should().delete(REFERRED_COORDINATE_ID, GameItemType.COORDINATE, true);
     }
 
     @Test
@@ -267,7 +232,7 @@ class ConvoyProcessHelperTest {
         given(reservedStorage.getContainerType()).willReturn(ContainerType.SURFACE);
         given(storedResource.getAmount()).willReturn(AMOUNT);
 
-        underTest.unloadResources(progressDiff, gameData, CONVOY_ID);
+        underTest.unloadResources(gameData, CONVOY_ID);
     }
 
     @Test
@@ -290,35 +255,25 @@ class ConvoyProcessHelperTest {
         given(storedResource.getAmount()).willReturn(AMOUNT);
         given(storedResource.getLocation()).willReturn(LOCATION);
         given(reservedStorage.getExternalReference()).willReturn(EXTERNAL_REFERENCE);
-        given(gameData.getGameId()).willReturn(GAME_ID);
-        given(storedResourceConverter.toModel(GAME_ID, storedResource)).willReturn(storedResourceModel);
-        given(reservedStorageConverter.toModel(GAME_ID, reservedStorage)).willReturn(reservedStorageModel);
         given(storedResource.getDataId()).willReturn(RESOURCE_DATA_ID);
 
-        assertThat(underTest.unloadResources(progressDiff, gameData, CONVOY_ID)).isTrue();
+        assertThat(underTest.unloadResources(gameData, CONVOY_ID)).isTrue();
 
-        then(storedResourceFactory).should().save(progressDiff, gameData, LOCATION, RESOURCE_DATA_ID, AMOUNT, CONTAINER_ID, ContainerType.SURFACE, EXTERNAL_REFERENCE);
+        then(storedResourceFactory).should().save(gameData, LOCATION, RESOURCE_DATA_ID, AMOUNT, CONTAINER_ID, ContainerType.SURFACE, EXTERNAL_REFERENCE);
         then(reservedStorage).should().decreaseAmount(AMOUNT);
         then(storedResource).should().setAmount(0);
-        then(progressDiff).should().save(storedResourceModel);
-        then(progressDiff).should().save(reservedStorageModel);
     }
 
     @Test
     void cleanup() {
         given(gameData.getStoredResources()).willReturn(storedResources);
         given(storedResources.getByContainerId(CONVOY_ID)).willReturn(List.of(storedResource));
-        given(storedResource.getStoredResourceId()).willReturn(STORED_RESOURCE_ID);
         given(gameData.getConvoys()).willReturn(convoys);
-        given(storedResource.isExisting()).willReturn(true);
         given(convoys.findById(CONVOY_ID)).willReturn(Optional.of(convoy));
-        given(convoy.isExisting()).willReturn(true);
 
-        underTest.cleanup(progressDiff, gameData, CONVOY_ID);
+        underTest.cleanup(gameData, CONVOY_ID);
 
-        then(progressDiff).should().delete(STORED_RESOURCE_ID, GameItemType.STORED_RESOURCE, true);
         then(storedResources).should().remove(storedResource);
         then(convoys).should().remove(convoy);
-        then(progressDiff).should().delete(CONVOY_ID, GameItemType.CONVOY, true);
     }
 }

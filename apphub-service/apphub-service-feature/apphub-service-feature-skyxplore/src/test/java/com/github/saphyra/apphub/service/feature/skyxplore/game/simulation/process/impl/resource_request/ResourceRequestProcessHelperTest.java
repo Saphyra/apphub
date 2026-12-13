@@ -1,7 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.resource_request;
 
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.convoy.Convoy;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.convoy.Convoys;
@@ -96,9 +95,6 @@ class ResourceRequestProcessHelperTest {
     @Mock
     private Game game;
 
-    @Mock
-    private GameProgressDiff progressDiff;
-
     @Test
     void getMissingResources() {
         given(gameData.getReservedStorages()).willReturn(reservedStorages);
@@ -124,12 +120,11 @@ class ResourceRequestProcessHelperTest {
 
     @Test
     void initiateDelivery() {
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData()).willReturn(gameData);
         given(gameData.getReservedStorages()).willReturn(reservedStorages);
         given(reservedStorages.findByIdValidated(RESERVED_STORAGE_ID)).willReturn(reservedStorage);
         given(reservedStorage.getDataId()).willReturn(RESOURCE_DATA_ID);
-        given(storedResourceService.prepareBatch(progressDiff, gameData, LOCATION, RESOURCE_DATA_ID, MISSING_AMOUNT)).willReturn(List.of(storedResource));
+        given(storedResourceService.prepareBatch(gameData, LOCATION, RESOURCE_DATA_ID, MISSING_AMOUNT)).willReturn(List.of(storedResource));
         given(storedResource.getAmount()).willReturn(DELIVERED_AMOUNT);
 
         assertThat(underTest.initiateDelivery(game, PROCESS_ID, LOCATION, RESERVED_STORAGE_ID, MISSING_AMOUNT)).isEqualTo(DELIVERED_AMOUNT);
@@ -139,9 +134,8 @@ class ResourceRequestProcessHelperTest {
 
     @Test
     void createProductionRequest() {
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData()).willReturn(gameData);
-        given(productionRequestFactory.save(progressDiff, gameData, RESERVED_STORAGE_ID, REQUESTED_AMOUNT)).willReturn(productionRequest);
+        given(productionRequestFactory.save(gameData, RESERVED_STORAGE_ID, REQUESTED_AMOUNT)).willReturn(productionRequest);
         given(productionRequest.getProductionRequestId()).willReturn(PRODUCTION_REQUEST_ID);
 
         underTest.createProductionRequest(game, LOCATION, PROCESS_ID, RESERVED_STORAGE_ID, REQUESTED_AMOUNT);

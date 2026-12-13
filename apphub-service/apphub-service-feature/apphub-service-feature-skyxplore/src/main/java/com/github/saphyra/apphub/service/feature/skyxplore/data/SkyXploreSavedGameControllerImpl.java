@@ -7,7 +7,7 @@ import com.github.saphyra.apphub.api.feature.skyxplore.server.data.SkyXploreSave
 import com.github.saphyra.apphub.lib.common_domain.AccessToken;
 import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.game.GameDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDao;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -47,6 +47,11 @@ public class SkyXploreSavedGameControllerImpl implements SkyXploreSavedGameContr
     public GameModel getGameModel(UUID gameId) {
         log.info("Querying GameModel by gameId {}", gameId);
         return gameDao.findById(gameId)
+            .map(gameEntity -> {
+                //TODO convert properly
+                GameModel gameModel = new GameModel();
+                return gameModel;
+            })
             .orElseThrow(() -> ExceptionFactory.loggedException(HttpStatus.NOT_FOUND, ErrorCode.DATA_NOT_FOUND, "Game not found by gameId " + gameId));
     }
 }

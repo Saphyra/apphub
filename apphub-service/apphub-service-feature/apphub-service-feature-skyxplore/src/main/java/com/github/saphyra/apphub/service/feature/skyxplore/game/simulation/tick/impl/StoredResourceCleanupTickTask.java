@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick.impl;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.convoy.Convoy;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResource;
@@ -26,7 +25,7 @@ class StoredResourceCleanupTickTask implements TickTask {
 
     @Override
     public boolean shouldProcess(Game game) {
-        return game.getTick().get() % 1000 == 0;
+        return game.getTick() % 1000 == 0;
     }
 
     @Override
@@ -46,10 +45,7 @@ class StoredResourceCleanupTickTask implements TickTask {
             .toList();
 
 
-        toDelete.forEach(storedResource -> {
-            game.getData().getStoredResources().remove(storedResource);
-            game.getProgressDiff().delete(storedResource.getStoredResourceId(), GameItemType.STORED_RESOURCE, storedResource.isExisting());
-        });
+        toDelete.forEach(storedResource -> game.getData().getStoredResources().remove(storedResource));
 
         log.info("Cleaned up {} stored resources in game {}", toDelete.size(), game.getGameId());
     }

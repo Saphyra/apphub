@@ -100,7 +100,7 @@ public class SkyXploreGameControllerImplTest {
 
         underTest.saveGame(accessToken);
 
-        then(saveGameService).should().saveGame(USER_ID);
+        then(saveGameService).should().save(USER_ID);
     }
 
     @Test

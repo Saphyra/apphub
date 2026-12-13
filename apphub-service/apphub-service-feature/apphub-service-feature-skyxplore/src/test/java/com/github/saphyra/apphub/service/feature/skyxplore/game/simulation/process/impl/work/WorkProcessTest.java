@@ -7,7 +7,6 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
@@ -23,7 +22,6 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
-import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
 class WorkProcessTest {
@@ -45,9 +43,6 @@ class WorkProcessTest {
 
     @Mock
     private WorkProcessConditions conditions;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private Game game;
@@ -108,8 +103,7 @@ class WorkProcessTest {
         given(applicationContextProxy.getBean(WorkProcessConditions.class)).willReturn(conditions);
         given(game.getData()).willReturn(gameData);
         given(conditions.canProceed(gameData, EXTERNAL_REFERENCE)).willReturn(true);
-        given(helper.tryAllocateCitizen(progressDiff, gameData, LOCATION, PROCESS_ID, SkillType.AIMING)).willReturn(false);
-        given(game.getProgressDiff()).willReturn(progressDiff);
+        given(helper.tryAllocateCitizen(gameData, LOCATION, PROCESS_ID, SkillType.AIMING)).willReturn(false);
 
         underTest.work();
 
@@ -122,9 +116,8 @@ class WorkProcessTest {
         given(applicationContextProxy.getBean(WorkProcessConditions.class)).willReturn(conditions);
         given(game.getData()).willReturn(gameData);
         given(conditions.canProceed(gameData, EXTERNAL_REFERENCE)).willReturn(true);
-        given(helper.tryAllocateCitizen(progressDiff, gameData, LOCATION, PROCESS_ID, SkillType.AIMING)).willReturn(true);
-        given(game.getProgressDiff()).willReturn(progressDiff);
-        given(helper.work(progressDiff, gameData, PROCESS_ID, SkillType.AIMING, REQUIRED_WORK_POINTS)).willReturn(REQUIRED_WORK_POINTS - 1);
+        given(helper.tryAllocateCitizen(gameData, LOCATION, PROCESS_ID, SkillType.AIMING)).willReturn(true);
+        given(helper.work(gameData, PROCESS_ID, SkillType.AIMING, REQUIRED_WORK_POINTS)).willReturn(REQUIRED_WORK_POINTS - 1);
 
         underTest.work();
 
@@ -137,27 +130,23 @@ class WorkProcessTest {
         given(applicationContextProxy.getBean(WorkProcessConditions.class)).willReturn(conditions);
         given(game.getData()).willReturn(gameData);
         given(conditions.canProceed(gameData, EXTERNAL_REFERENCE)).willReturn(true);
-        given(helper.tryAllocateCitizen(progressDiff, gameData, LOCATION, PROCESS_ID, SkillType.AIMING)).willReturn(true);
-        given(game.getProgressDiff()).willReturn(progressDiff);
-        given(helper.work(progressDiff, gameData, PROCESS_ID, SkillType.AIMING, REQUIRED_WORK_POINTS)).willReturn(REQUIRED_WORK_POINTS);
+        given(helper.tryAllocateCitizen(gameData, LOCATION, PROCESS_ID, SkillType.AIMING)).willReturn(true);
+        given(helper.work(gameData, PROCESS_ID, SkillType.AIMING, REQUIRED_WORK_POINTS)).willReturn(REQUIRED_WORK_POINTS);
 
         underTest.work();
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.DONE);
 
-        then(helper).should().releaseCitizen(progressDiff, gameData, PROCESS_ID);
+        then(helper).should().releaseCitizen(gameData, PROCESS_ID);
     }
 
     @Test
     void cleanup() {
         given(applicationContextProxy.getBean(WorkProcessHelper.class)).willReturn(helper);
-        given(game.getProgressDiff()).willReturn(progressDiff);
 
         underTest.cleanup();
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
-
-        verify(progressDiff).save(underTest.toModel());
     }
 
     @Test

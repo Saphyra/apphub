@@ -7,7 +7,6 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
@@ -67,9 +66,6 @@ class TerraformationProcessTest {
 
     @Mock
     private Construction terraformation;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private Processes processes;
@@ -150,7 +146,6 @@ class TerraformationProcessTest {
         given(conditions.resourcesAvailable(gameData, TERRAFORMATION_ID)).willReturn(true);
         given(conditions.hasWorkProcesses(gameData, PROCESS_ID)).willReturn(false);
         given(conditions.workFinished(gameData, PROCESS_ID)).willReturn(true);
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData()).willReturn(gameData);
 
         underTest.work();
@@ -159,14 +154,13 @@ class TerraformationProcessTest {
 
         then(helper).should().startWork(game, PROCESS_ID, TERRAFORMATION_ID);
         verify(helper).createResourceRequestProcess(game, LOCATION, PROCESS_ID, TERRAFORMATION_ID);
-        then(helper).should().finishConstruction(progressDiff, gameData, TERRAFORMATION_ID);
+        then(helper).should().finishConstruction(gameData, TERRAFORMATION_ID);
     }
 
     @Test
     void cleanup() {
         given(gameData.getProcesses()).willReturn(processes);
         given(processes.getByExternalReference(PROCESS_ID)).willReturn(List.of(process));
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(game.getData()).willReturn(gameData);
 
         underTest.cleanup();
@@ -174,7 +168,6 @@ class TerraformationProcessTest {
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
 
         verify(process).cleanup();
-        verify(progressDiff).save(underTest.toModel());
     }
 
     @Test

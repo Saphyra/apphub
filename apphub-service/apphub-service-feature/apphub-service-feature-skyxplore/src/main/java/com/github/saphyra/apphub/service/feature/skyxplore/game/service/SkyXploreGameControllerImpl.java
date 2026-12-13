@@ -63,7 +63,7 @@ public class SkyXploreGameControllerImpl implements SkyXploreGameController {
     @Override
     public void saveGame(AccessToken accessToken) {
         log.info("{} wants to save game.", accessToken.getUserId());
-        saveGameService.saveGame(accessToken.getUserId());
+        saveGameService.save(accessToken.getUserId());
     }
 
     @Override

@@ -8,7 +8,6 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage.AllocationRemovalService;
@@ -44,9 +43,6 @@ class ResourceDeliveryProcessTest {
 
     @Mock
     private GameData gameData;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private ApplicationContextProxy applicationContextProxy;
@@ -140,21 +136,18 @@ class ResourceDeliveryProcessTest {
 
     @Test
     void cleanup() {
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(applicationContextProxy.getBean(AllocationRemovalService.class)).willReturn(allocationRemovalService);
         given(gameData.getProcesses()).willReturn(processes);
         given(processes.getByExternalReference(PROCESS_ID)).willReturn(List.of(process));
-        given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
         given(game.getData()).willReturn(gameData);
 
         underTest.cleanup();
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
 
-        then(allocationRemovalService).should().removeAllocationsAndReservations(progressDiff, gameData, RESOURCE_DELIVERY_REQUEST_ID);
+        then(allocationRemovalService).should().removeAllocationsAndReservations(gameData, RESOURCE_DELIVERY_REQUEST_ID);
         then(processes).should().getByExternalReference(PROCESS_ID);
         then(process).should().cleanup();
-        then(progressDiff).should().save(underTest.toModel());
     }
 
     @Test

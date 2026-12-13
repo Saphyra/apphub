@@ -1,12 +1,9 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.deconstruct_construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.DeconstructionProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModule;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModules;
@@ -14,9 +11,7 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.cons
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area.ConstructionAreas;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstruction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstructions;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.building_module.DeconstructBuildingModuleService;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.work.WorkProcess;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.work.WorkProcessFactory;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -71,18 +66,6 @@ class DeconstructConstructionAreaProcessHelperTest {
     private BuildingModule buildingModule;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
-    private Processes processes;
-
-    @Mock
-    private WorkProcess process;
-
-    @Mock
-    private ProcessModel processModel;
-
-    @Mock
     private ConstructionAreas constructionAreas;
 
     @Mock
@@ -131,15 +114,11 @@ class DeconstructConstructionAreaProcessHelperTest {
         given(gameData.getConstructionAreas()).willReturn(constructionAreas);
         given(deconstruction.getExternalReference()).willReturn(CONSTRUCTION_AREA_ID);
         given(constructionAreas.findByIdValidated(CONSTRUCTION_AREA_ID)).willReturn(constructionArea);
-        given(constructionArea.isExisting()).willReturn(true);
-        given(deconstruction.isExisting()).willReturn(true);
 
-        underTest.finishDeconstruction(progressDiff, gameData, DECONSTRUCTION_ID);
+        underTest.finishDeconstruction(gameData, DECONSTRUCTION_ID);
 
         then(constructionAreas).should().remove(constructionArea);
         then(deconstructions).should().remove(deconstruction);
-        then(progressDiff).should().delete(CONSTRUCTION_AREA_ID, GameItemType.CONSTRUCTION_AREA, true);
-        then(progressDiff).should().delete(DECONSTRUCTION_ID, GameItemType.DECONSTRUCTION, true);
     }
 
     @Test

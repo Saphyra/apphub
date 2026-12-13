@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.common;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
@@ -79,8 +78,6 @@ public class CancelDeconstructionFacade {
         gameData.getDeconstructions()
             .remove(deconstruction);
 
-        game.getProgressDiff()
-            .delete(deconstructionId, GameItemType.DECONSTRUCTION, deconstruction.isExisting());
         cancelDeconstructionOfConstructionAreaBuildingModules(game, deconstruction.getExternalReference());
     }
 
@@ -105,8 +102,5 @@ public class CancelDeconstructionFacade {
 
         gameData.getDeconstructions()
             .remove(deconstruction);
-
-        game.getProgressDiff()
-            .delete(deconstruction.getDeconstructionId(), GameItemType.DECONSTRUCTION, deconstruction.isExisting());
     }
 }

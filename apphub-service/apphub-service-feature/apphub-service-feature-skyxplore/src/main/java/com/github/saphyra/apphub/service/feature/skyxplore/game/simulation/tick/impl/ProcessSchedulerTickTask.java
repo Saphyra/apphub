@@ -27,6 +27,6 @@ class ProcessSchedulerTickTask implements TickTask {
             .stream()
             .filter(process -> process.getStatus() == ProcessStatus.IN_PROGRESS || process.getStatus() == ProcessStatus.CREATED)
             .sorted(Process::compareTo)
-            .forEach(process -> game.getEventLoop().process(() -> process.scheduleWork(game.getProgressDiff())));
+            .forEach(process -> game.getEventLoop().process(process::scheduleWork));
     }
 }

@@ -5,7 +5,6 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.solar_system.SolarSystem;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.solar_system.SolarSystemConverter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -19,7 +18,6 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 @Slf4j
 class RenameSolarSystemService {
     private final GameCache gameCache;
-    private final SolarSystemConverter solarSystemConverter;
 
     void rename(UUID userId, UUID solarSystemId, String newName) {
         if (isBlank(newName)) {
@@ -36,13 +34,7 @@ class RenameSolarSystemService {
             .findByIdValidated(solarSystemId);
 
         game.getEventLoop()
-            .processWithWait(() -> {
-                solarSystem.getCustomNames()
-                    .put(userId, newName);
-
-                game.getProgressDiff()
-                    .save(solarSystemConverter.toModel(gameData.getGameId(), solarSystem));
-            })
+            .processWithWait(() -> solarSystem.getCustomNames().put(userId, newName))
             .getOrThrow();
     }
 }

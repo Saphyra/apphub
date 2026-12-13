@@ -1,13 +1,11 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage_setting;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.StorageSettingApiModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.lib.concurrency.FutureWrapper;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.planet.Planet;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.planet.Planets;
@@ -57,9 +55,6 @@ public class StorageSettingDeletionServiceTest {
 
     @Mock
     private GameData gameData;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private EventLoop eventLoop;
@@ -117,7 +112,6 @@ public class StorageSettingDeletionServiceTest {
     public void deleteStorageSetting() throws Exception {
         given(game.getEventLoop()).willReturn(eventLoop);
 
-        //noinspection unchecked
         given(eventLoop.processWithResponse(any(Callable.class))).willReturn(future);
         given(future.get()).willReturn(executionResult);
 
@@ -125,8 +119,6 @@ public class StorageSettingDeletionServiceTest {
         given(processes.findByExternalReferenceAndType(STORAGE_SETTING_ID, ProcessType.STORAGE_SETTING)).willReturn(Optional.of(process));
         given(storageSettingsResponseQueryService.getStorageSettings(USER_ID, PLANET_ID)).willReturn(List.of(apiModel));
         given(executionResult.getOrThrow()).willReturn(List.of(apiModel));
-        given(game.getProgressDiff()).willReturn(progressDiff);
-        given(storageSetting.isExisting()).willReturn(true);
 
         List<StorageSettingApiModel> result = underTest.deleteStorageSetting(USER_ID, STORAGE_SETTING_ID);
 
@@ -137,7 +129,6 @@ public class StorageSettingDeletionServiceTest {
         verify(process).cleanup();
         verify(executionResult).getOrThrow();
         verify(storageSettings).remove(storageSetting);
-        verify(progressDiff).delete(STORAGE_SETTING_ID, GameItemType.STORAGE_SETTING, true);
 
         assertThat(result).containsExactly(apiModel);
     }

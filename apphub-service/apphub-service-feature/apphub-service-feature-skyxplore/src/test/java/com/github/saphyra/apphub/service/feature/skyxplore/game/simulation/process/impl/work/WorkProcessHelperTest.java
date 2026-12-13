@@ -1,10 +1,8 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.work;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.CitizenProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizen;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizens;
@@ -35,7 +33,6 @@ class WorkProcessHelperTest {
     private static final UUID CITIZEN_ID = UUID.randomUUID();
     private static final Double CITIZEN_EFFICIENCY = 0.8;
     private static final UUID LOCATION = UUID.randomUUID();
-    private static final UUID CITIZEN_ALLOCATION_ID = UUID.randomUUID();
 
     @Mock
     private CitizenAllocationFactory citizenAllocationFactory;
@@ -51,9 +48,6 @@ class WorkProcessHelperTest {
 
     @InjectMocks
     private WorkProcessHelper underTest;
-
-    @Mock
-    private GameProgressDiff progressDiff;
 
     @Mock
     private GameData gameData;
@@ -84,9 +78,9 @@ class WorkProcessHelperTest {
         given(citizens.findByCitizenIdValidated(CITIZEN_ID)).willReturn(citizen);
         given(citizenEfficiencyCalculator.calculateEfficiency(gameData, citizen, SkillType.MINING)).willReturn(CITIZEN_EFFICIENCY);
 
-        assertThat(underTest.work(progressDiff, gameData, PROCESS_ID, SkillType.MINING, WORK_POINTS_LEFT)).isEqualTo(4);
+        assertThat(underTest.work(gameData, PROCESS_ID, SkillType.MINING, WORK_POINTS_LEFT)).isEqualTo(4);
 
-        then(citizenUpdateService).should().updateCitizen(progressDiff, gameData, CITIZEN_ID, 4, SkillType.MINING);
+        then(citizenUpdateService).should().updateCitizen(gameData, CITIZEN_ID, 4, SkillType.MINING);
     }
 
     @Test
@@ -97,7 +91,7 @@ class WorkProcessHelperTest {
         given(citizen.getCitizenId()).willReturn(CITIZEN_ID);
         given(citizenAllocations.findByCitizenId(CITIZEN_ID)).willReturn(Optional.of(citizenAllocation));
 
-        assertThat(underTest.tryAllocateCitizen(progressDiff, gameData, LOCATION, PROCESS_ID, SkillType.MINING)).isFalse();
+        assertThat(underTest.tryAllocateCitizen(gameData, LOCATION, PROCESS_ID, SkillType.MINING)).isFalse();
 
         then(citizenAllocationFactory).shouldHaveNoInteractions();
     }
@@ -110,23 +104,20 @@ class WorkProcessHelperTest {
         given(citizen.getCitizenId()).willReturn(CITIZEN_ID);
         given(citizenAllocations.findByCitizenId(CITIZEN_ID)).willReturn(Optional.empty());
         given(citizenEfficiencyCalculator.calculateEfficiency(gameData, citizen, SkillType.MINING)).willReturn(CITIZEN_EFFICIENCY);
-        given(citizenAllocationFactory.save(progressDiff, gameData, CITIZEN_ID, PROCESS_ID)).willReturn(citizenAllocation);
+        given(citizenAllocationFactory.save(gameData, CITIZEN_ID, PROCESS_ID)).willReturn(citizenAllocation);
 
-        assertThat(underTest.tryAllocateCitizen(progressDiff, gameData, LOCATION, PROCESS_ID, SkillType.MINING)).isTrue();
+        assertThat(underTest.tryAllocateCitizen(gameData, LOCATION, PROCESS_ID, SkillType.MINING)).isTrue();
 
-        then(citizenAllocationFactory).should().save(progressDiff, gameData, CITIZEN_ID, PROCESS_ID);
+        then(citizenAllocationFactory).should().save(gameData, CITIZEN_ID, PROCESS_ID);
     }
 
     @Test
     void releaseCitizen() {
         given(gameData.getCitizenAllocations()).willReturn(citizenAllocations);
         given(citizenAllocations.findByProcessId(PROCESS_ID)).willReturn(Optional.of(citizenAllocation));
-        given(citizenAllocation.getCitizenAllocationId()).willReturn(CITIZEN_ALLOCATION_ID);
-        given(citizenAllocation.isExisting()).willReturn(true);
 
-        underTest.releaseCitizen(progressDiff, gameData, PROCESS_ID);
+        underTest.releaseCitizen(gameData, PROCESS_ID);
 
         then(citizenAllocations).should().remove(citizenAllocation);
-        then(progressDiff).should().delete(citizenAllocation.getCitizenAllocationId(), GameItemType.CITIZEN_ALLOCATION, true);
     }
 }

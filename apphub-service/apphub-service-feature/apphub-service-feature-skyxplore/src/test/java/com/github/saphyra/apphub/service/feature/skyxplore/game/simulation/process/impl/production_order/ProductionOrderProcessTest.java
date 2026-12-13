@@ -1,12 +1,9 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.production_order;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
-import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_order.ProductionOrder;
@@ -51,13 +48,7 @@ class ProductionOrderProcessTest {
     private ProductionOrderProcessConditions conditions;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private AllocationRemovalService allocationRemovalService;
-
-    @Mock
-    private UuidConverter uuidConverter;
 
     private ProductionOrderProcess underTest;
 
@@ -135,24 +126,19 @@ class ProductionOrderProcessTest {
 
     @Test
     void cleanup(){
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(applicationContextProxy.getBean(AllocationRemovalService.class)).willReturn(allocationRemovalService);
         given(gameData.getProcesses()).willReturn(processes);
         given(processes.getByExternalReference(PROCESS_ID)).willReturn(List.of(process));
         given(gameData.getProductionOrders()).willReturn(productionOrders);
         given(productionOrders.findById(PRODUCTION_ORDER_ID)).willReturn(Optional.of(productionOrder));
-        given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
         given(game.getData()).willReturn(gameData);
-        given(productionOrder.isExisting()).willReturn(true);
 
         underTest.cleanup();
 
         assertThat(underTest.getStatus()).isEqualTo(ProcessStatus.READY_TO_DELETE);
 
-        then(allocationRemovalService).should().removeAllocationsAndReservations(progressDiff, gameData, PROCESS_ID);
+        then(allocationRemovalService).should().removeAllocationsAndReservations(gameData, PROCESS_ID);
         then(process).should().cleanup();
         then(productionOrders).should().remove(productionOrder);
-        then(progressDiff).should().delete(PRODUCTION_ORDER_ID, GameItemType.PRODUCTION_ORDER, true);
-        then(progressDiff).should().save(underTest.toModel());
     }
 }

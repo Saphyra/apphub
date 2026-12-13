@@ -1,9 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ConstructionAreaModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ConstructionModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ContainerType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.common_util.ValidationUtil;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
@@ -13,14 +10,11 @@ import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.buildin
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.building.construction_area.ConstructionAreaDataService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area.ConstructionArea;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area.ConstructionAreaConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area.ConstructionAreaFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area.ConstructionAreas;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.planet.Planet;
@@ -64,7 +58,6 @@ class ConstructConstructionAreaServiceTest {
     private static final UUID CONSTRUCTION_ID = UUID.randomUUID();
     private static final String RESOURCE_DATA_ID = "resource-data-id";
     private static final Integer RESOURCE_AMOUNT = 243;
-    private static final UUID GAME_ID = UUID.randomUUID();
 
     @Spy
     private final ConstructionAreaDataService constructionAreaDataService = new ConstructionAreaDataService();
@@ -80,12 +73,6 @@ class ConstructConstructionAreaServiceTest {
 
     @Mock
     private ConstructConstructionAreaProcessFactory constructConstructionAreaProcessFactory;
-
-    @Mock
-    private ConstructionConverter constructionConverter;
-
-    @Mock
-    private ConstructionAreaConverter constructionAreaConverter;
 
     @Mock
     private ReservedStorageFactory reservedStorageFactory;
@@ -139,22 +126,10 @@ class ConstructConstructionAreaServiceTest {
     private EventLoop eventLoop;
 
     @Mock
-    private GameProgressDiff progressDiff;
-
-    @Mock
     private ConstructConstructionAreaProcess process;
 
     @Mock
     private Processes processes;
-
-    @Mock
-    private ProcessModel processModel;
-
-    @Mock
-    private ConstructionAreaModel constructionAreaModel;
-
-    @Mock
-    private ConstructionModel constructionModel;
 
     @Test
     void nullDataId() {
@@ -289,15 +264,10 @@ class ConstructConstructionAreaServiceTest {
             invocation.getArgument(0, Runnable.class).run();
             return ExecutionResult.success(null);
         });
-        given(game.getProgressDiff()).willReturn(progressDiff);
         given(construction.getConstructionId()).willReturn(CONSTRUCTION_ID);
         given(constructConstructionAreaProcessFactory.create(game, construction)).willReturn(process);
         given(constructionRequirements.getRequiredResources()).willReturn(Map.of(RESOURCE_DATA_ID, RESOURCE_AMOUNT));
         given(gameData.getProcesses()).willReturn(processes);
-        given(process.toModel()).willReturn(processModel);
-        given(gameData.getGameId()).willReturn(GAME_ID);
-        given(constructionAreaConverter.convert(GAME_ID, constructionArea)).willReturn(constructionAreaModel);
-        given(constructionConverter.toModel(GAME_ID, construction)).willReturn(constructionModel);
         given(gameData.getStoredResources()).willReturn(storedResources);
         given(storedResources.getByContainerId(SURFACE_ID)).willReturn(List.of());
 
@@ -306,9 +276,6 @@ class ConstructConstructionAreaServiceTest {
         then(constructionAreas).should().add(constructionArea);
         then(processes).should().add(process);
         then(constructions).should().add(construction);
-        then(progressDiff).should().save(processModel);
-        then(progressDiff).should().save(constructionAreaModel);
-        then(progressDiff).should().save(constructionModel);
-        then(reservedStorageFactory).should().save(progressDiff, gameData, SURFACE_ID, ContainerType.SURFACE, CONSTRUCTION_ID, RESOURCE_DATA_ID, RESOURCE_AMOUNT);
+        then(reservedStorageFactory).should().save(gameData, SURFACE_ID, ContainerType.SURFACE, CONSTRUCTION_ID, RESOURCE_DATA_ID, RESOURCE_AMOUNT);
     }
 }

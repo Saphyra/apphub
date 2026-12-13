@@ -10,7 +10,6 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.buil
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_order.ProductionOrder;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_order.ProductionOrderFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_request.ProductionRequest;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.production_request.ProductionRequestConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage.StorageCapacityService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.building_module.BuildingModuleService;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.production_order.ProductionOrderProcessFactory;
@@ -38,7 +37,6 @@ class ProductionDispatcherProcessHelper {
     private final ResourceDataService resourceDataService;
     private final ProductionOrderFactory productionOrderFactory;
     private final ProductionOrderProcessFactory productionOrderProcessFactory;
-    private final ProductionRequestConverter productionRequestConverter;
     private final BuildingModuleService buildingModuleService;
 
     public int dispatch(Game game, UUID location, UUID processId, UUID productionRequestId, int missingAmount) {
@@ -71,8 +69,6 @@ class ProductionDispatcherProcessHelper {
 
         if (dispatched > 0) {
             productionRequest.increaseDispatchedAmount(dispatched);
-            game.getProgressDiff()
-                .save(productionRequestConverter.toModel(game.getGameId(), productionRequest));
         }
 
         return dispatched;
@@ -80,7 +76,7 @@ class ProductionDispatcherProcessHelper {
 
     private void dispatchToConstructionArea(Game game, UUID location, UUID processId, ProductionRequest productionRequest, UUID constructionAreaId, String resourceDataId, int amount) {
         log.info("Dispatching {} of {} to constructionArea {}", amount, resourceDataId, constructionAreaId);
-        ProductionOrder productionOrder = productionOrderFactory.save(game.getProgressDiff(), game.getData(), productionRequest.getProductionRequestId(), constructionAreaId, resourceDataId, amount);
+        ProductionOrder productionOrder = productionOrderFactory.save(game.getData(), productionRequest.getProductionRequestId(), constructionAreaId, resourceDataId, amount);
 
         productionOrderProcessFactory.save(game, location, processId, productionOrder.getProductionOrderId());
     }

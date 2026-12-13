@@ -1,10 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick.impl;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResource;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource.StoredResourceConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick.TickTask;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick.TickTaskOrder;
 import lombok.RequiredArgsConstructor;
@@ -19,8 +16,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @Slf4j
 class StoredResourceMergerTickTask implements TickTask {
-    private final StoredResourceConverter storedResourceConverter;
-
     @Override
     public TickTaskOrder getOrder() {
         return TickTaskOrder.STORED_RESOURCE_MERGER;
@@ -28,7 +23,7 @@ class StoredResourceMergerTickTask implements TickTask {
 
     @Override
     public boolean shouldProcess(Game game) {
-        return game.getTick().get() % 1000 == 0;
+        return game.getTick() % 1000 == 0;
     }
 
     @Override
@@ -48,7 +43,6 @@ class StoredResourceMergerTickTask implements TickTask {
 
     private void merge(Game game, List<StoredResource> storedResources) {
         StoredResource main = storedResources.getFirst();
-        GameProgressDiff progressDiff = game.getProgressDiff();
 
         for (int i = 1; i < storedResources.size(); i++) {
             StoredResource toBeMerged = storedResources.get(i);
@@ -56,11 +50,8 @@ class StoredResourceMergerTickTask implements TickTask {
             game.getData()
                 .getStoredResources()
                 .remove(toBeMerged);
-            progressDiff.delete(toBeMerged.getStoredResourceId(), GameItemType.STORED_RESOURCE, toBeMerged.isExisting());
             log.debug("{} merged into {}", toBeMerged, main);
         }
-
-        progressDiff.save(storedResourceConverter.toModel(game.getGameId(), main));
 
         log.info("{} StoredResources merged into {}", storedResources.size(), main);
     }

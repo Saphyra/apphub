@@ -1,11 +1,9 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
@@ -79,9 +77,6 @@ class CancelConstructionAreaConstructionServiceTest {
     @Mock
     private Process process;
 
-    @Mock
-    private GameProgressDiff progressDiff;
-
     @Test
     void forbiddenOperation() {
         given(gameCache.findByUserIdValidated(USER_ID)).willReturn(game);
@@ -117,17 +112,12 @@ class CancelConstructionAreaConstructionServiceTest {
         });
         given(gameData.getProcesses()).willReturn(processes);
         given(processes.findByExternalReferenceAndTypeValidated(CONSTRUCTION_ID, ProcessType.CONSTRUCT_CONSTRUCTION_AREA)).willReturn(process);
-        given(game.getProgressDiff()).willReturn(progressDiff);
-        given(constructionArea.isExisting()).willReturn(true);
-        given(construction.isExisting()).willReturn(true);
 
         underTest.cancelConstruction(USER_ID, CONSTRUCTION_ID);
 
         then(process).should().cleanup();
         then(constructions).should().remove(construction);
-        then(allocationRemovalService).should().removeAllocationsAndReservations(progressDiff, gameData, CONSTRUCTION_ID);
-        then(progressDiff).should().delete(CONSTRUCTION_ID, GameItemType.CONSTRUCTION, true);
+        then(allocationRemovalService).should().removeAllocationsAndReservations(gameData, CONSTRUCTION_ID);
         then(constructionAreas).should().remove(constructionArea);
-        then(progressDiff).should().delete(CONSTRUCTION_AREA_ID, GameItemType.CONSTRUCTION_AREA, true);
     }
 }

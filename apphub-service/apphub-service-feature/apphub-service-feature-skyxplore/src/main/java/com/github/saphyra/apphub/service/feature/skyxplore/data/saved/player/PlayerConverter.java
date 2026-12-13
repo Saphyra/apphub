@@ -1,0 +1,38 @@
+package com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player;
+
+import com.github.saphyra.apphub.lib.common_util.converter.ConverterBase;
+import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+@Slf4j
+class PlayerConverter extends ConverterBase<PlayerEntity, Player> {
+    private final UuidConverter uuidConverter;
+
+    @Override
+    protected Player processEntityConversion(PlayerEntity entity) {
+        return Player.builder()
+            .playerId(uuidConverter.convertEntity(entity.getPlayerId()))
+            .gameId(uuidConverter.convertEntity(entity.getGameId()))
+            .userId(uuidConverter.convertEntity(entity.getUserId()))
+            .allianceId(uuidConverter.convertEntity(entity.getAllianceId()))
+            .playerName(entity.getPlayerName())
+            .ai(entity.isAi())
+            .build();
+    }
+
+    @Override
+    protected PlayerEntity processDomainConversion(Player player) {
+        return PlayerEntity.builder()
+            .playerId(uuidConverter.convertDomain(player.getPlayerId()))
+            .gameId(uuidConverter.convertDomain(player.getGameId()))
+            .userId(uuidConverter.convertDomain(player.getUserId()))
+            .allianceId(uuidConverter.convertDomain(player.getAllianceId()))
+            .playerName(player.getPlayerName())
+            .ai(player.isAi())
+            .build();
+    }
+}

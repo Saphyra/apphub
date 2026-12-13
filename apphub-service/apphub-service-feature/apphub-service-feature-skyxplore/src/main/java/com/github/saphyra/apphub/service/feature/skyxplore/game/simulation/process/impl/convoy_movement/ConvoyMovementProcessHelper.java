@@ -2,7 +2,6 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.proc
 
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen.Citizen;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.population.CitizenEfficiencyCalculator;
@@ -35,7 +34,7 @@ class ConvoyMovementProcessHelper {
         return Math.min(requestedWorkPoints, maxWorkPointsPerTick);
     }
 
-    public void work(GameProgressDiff progressDiff, GameData gameData, UUID citizenId, SkillType skillType, int workToBeDone) {
-        citizenUpdateService.updateCitizen(progressDiff, gameData, citizenId, workToBeDone, skillType);
+    public void work(GameData gameData, UUID citizenId, SkillType skillType, int workToBeDone) {
+        citizenUpdateService.updateCitizen(gameData, citizenId, workToBeDone, skillType);
     }
 }

@@ -1,19 +1,16 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.queue.service.building_module;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.DeconstructionModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.DeconstructionProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.GameProgressDiff;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.QueueItemType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModule;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModules;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstruction;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.DeconstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstructions;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.queue.QueueItem;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.common.CancelDeconstructionFacade;
@@ -46,16 +43,12 @@ class DeconstructBuildingModuleQueueServiceTest {
     private static final Integer PRIORITY = 4;
     private static final String DATA_ID = "data-id";
     private static final UUID USER_ID = UUID.randomUUID();
-    private static final UUID GAME_ID = UUID.randomUUID();
 
     @Mock
     private GameProperties gameProperties;
 
     @Mock
     private GameCache gameCache;
-
-    @Mock
-    private DeconstructionConverter deconstructionConverter;
 
     @Mock
     private CancelDeconstructionFacade cancelDeconstructionFacade;
@@ -86,12 +79,6 @@ class DeconstructBuildingModuleQueueServiceTest {
 
     @Mock
     private EventLoop eventLoop;
-
-    @Mock
-    private GameProgressDiff gameProgressDiff;
-
-    @Mock
-    private DeconstructionModel deconstructionModel;
 
     @Mock
     private DeconstructionProperties deconstructionProperties;
@@ -136,14 +123,10 @@ class DeconstructBuildingModuleQueueServiceTest {
             invocation.getArgument(0, Runnable.class).run();
             return ExecutionResult.success(null);
         });
-        given(game.getProgressDiff()).willReturn(gameProgressDiff);
-        given(gameData.getGameId()).willReturn(GAME_ID);
-        given(deconstructionConverter.toModel(GAME_ID, deconstruction)).willReturn(deconstructionModel);
 
         underTest.setPriority(USER_ID, LOCATION, DECONSTRUCTION_ID, PRIORITY);
 
         then(deconstruction).should().setPriority(PRIORITY);
-        then(gameProgressDiff).should().save(deconstructionModel);
     }
 
     @Test
