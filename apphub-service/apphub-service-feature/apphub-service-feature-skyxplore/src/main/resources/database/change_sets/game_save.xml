@@ -1,20 +1,21 @@
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
-    <changeSet id="create-table-surface" author="saphyra">
+    <changeSet id="create-table-game-save" author="saphyra">
         <preConditions onFail="MARK_RAN">
             <not>
-                <tableExists schemaName="skyxplore_game" tableName="surface"/>
+                <tableExists schemaName="skyxplore" tableName="game_save"/>
             </not>
         </preConditions>
 
-        <createTable schemaName="skyxplore_game" tableName="surface">
-            <column name="surface_id" type="varchar(37)">
+        <createTable schemaName="skyxplore" tableName="game_save">
+            <column name="game_save_id" type="varchar(37)">
                 <constraints nullable="false"/>
             </column>
             <column name="game_id" type="varchar(37)"/>
-            <column name="planet_id" type="varchar(37)"/>
-            <column name="surface_type" type="text"/>
+            <column name="saved_at" type="text"/>
+            <column name="stored_file_id" type="varchar(37)"/>
         </createTable>
 
-        <addPrimaryKey schemaName="skyxplore_game" tableName="surface" columnNames="surface_id" constraintName="surface_pk"/>
+        <addPrimaryKey schemaName="skyxplore" tableName="game_save" columnNames="game_save_id" constraintName="game_save_pk"/>
     </changeSet>
 </databaseChangeLog>
+

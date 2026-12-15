@@ -25,9 +25,9 @@ import java.util.UUID;
 @Component
 @RequiredArgsConstructor
 @Slf4j
+//TODO rework so it does not use GameItemType
 class GameAdminQueryService implements AdminQueryService {
     private static final List<GameItemType> EXCLUDED_TYPES = List.of(
-        GameItemType.GAME
     );
 
     private final GameCache gameCache;
@@ -35,7 +35,7 @@ class GameAdminQueryService implements AdminQueryService {
 
     @Override
     public GameItemType getType() {
-        return GameItemType.GAME;
+        return null;
     }
 
     @Override

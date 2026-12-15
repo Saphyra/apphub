@@ -2,7 +2,7 @@ package com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player;
 
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.lib.common_util.dao.AbstractDao;
-import org.springframework.data.domain.PageRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.DeleteByGameIdDao;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -10,7 +10,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Component
-public class PlayerDao extends AbstractDao<PlayerEntity, Player, String, PlayerRepository> {
+public class PlayerDao extends AbstractDao<PlayerEntity, Player, String, PlayerRepository> implements DeleteByGameIdDao {
     private final UuidConverter uuidConverter;
 
     PlayerDao(PlayerConverter converter, PlayerRepository repository, UuidConverter uuidConverter) {
@@ -18,6 +18,7 @@ public class PlayerDao extends AbstractDao<PlayerEntity, Player, String, PlayerR
         this.uuidConverter = uuidConverter;
     }
 
+    @Override
     public void deleteByGameId(UUID gameId) {
         repository.deleteByGameId(uuidConverter.convertDomain(gameId));
     }
@@ -32,13 +33,5 @@ public class PlayerDao extends AbstractDao<PlayerEntity, Player, String, PlayerR
 
     public Optional<Player> findById(UUID playerId) {
         return findById(uuidConverter.convertDomain(playerId));
-    }
-
-    public void deleteById(UUID playerId) {
-        deleteById(uuidConverter.convertDomain(playerId));
-    }
-
-    public List<Player> getPageByGameId(UUID gameId, Integer page, Integer itemsPerPage) {
-        return converter.convertEntity(repository.getByGameId(uuidConverter.convertDomain(gameId), PageRequest.of(page, itemsPerPage)));
     }
 }

@@ -4,6 +4,7 @@ import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.lib.common_util.dao.AbstractDao;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.DeleteByGameIdDao;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
@@ -12,7 +13,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Component
-public class GameDao extends AbstractDao<GameEntity, GameDto, String, GameRepository> {
+public class GameDao extends AbstractDao<GameEntity, GameDto, String, GameRepository> implements DeleteByGameIdDao {
     private final UuidConverter uuidConverter;
 
     GameDao(GameConverter converter, GameRepository repository, UuidConverter uuidConverter) {
@@ -39,5 +40,10 @@ public class GameDao extends AbstractDao<GameEntity, GameDto, String, GameReposi
 
     public List<GameDto> getGamesMarkedForDeletion() {
         return converter.convertEntity(repository.getGamesMarkedForDeletion());
+    }
+
+    @Override
+    public void deleteByGameId(UUID gameId) {
+        deleteById(gameId);
     }
 }

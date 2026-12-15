@@ -14,6 +14,6 @@ import java.util.UUID;
 public class GameSave {
     private final UUID gameId;
     private final UUID gameSaveId;
-    private final LocalDateTime saved;
+    private final LocalDateTime savedAt;
     private final UUID storedFileId;
 }

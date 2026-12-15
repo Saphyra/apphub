@@ -1,16 +1,10 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.data;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.SavedGameResponse;
-import com.github.saphyra.apphub.api.feature.skyxplore.response.game.GameViewForLobbyCreation;
 import com.github.saphyra.apphub.api.feature.skyxplore.server.data.SkyXploreSavedGameController;
 import com.github.saphyra.apphub.lib.common_domain.AccessToken;
-import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
-import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDao;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -21,9 +15,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class SkyXploreSavedGameControllerImpl implements SkyXploreSavedGameController {
     private final GameDeletionService gameDeletionService;
-    private final GameViewForLobbyCreationQueryService gameViewForLobbyCreationQueryService;
     private final SavedGameQueryService savedGameQueryService;
-    private final GameDao gameDao;
 
     @Override
     public List<SavedGameResponse> getSavedGames(AccessToken accessToken) {
@@ -35,23 +27,5 @@ public class SkyXploreSavedGameControllerImpl implements SkyXploreSavedGameContr
     public void deleteGame(UUID gameId, AccessToken accessToken) {
         log.info("{} wants to delete game {}", accessToken.getUserId(), gameId);
         gameDeletionService.deleteByGameId(gameId, accessToken.getUserId());
-    }
-
-    @Override
-    public GameViewForLobbyCreation getGameForLobbyCreation(UUID gameId, AccessToken accessToken) {
-        log.info("{} wants to query game {} for lobby creation", accessToken.getUserId(), gameId);
-        return gameViewForLobbyCreationQueryService.getView(accessToken.getUserId(), gameId);
-    }
-
-    @Override
-    public GameModel getGameModel(UUID gameId) {
-        log.info("Querying GameModel by gameId {}", gameId);
-        return gameDao.findById(gameId)
-            .map(gameEntity -> {
-                //TODO convert properly
-                GameModel gameModel = new GameModel();
-                return gameModel;
-            })
-            .orElseThrow(() -> ExceptionFactory.loggedException(HttpStatus.NOT_FOUND, ErrorCode.DATA_NOT_FOUND, "Game not found by gameId " + gameId));
     }
 }

@@ -4,13 +4,14 @@ import com.github.saphyra.apphub.api.feature.skyxplore.model.data.setting.Settin
 import com.github.saphyra.apphub.lib.common_domain.DeleteByUserIdDao;
 import com.github.saphyra.apphub.lib.common_util.dao.AbstractDao;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.DeleteByGameIdDao;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 import java.util.UUID;
 
 @Component
-public class SettingDao extends AbstractDao<SettingEntity, Setting, String, SettingRepository> implements DeleteByUserIdDao {
+public class SettingDao extends AbstractDao<SettingEntity, Setting, String, SettingRepository> implements DeleteByUserIdDao, DeleteByGameIdDao {
     private final UuidConverter uuidConverter;
 
     SettingDao(SettingConverter converter, SettingRepository repository, UuidConverter uuidConverter) {
@@ -32,6 +33,7 @@ public class SettingDao extends AbstractDao<SettingEntity, Setting, String, Sett
         repository.deleteByUserId(uuidConverter.convertDomain(userId));
     }
 
+    @Override
     public void deleteByGameId(UUID gameId) {
         repository.deleteByGameId(uuidConverter.convertDomain(gameId));
     }

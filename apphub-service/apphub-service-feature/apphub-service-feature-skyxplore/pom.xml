@@ -12,6 +12,12 @@
 
     <dependencies>
         <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${versions.postgresql-connector}</version>
+        </dependency>
+
+        <dependency>
             <groupId>com.github.saphyra</groupId>
             <artifactId>apphub-lib-config-liquibase</artifactId>
             <version>${project.version}</version>
@@ -54,7 +60,6 @@
             <version>${project.version}</version>
         </dependency>
 
-        <!-- TODO check redundancy -->
         <dependency>
             <groupId>com.github.saphyra</groupId>
             <artifactId>apphub-lib-concurrency</artifactId>
@@ -65,20 +70,6 @@
             <groupId>com.github.saphyra</groupId>
             <artifactId>apphub-lib-web_socket</artifactId>
             <version>${project.version}</version>
-        </dependency>
-
-        <!-- TODO check necessity -->
-        <dependency>
-            <groupId>org.java-websocket</groupId>
-            <artifactId>Java-WebSocket</artifactId>
-            <version>${versions.java-websocket}</version>
-        </dependency>
-
-        <!-- TODO check necessity -->
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-pool2</artifactId>
-            <version>${versions.apache-commons-pool}</version>
         </dependency>
 
         <dependency>

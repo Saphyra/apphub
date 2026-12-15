@@ -4,6 +4,7 @@ import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.common_util.SleepService;
 import com.github.saphyra.apphub.lib.concurrency.ExecutorServiceBean;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import lombok.AccessLevel;
 import lombok.Getter;

@@ -87,26 +87,10 @@ services:
     optional: true
     properties:
       - PSQL_HOST
-
-  #SkyXplore
-  - name: skyxplore-data
-    port: 8091
-    location: "./apphub-service/apphub-service-feature/apphub-service-feature-skyxplore/apphub-service-feature-skyxplore-data/target/application.jar"
-    moduleName: apphub-service-feature-skyxplore-data
-    group: 1
-    optional: true
-    properties:
-      - PSQL_HOST
-  - name: skyxplore-game
+  - name: skyxplore
     port: 8095
-    location: "./apphub-service/apphub-service-feature/apphub-service-feature-skyxplore/apphub-service-feature-skyxplore-game/target/application.jar"
-    moduleName: apphub-service-feature-skyxplore-game
-    group: 1
-    optional: true
-  - name: skyxplore-lobby
-    port: 8093
-    location: "./apphub-service/apphub-service-feature/apphub-service-feature-skyxplore/apphub-service-feature-skyxplore-lobby/target/application.jar"
-    moduleName: apphub-service-feature-skyxplore-lobby
+    location: "./apphub-service/apphub-service-feature/apphub-service-feature-skyxplore/target/application.jar"
+    moduleName: apphub-service-feature-skyxplore
     group: 1
     optional: true
 

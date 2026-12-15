@@ -1,79 +1,21 @@
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
-    <changeSet id="create-table-game" author="saphyra">
+    <changeSet id="create-table-game-2" author="saphyra">
         <preConditions onFail="MARK_RAN">
             <not>
-                <tableExists schemaName="skyxplore_game" tableName="game"/>
+                <tableExists schemaName="skyxplore" tableName="game"/>
             </not>
         </preConditions>
 
-        <createTable schemaName="skyxplore_game" tableName="game">
+        <createTable schemaName="skyxplore" tableName="game">
             <column name="game_id" type="varchar(37)">
                 <constraints nullable="false"/>
             </column>
-            <column name="name" type="text"/>
             <column name="host" type="varchar(37)"/>
+            <column name="name" type="text"/>
+            <column name="marked_for_deletion" type="boolean"/>
+            <column name="marked_for_deletion_at" type="text"/>
         </createTable>
 
-        <addPrimaryKey schemaName="skyxplore_game" tableName="game" columnNames="game_id" constraintName="game_pk"/>
-    </changeSet>
-
-    <changeSet id="add-column-last_played-to-game" author="saphyra">
-        <preConditions onFail="MARK_RAN">
-            <not>
-                <columnExists schemaName="skyxplore_game" tableName="game" columnName="last_played"/>
-            </not>
-        </preConditions>
-
-        <addColumn schemaName="skyxplore_game" tableName="game">
-            <column name="last_played" type="datetime"/>
-        </addColumn>
-    </changeSet>
-
-    <changeSet id="add-column-marked-for-deletion-to-game" author="saphyra">
-        <preConditions onFail="MARK_RAN">
-            <not>
-                <columnExists schemaName="skyxplore_game" tableName="game" columnName="marked_for_deletion"/>
-            </not>
-        </preConditions>
-
-        <addColumn schemaName="skyxplore_game" tableName="game">
-            <column name="marked_for_deletion" type="boolean" defaultValue="false"/>
-        </addColumn>
-    </changeSet>
-
-    <changeSet id="add-column-marked-for-deletion_at-to-game" author="saphyra">
-        <preConditions onFail="MARK_RAN">
-            <not>
-                <columnExists schemaName="skyxplore_game" tableName="game" columnName="marked_for_deletion_at"/>
-            </not>
-        </preConditions>
-
-        <addColumn schemaName="skyxplore_game" tableName="game">
-            <column name="marked_for_deletion_at" type="datetime"/>
-        </addColumn>
-    </changeSet>
-
-    <changeSet id="add-universe_size-to-game" author="Saphyra">
-        <preConditions onFail="MARK_RAN">
-            <not>
-                <columnExists schemaName="skyxplore_game" tableName="game" columnName="universe_size"/>
-            </not>
-        </preConditions>
-
-        <addColumn schemaName="skyxplore_game" tableName="game">
-            <column name="universe_size" type="integer"/>
-        </addColumn>
-    </changeSet>
-
-    <changeSet id="add-tick-to-game" author="Saphyra">
-        <preConditions onFail="MARK_RAN">
-            <not>
-                <columnExists schemaName="skyxplore_game" tableName="game" columnName="tick"/>
-            </not>
-        </preConditions>
-
-        <addColumn schemaName="skyxplore_game" tableName="game">
-            <column name="tick" type="bigint"/>
-        </addColumn>
+        <addPrimaryKey schemaName="skyxplore" tableName="game" columnNames="game_id" constraintName="game_pk"/>
     </changeSet>
 </databaseChangeLog>

@@ -3,12 +3,14 @@ package com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game;
 import com.github.saphyra.apphub.lib.common_util.DateTimeConverter;
 import com.github.saphyra.apphub.lib.common_util.converter.ConverterBase;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+@SuppressWarnings("ALL")
 @Component
 @RequiredArgsConstructor
-class GameConverter extends ConverterBase<GameEntity, GameDto> {
+public class GameConverter extends ConverterBase<GameEntity, GameDto> {
     private final UuidConverter uuidConverter;
     private final DateTimeConverter dateTimeConverter;
 
@@ -31,6 +33,16 @@ class GameConverter extends ConverterBase<GameEntity, GameDto> {
             .host(uuidConverter.convertDomain(game.getHost()))
             .markedForDeletion(game.isMarkedForDeletion())
             .markedForDeletionAt(dateTimeConverter.convertDomain(game.getMarkedForDeletionAt()))
+            .build();
+    }
+
+    public GameDto toDto(Game game) {
+        return GameDto.builder()
+            .gameId(game.getGameId())
+            .host(game.getHost())
+            .name(game.getGameName())
+            .markedForDeletion(false)
+            .markedForDeletionAt(null)
             .build();
     }
 }

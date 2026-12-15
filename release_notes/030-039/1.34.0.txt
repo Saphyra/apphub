@@ -24,4 +24,3 @@
     Post deployment
         Drop schema event_gateway
         Backup Database
-        Delete RabbitMQ queues of the old skyxplore services

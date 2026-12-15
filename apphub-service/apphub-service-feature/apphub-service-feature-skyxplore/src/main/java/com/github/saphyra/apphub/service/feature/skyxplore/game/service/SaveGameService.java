@@ -2,6 +2,7 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.service;
 
 import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
@@ -21,6 +22,7 @@ public class SaveGameService {
     private final GameCache gameCache;
     private final ObjectMapper objectMapper;
     private final GameDao gameDao;
+    private final GameConverter gameConverter;
 
     public void save(UUID userId) {
         Game game = gameCache.findByUserIdValidated(userId);
@@ -40,6 +42,6 @@ public class SaveGameService {
     public void save(Game game) {
         String json = objectMapper.writeValueAsString(game.getData());
 
-        GameDto gameDto = gameDao.findByIdValidated(game.getGameId());
+        GameDto gameDto = gameConverter.toDto(game);
     }
 }

@@ -131,18 +131,10 @@ spring:
               uri: ws://${serviceHosts.adminPanel}
               predicates:
                 - Path=/api/ws/admin-panel/**
-            - id: web-socket-skyxplore-lobby
-              uri: ws://${serviceHosts.skyxploreLobby}
+            - id: web-socket-skyxplore
+              uri: ws://${serviceHosts.skyxplore}
               predicates:
-                - Path=/api/ws/skyxplore-lobby/**
-            - id: web-socket-skyxplore-data
-              uri: ws://${serviceHosts.skyxploreData}
-              predicates:
-                - Path=/api/ws/skyxplore-data/**
-            - id: web-socket-skyxplore-game
-              uri: ws://${serviceHosts.skyxploreGame}
-              predicates:
-                - Path=/api/ws/skyxplore-game/**
+                - Path=/api/ws/skyxplore/**
 
 stripPrefix:
   web: 10

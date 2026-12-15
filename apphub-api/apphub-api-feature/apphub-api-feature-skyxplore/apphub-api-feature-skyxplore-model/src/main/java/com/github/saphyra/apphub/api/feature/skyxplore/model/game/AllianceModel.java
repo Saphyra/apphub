@@ -1,15 +1,18 @@
 package com.github.saphyra.apphub.api.feature.skyxplore.model.game;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import lombok.ToString;
 
+import java.util.UUID;
+
+@AllArgsConstructor
 @NoArgsConstructor
 @Data
-@EqualsAndHashCode(callSuper = true)
-@ToString(callSuper = true)
-//TODO separate from GameItem
-public class AllianceModel extends GameItem {
+@Builder
+public class AllianceModel {
+    private UUID allianceId;
+    private UUID gameId;
     private String name;
 }

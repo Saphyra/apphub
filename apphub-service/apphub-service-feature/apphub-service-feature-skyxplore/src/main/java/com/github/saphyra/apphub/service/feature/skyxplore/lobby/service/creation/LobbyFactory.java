@@ -64,7 +64,7 @@ class LobbyFactory {
     private List<LobbyAlliance> mapAlliances(List<AllianceModel> alliances) {
         return alliances.stream()
             .map(allianceModel -> LobbyAlliance.builder()
-                .allianceId(allianceModel.getId())
+                .allianceId(allianceModel.getAllianceId())
                 .allianceName(allianceModel.getName())
                 .build()
             )

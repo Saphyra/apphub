@@ -64,9 +64,7 @@ baseUrls: # Base urls used for RestClients
   authorization: http://${serviceHosts.authorization}
   mainGateway: http://${serviceHosts.mainGateway}
   storage: http://${serviceHosts.storage}
-  skyxploreData: http://${serviceHosts.skyxploreData}
-  skyxploreGame: http://${serviceHosts.skyxploreGame}
-  skyxploreLobby: http://${serviceHosts.skyxploreLobby}
+  skyxplore: http://${serviceHosts.skyxplore}
 
 endpoint:
   whitelisting:

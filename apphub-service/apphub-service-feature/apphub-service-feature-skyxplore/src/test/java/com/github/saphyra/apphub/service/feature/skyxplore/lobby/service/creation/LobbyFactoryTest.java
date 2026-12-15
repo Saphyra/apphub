@@ -89,7 +89,7 @@ public class LobbyFactoryTest {
         given(gameViewForLobbyCreation.getAlliances()).willReturn(List.of(allianceModel));
         given(gameViewForLobbyCreation.getPlayers()).willReturn(List.of(playerModel));
         given(gameViewForLobbyCreation.getAis()).willReturn(List.of(aiPlayer));
-        given(allianceModel.getId()).willReturn(ALLIANCE_ID);
+        given(allianceModel.getAllianceId()).willReturn(ALLIANCE_ID);
         given(allianceModel.getName()).willReturn(ALLIANCE_NAME);
         given(playerModel.getUserId()).willReturn(PLAYER_ID);
 
@@ -103,8 +103,8 @@ public class LobbyFactoryTest {
         assertThat(result.getPlayers()).containsEntry(USER_ID, LobbyPlayer.builder().userId(USER_ID).allianceId(ALLIANCE_ID).status(LobbyPlayerStatus.NOT_READY).build());
         assertThat(result.getLastAccess()).isEqualTo(CURRENT_DATE);
         assertThat(result.getAlliances()).hasSize(1);
-        assertThat(result.getAlliances().get(0).getAllianceId()).isEqualTo(ALLIANCE_ID);
-        assertThat(result.getAlliances().get(0).getAllianceName()).isEqualTo(ALLIANCE_NAME);
+        assertThat(result.getAlliances().getFirst().getAllianceId()).isEqualTo(ALLIANCE_ID);
+        assertThat(result.getAlliances().getFirst().getAllianceName()).isEqualTo(ALLIANCE_NAME);
         assertThat(result.getExpectedPlayers()).containsExactly(PLAYER_ID);
         assertThat(result.getAis()).containsExactly(aiPlayer);
     }

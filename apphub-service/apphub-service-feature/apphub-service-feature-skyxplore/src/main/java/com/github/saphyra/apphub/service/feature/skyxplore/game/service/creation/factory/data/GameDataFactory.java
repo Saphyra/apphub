@@ -18,12 +18,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -41,9 +39,7 @@ public class GameDataFactory {
 
     public GameData create(UUID gameId, Collection<Player> players, Map<UUID, String> alliances,  SkyXploreGameSettings settings) {
         List<NewbornSolarSystem> newbornSolarSystems = solarSystemGenerationService.generateSolarSystems(players, settings);
-        Map<UUID, UUID> playerAllianceMap = players.stream()
-            .collect(Collectors.toMap(Player::getPlayerId, Player::getAllianceId, (uuid, _) ->  uuid, HashMap::new));
-        Map<UUID, Alliance> allianceMap = allianceFactory.create(alliances, playerAllianceMap);
+        Map<UUID, Alliance> allianceMap = allianceFactory.create(alliances);
 
         GameData gameData = GameData.builder()
             .gameId(gameId)

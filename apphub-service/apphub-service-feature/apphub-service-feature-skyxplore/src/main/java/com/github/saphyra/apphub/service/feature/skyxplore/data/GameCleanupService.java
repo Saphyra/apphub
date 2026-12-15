@@ -1,9 +1,9 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.data;
 
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.DeleteByGameIdDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.config.SkyXploreProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDao;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.setting.dao.SettingDao;
 import jakarta.transaction.Transactional;
 import lombok.Builder;
 import lombok.RequiredArgsConstructor;
@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static java.util.Objects.isNull;
 
@@ -22,7 +23,7 @@ public class GameCleanupService {
     private final DateTimeUtil dateTimeUtil;
     private final GameDao gameDao;
     private final SkyXploreProperties properties;
-    private final SettingDao settingDao;
+    private final List<DeleteByGameIdDao> deleteByGameIdDaos;
 
     @Transactional
     public void deleteMarkedGames() {
@@ -32,9 +33,6 @@ public class GameCleanupService {
         gameDao.getGamesMarkedForDeletion()
             .stream()
             .filter(gameModel -> isNull(gameModel.getMarkedForDeletionAt()) || gameModel.getMarkedForDeletionAt().isBefore(expirationDate))
-            .peek(gameModel -> settingDao.deleteByGameId(gameModel.getGameId()))
-            .forEach(gameModel -> {
-                //TODO process game deletion
-            });
+            .forEach(game -> deleteByGameIdDaos.forEach(dao -> dao.deleteByGameId(game.getGameId())));
     }
 }

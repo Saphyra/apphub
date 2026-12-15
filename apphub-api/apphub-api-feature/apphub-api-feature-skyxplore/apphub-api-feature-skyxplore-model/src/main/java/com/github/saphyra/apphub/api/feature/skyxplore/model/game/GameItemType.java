@@ -5,10 +5,8 @@ import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
+//TODO delete
 public enum GameItemType {
-    GAME(GameModel.class),
-    PLAYER(PlayerModel.class),
-    ALLIANCE(AllianceModel.class),
     SOLAR_SYSTEM(SolarSystemModel.class),
     PLANET(PlanetModel.class),
     CITIZEN(CitizenModel.class),

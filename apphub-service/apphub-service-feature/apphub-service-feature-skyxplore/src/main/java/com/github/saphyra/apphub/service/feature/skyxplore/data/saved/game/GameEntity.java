@@ -8,12 +8,15 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import static com.github.saphyra.apphub.service.feature.skyxplore.common.DaoConstants.SCHEMA;
+import static com.github.saphyra.apphub.service.feature.skyxplore.common.DaoConstants.TABLE_GAME;
+
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
 @Builder
-@Table(schema = "skyxplore_game", name = "game")
+@Table(schema = SCHEMA, name = TABLE_GAME)
 class GameEntity {
     @Id
     private String gameId;

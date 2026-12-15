@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
-import java.util.List;
 import java.util.UUID;
 
 @Data
@@ -13,6 +12,6 @@ import java.util.UUID;
 @Builder
 public class Alliance {
     private final UUID allianceId;
+    private final UUID gameId;
     private final String allianceName;
-    private final List<UUID> members; // List<PlayerId>
 }

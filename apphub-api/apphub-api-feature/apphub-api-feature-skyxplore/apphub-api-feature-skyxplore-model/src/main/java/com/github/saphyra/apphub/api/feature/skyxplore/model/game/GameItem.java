@@ -7,6 +7,7 @@ import java.util.UUID;
 
 @NoArgsConstructor
 @Data
+//TODO delete with descendants
 public class GameItem {
     private UUID id;
     private UUID gameId;

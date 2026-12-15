@@ -6,6 +6,8 @@ import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameD
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.PlayerDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.save.GameSave;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.save.GameSaveDao;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -21,6 +23,7 @@ class SavedGameQueryService {
     private final GameDao gameDao;
     private final PlayerDao playerDao;
     private final DateTimeUtil dateTimeUtil;
+    private final GameSaveDao gameSaveDao;
 
     List<SavedGameResponse> getSavedGames(UUID userId) {
         return gameDao.getByHost(userId)
@@ -36,8 +39,12 @@ class SavedGameQueryService {
     }
 
     private Long getDateOfLastSave(UUID gameId) {
-        //TODO implement
-        return 0L;
+        return gameSaveDao.getByGameId(gameId)
+            .stream()
+            .map(GameSave::getSavedAt)
+            .mapToLong(dateTimeUtil::toEpochMillis)
+            .max()
+            .orElse(0L);
     }
 
     private String getPlayers(GameDto gameModel) {
