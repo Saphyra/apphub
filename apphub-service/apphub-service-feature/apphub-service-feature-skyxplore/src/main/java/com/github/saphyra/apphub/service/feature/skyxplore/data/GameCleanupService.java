@@ -4,6 +4,7 @@ import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.service.feature.skyxplore.common.DeleteByGameIdDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.config.SkyXploreProperties;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDto;
 import jakarta.transaction.Transactional;
 import lombok.Builder;
 import lombok.RequiredArgsConstructor;
@@ -30,8 +31,10 @@ public class GameCleanupService {
         LocalDateTime expirationDate = dateTimeUtil.getCurrentDateTime()
             .minusMinutes(properties.getGameDeletionExpirationMinutes());
 
-        gameDao.getGamesMarkedForDeletion()
-            .stream()
+        List<GameDto> gamesMarkedForDeletion = gameDao.getGamesMarkedForDeletion();
+        log.info("Found {} games marked for deletion", gamesMarkedForDeletion.size());
+
+        gamesMarkedForDeletion.stream()
             .filter(gameModel -> isNull(gameModel.getMarkedForDeletionAt()) || gameModel.getMarkedForDeletionAt().isBefore(expirationDate))
             .forEach(game -> deleteByGameIdDaos.forEach(dao -> dao.deleteByGameId(game.getGameId())));
     }

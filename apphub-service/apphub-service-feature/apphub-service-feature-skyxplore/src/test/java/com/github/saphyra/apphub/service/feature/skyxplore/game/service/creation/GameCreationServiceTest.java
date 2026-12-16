@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.lib.concurrency.ExecutorServiceBeeaTestUtils;
 import com.github.saphyra.apphub.lib.error_report.ErrorReporterService;
@@ -45,7 +45,7 @@ public class GameCreationServiceTest {
     @Mock
     private TickSchedulerLauncher tickSchedulerLauncher;
 
-    private final BlockingQueue<BiWrapper<SkyXploreGameCreationRequest, UUID>> requests = new ArrayBlockingQueue<>(1);
+    private final BlockingQueue<BiWrapper<GameCreationDetails, UUID>> requests = new ArrayBlockingQueue<>(1);
 
     @Mock
     private ErrorReporterService errorReporterService;
@@ -53,7 +53,7 @@ public class GameCreationServiceTest {
     private GameCreationService underTest;
 
     @Mock
-    private SkyXploreGameCreationRequest request;
+    private GameCreationDetails request;
 
     @Mock
     private Game game;
@@ -83,7 +83,7 @@ public class GameCreationServiceTest {
         verify(gameCache, timeout(1000)).save(game);
 
         then(gameLoadedService).should(timeout(1000)).gameLoaded(GAME_ID);
-        verify(saveGameService).save(game);
+        verify(saveGameService).saveNew(game);
         verify(tickSchedulerLauncher).launch(game);
     }
 }

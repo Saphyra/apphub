@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.config;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.DateTimeConverter;
@@ -94,7 +94,7 @@ public class SkyXploreBeanConfiguration {
     }
 
     @Bean
-    BlockingQueue<BiWrapper<SkyXploreGameCreationRequest, UUID>> gameCreationQueue(GameProperties gameProperties) {
+    BlockingQueue<BiWrapper<GameCreationDetails, UUID>> gameCreationQueue(GameProperties gameProperties) {
         return new ArrayBlockingQueue<>(gameProperties.getCreationQueueSize());
     }
 

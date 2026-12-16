@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation.factory.player;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.AiPlayer;
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,7 +29,7 @@ class AiFactoryTest {
     private Player player;
 
     @Mock
-    private SkyXploreGameCreationRequest request;
+    private GameCreationDetails request;
 
     @Mock
     private AiPlayer aiPlayer;

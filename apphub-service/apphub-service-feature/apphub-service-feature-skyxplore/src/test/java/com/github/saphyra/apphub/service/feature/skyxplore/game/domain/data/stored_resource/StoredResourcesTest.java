@@ -110,13 +110,4 @@ class StoredResourcesTest {
     void findByContainerIdValidated_notFound() {
         ExceptionValidator.validateNotLoggedException(() -> underTest.findByContainerIdValidated(CONTAINER_ID_1), HttpStatus.NOT_FOUND, ErrorCode.DATA_NOT_FOUND);
     }
-
-    @Test
-    void setExisting(){
-        underTest.add(storedResource1);
-
-        underTest.setExisting();
-
-        then(storedResource1).should().setExisting(true);
-    }
 }

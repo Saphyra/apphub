@@ -12,6 +12,4 @@ public class BuildingModule {
     private final UUID location;
     private final UUID constructionAreaId;
     private final String dataId;
-    @Builder.Default
-    private boolean existing = false;
 }

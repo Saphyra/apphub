@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation.factory.player;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,7 +15,7 @@ import java.util.UUID;
 public class AiFactory {
     private final PlayerFactory playerFactory;
 
-    public List<Player> generateAis(UUID gameId, SkyXploreGameCreationRequest request) {
+    public List<Player> generateAis(UUID gameId, GameCreationDetails request) {
         return request.getAis()
             .stream()
             .map(ai -> playerFactory.createAi(gameId, ai))

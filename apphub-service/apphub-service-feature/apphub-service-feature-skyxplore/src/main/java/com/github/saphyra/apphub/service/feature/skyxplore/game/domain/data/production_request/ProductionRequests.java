@@ -30,8 +30,4 @@ public class ProductionRequests extends Vector<ProductionRequest> {
     public void remove(UUID productionRequestId) {
         removeIf(productionRequest -> productionRequest.getProductionRequestId().equals(productionRequestId));
     }
-
-    public void setExisting() {
-        forEach(productionRequest -> productionRequest.setExisting(true));
-    }
 }

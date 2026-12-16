@@ -53,8 +53,7 @@ class ConvoyFactoryTest {
         assertThat(result)
             .returns(CONVOY_ID, Convoy::getConvoyId)
             .returns(RESOURCE_DELIVERY_REQUEST_ID, Convoy::getResourceDeliveryRequestId)
-            .returns(CAPACITY, Convoy::getCapacity)
-            .returns(false, Convoy::isExisting);
+            .returns(CAPACITY, Convoy::getCapacity);
 
         then(routeCalculator).should().calculateAndSaveForResourceDeliveryRequestId(gameData, LOCATION, CONVOY_ID, RESOURCE_DELIVERY_REQUEST_ID);
         then(convoys).should().add(result);

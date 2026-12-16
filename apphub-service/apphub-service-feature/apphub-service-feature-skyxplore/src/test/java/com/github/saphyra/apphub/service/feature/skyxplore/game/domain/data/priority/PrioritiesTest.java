@@ -52,17 +52,4 @@ class PrioritiesTest {
 
         assertThat(underTest.getByLocation(LOCATION)).containsExactly(priority);
     }
-
-    @Test
-    void setExisting() {
-        Priority priority = Priority.builder()
-            .existing(false)
-            .build();
-
-        underTest.add(priority);
-
-        underTest.setExisting();
-
-        assertThat(priority.isExisting()).isTrue();
-    }
 }

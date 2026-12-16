@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.start_game;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.AiPlayer;
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +21,7 @@ import static java.util.Objects.isNull;
 @RequiredArgsConstructor
 @Slf4j
 class AllianceSetupValidator {
-    void check(SkyXploreGameCreationRequest request) {
+    void check(GameCreationDetails request) {
         if (request.getAis().isEmpty() && request.getPlayers().size() == 1) {
             log.info("There is only one player. AI will be generated automatically.");
             return;

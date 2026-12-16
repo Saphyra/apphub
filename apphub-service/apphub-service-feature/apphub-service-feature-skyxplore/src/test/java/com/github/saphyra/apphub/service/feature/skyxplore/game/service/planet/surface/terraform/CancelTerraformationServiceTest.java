@@ -106,7 +106,6 @@ public class CancelTerraformationServiceTest {
     public void cancelTerraformationQueueItem() {
         given(constructions.findByIdValidated(CONSTRUCTION_ID)).willReturn(terraformation);
         given(eventLoop.processWithWait(any(Runnable.class))).willReturn(executionResult);
-        given(terraformation.isExisting()).willReturn(true);
 
         underTest.cancelTerraformationQueueItem(USER_ID, CONSTRUCTION_ID);
 
@@ -134,7 +133,6 @@ public class CancelTerraformationServiceTest {
     public void cancelTerraformationOfSurface() {
         given(constructions.findByExternalReferenceValidated(SURFACE_ID)).willReturn(terraformation);
         given(eventLoop.processWithWait(any(Runnable.class))).willReturn(executionResult);
-        given(terraformation.isExisting()).willReturn(true);
 
         underTest.cancelTerraformationOfSurface(USER_ID, SURFACE_ID);
 

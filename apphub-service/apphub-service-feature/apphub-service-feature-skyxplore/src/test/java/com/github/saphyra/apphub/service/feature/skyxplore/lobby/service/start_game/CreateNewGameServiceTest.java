@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.start_game;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.SkyXploreGameSettings;
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEvent;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEventName;
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
@@ -71,13 +71,13 @@ public class CreateNewGameServiceTest {
         given(lobby.getSettings()).willReturn(settings);
         given(lobby.getLobbyName()).willReturn(GAME_NAME);
         given(lobbyPlayer.getUserId()).willReturn(USER_ID);
-        given(gameCreationService.queueCreation(any(SkyXploreGameCreationRequest.class))).willReturn(GAME_ID);
+        given(gameCreationService.queueCreation(any(GameCreationDetails.class))).willReturn(GAME_ID);
 
         underTest.createNewGame(lobby);
 
-        ArgumentCaptor<SkyXploreGameCreationRequest> gameCreationRequestArgumentCaptor = ArgumentCaptor.forClass(SkyXploreGameCreationRequest.class);
+        ArgumentCaptor<GameCreationDetails> gameCreationRequestArgumentCaptor = ArgumentCaptor.forClass(GameCreationDetails.class);
         verify(gameCreationService).queueCreation(gameCreationRequestArgumentCaptor.capture());
-        SkyXploreGameCreationRequest gameCreationRequest = gameCreationRequestArgumentCaptor.getValue();
+        GameCreationDetails gameCreationRequest = gameCreationRequestArgumentCaptor.getValue();
         assertThat(gameCreationRequest.getHost()).isEqualTo(USER_ID);
         assertThat(gameCreationRequest.getPlayers()).containsEntry(USER_ID, ALLIANCE_ID);
         assertThat(gameCreationRequest.getAlliances()).containsEntry(ALLIANCE_ID, ALLIANCE_NAME);

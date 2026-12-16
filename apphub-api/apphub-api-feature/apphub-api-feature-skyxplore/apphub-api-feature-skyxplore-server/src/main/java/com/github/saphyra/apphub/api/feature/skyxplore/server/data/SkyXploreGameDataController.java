@@ -12,13 +12,6 @@ public interface SkyXploreGameDataController {
     Object getGameData(@PathVariable("dataId") String dataId);
 
     /**
-     * Buildings can be built on given surfaceType
-     */
-    @Deprecated(forRemoval = true)
-    @GetMapping(SkyXploreDataEndpoints.SKYXPLORE_DATA_AVAILABLE_BUILDINGS)
-    List<String> getAvailableBuildings(@PathVariable("surfaceType") String surfaceType);
-
-    /**
      * @return TerraformingPossibilities
      */
     @GetMapping(SkyXploreDataEndpoints.SKYXPLORE_DATA_TERRAFORMING_POSSIBILITIES)

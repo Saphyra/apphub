@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,7 +15,7 @@ import static java.util.Objects.isNull;
 class GameCreationRequestValidator {
     private final AllianceNameValidator allianceNameValidator;
 
-    void validate(SkyXploreGameCreationRequest request) {
+    void validate(GameCreationDetails request) {
         if (isNull(request.getHost())) {
             throw ExceptionFactory.invalidParam("host", "must not be null");
         }

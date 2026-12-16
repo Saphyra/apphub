@@ -12,8 +12,8 @@ import java.util.UUID;
 @Data
 @Builder
 public class GameSave {
-    private final UUID gameId;
     private final UUID gameSaveId;
+    private final UUID gameId;
     private final LocalDateTime savedAt;
     private final UUID storedFileId;
 }

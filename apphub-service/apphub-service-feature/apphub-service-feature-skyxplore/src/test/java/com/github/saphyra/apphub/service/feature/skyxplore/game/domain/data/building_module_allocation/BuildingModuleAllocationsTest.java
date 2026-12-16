@@ -52,13 +52,4 @@ class BuildingModuleAllocationsTest {
 
         assertThat(underTest.getByBuildingModuleId(BUILDING_ID)).containsExactly(buildingModuleAllocation1);
     }
-
-    @Test
-    void setExisting() {
-        underTest.add(buildingModuleAllocation1);
-
-        underTest.setExisting();
-
-        then(buildingModuleAllocation1).should().setExisting(true);
-    }
 }

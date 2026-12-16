@@ -41,7 +41,6 @@ class CitizenAllocationFactoryTest {
         assertThat(result.getCitizenAllocationId()).isEqualTo(CITIZEN_ALLOCATION_ID);
         assertThat(result.getCitizenId()).isEqualTo(CITIZEN_ID);
         assertThat(result.getProcessId()).isEqualTo(PROCESS_ID);
-        assertThat(result.isExisting()).isFalse();
     }
 
     @Test
@@ -56,6 +55,5 @@ class CitizenAllocationFactoryTest {
         assertThat(result.getCitizenAllocationId()).isEqualTo(CITIZEN_ALLOCATION_ID);
         assertThat(result.getCitizenId()).isEqualTo(CITIZEN_ID);
         assertThat(result.getProcessId()).isEqualTo(PROCESS_ID);
-        assertThat(result.isExisting()).isFalse();
     }
 }

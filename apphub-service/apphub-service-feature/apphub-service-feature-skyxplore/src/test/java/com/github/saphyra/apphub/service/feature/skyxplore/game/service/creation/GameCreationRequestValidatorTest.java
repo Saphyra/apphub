@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.SkyXploreGameSettings;
 import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.lib.common_util.ValidationUtil;
@@ -40,7 +40,7 @@ public class GameCreationRequestValidatorTest {
 
     @Test
     public void nullHost() {
-        SkyXploreGameCreationRequest request = validRequest()
+        GameCreationDetails request = validRequest()
             .toBuilder()
             .host(null)
             .build();
@@ -52,7 +52,7 @@ public class GameCreationRequestValidatorTest {
 
     @Test
     public void nullMembers() {
-        SkyXploreGameCreationRequest request = validRequest()
+        GameCreationDetails request = validRequest()
             .toBuilder()
             .players(null)
             .build();
@@ -64,7 +64,7 @@ public class GameCreationRequestValidatorTest {
 
     @Test
     public void unknownHost() {
-        SkyXploreGameCreationRequest request = validRequest()
+        GameCreationDetails request = validRequest()
             .toBuilder()
             .players(CollectionUtils.singleValueMap(UUID.randomUUID(), null))
             .build();
@@ -76,7 +76,7 @@ public class GameCreationRequestValidatorTest {
 
     @Test
     public void nullAlliances() {
-        SkyXploreGameCreationRequest request = validRequest()
+        GameCreationDetails request = validRequest()
             .toBuilder()
             .alliances(null)
             .build();
@@ -88,7 +88,7 @@ public class GameCreationRequestValidatorTest {
 
     @Test
     public void notUniqueAllianceName() {
-        SkyXploreGameCreationRequest request = validRequest()
+        GameCreationDetails request = validRequest()
             .toBuilder()
             .alliances(Map.of(
                 ALLIANCE_ID, ALLIANCE_NAME,
@@ -105,7 +105,7 @@ public class GameCreationRequestValidatorTest {
 
     @Test
     public void unknownAllianceId() {
-        SkyXploreGameCreationRequest request = validRequest()
+        GameCreationDetails request = validRequest()
             .toBuilder()
             .players(CollectionUtils.singleValueMap(HOST, UUID.randomUUID()))
             .build();
@@ -119,7 +119,7 @@ public class GameCreationRequestValidatorTest {
 
     @Test
     public void gameNameTooShort() {
-        SkyXploreGameCreationRequest request = validRequest()
+        GameCreationDetails request = validRequest()
             .toBuilder()
             .gameName("a")
             .build();
@@ -133,7 +133,7 @@ public class GameCreationRequestValidatorTest {
 
     @Test
     public void gameNameTooLong() {
-        SkyXploreGameCreationRequest request = validRequest()
+        GameCreationDetails request = validRequest()
             .toBuilder()
             .gameName(Stream.generate(() -> "a").limit(31).collect(Collectors.joining()))
             .build();
@@ -145,8 +145,8 @@ public class GameCreationRequestValidatorTest {
         verify(allianceNameValidator).validate(ALLIANCE_NAME);
     }
 
-    private SkyXploreGameCreationRequest validRequest() {
-        return SkyXploreGameCreationRequest.builder()
+    private GameCreationDetails validRequest() {
+        return GameCreationDetails.builder()
             .host(HOST)
             .players(
                 CollectionUtils.toMap(

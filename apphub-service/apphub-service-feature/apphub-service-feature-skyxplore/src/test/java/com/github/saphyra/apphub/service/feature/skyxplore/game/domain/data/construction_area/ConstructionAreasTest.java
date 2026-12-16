@@ -51,11 +51,4 @@ class ConstructionAreasTest {
 
         ExceptionValidator.validateNotLoggedException(() -> new ConstructionAreas(constructionArea1).findByIdValidated(CONSTRUCTION_AREA_ID_1), HttpStatus.NOT_FOUND, ErrorCode.DATA_NOT_FOUND);
     }
-
-    @Test
-    void setExisting() {
-        new ConstructionAreas(constructionArea1).setExisting();
-
-        then(constructionArea1).should().setExisting(true);
-    }
 }

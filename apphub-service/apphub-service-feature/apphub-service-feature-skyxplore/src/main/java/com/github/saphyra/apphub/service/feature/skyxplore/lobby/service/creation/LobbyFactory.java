@@ -1,15 +1,16 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.creation;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.AllianceModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.PlayerModel;
+import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.AiPlayer;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.lobby.LobbyPlayerStatus;
-import com.github.saphyra.apphub.api.feature.skyxplore.response.game.GameViewForLobbyCreation;
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
-import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.LobbyAlliance;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.alliance.AllianceDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDto;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.Lobby;
-import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.LobbyType;
+import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.LobbyAlliance;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.LobbyPlayer;
+import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.LobbyType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -27,6 +28,7 @@ class LobbyFactory {
     private final DateTimeUtil dateTimeUtil;
     private final IdGenerator idGenerator;
     private final GameSettingsProperties gameSettingsProperties;
+    private final AllianceDao allianceDao;
 
     Lobby createForNewGame(UUID userId, String lobbyName) {
         Map<UUID, LobbyPlayer> players = new ConcurrentHashMap<>();
@@ -43,9 +45,14 @@ class LobbyFactory {
             .build();
     }
 
-    Lobby createForLoadGame(UUID host, UUID gameId, GameViewForLobbyCreation game) {
-        Map<UUID, LobbyPlayer> players = new ConcurrentHashMap<>();
-        players.put(host, LobbyPlayer.builder().userId(host).status(LobbyPlayerStatus.NOT_READY).allianceId(game.getHostAllianceId()).build());
+    Lobby createForLoadGame(UUID host, UUID gameId, GameDto game, List<Player> players) {
+        Map<UUID, LobbyPlayer> lobbyPlayers = new ConcurrentHashMap<>();
+        LobbyPlayer hostPlayer = LobbyPlayer.builder()
+            .userId(host)
+            .status(LobbyPlayerStatus.NOT_READY)
+            .allianceId(getHostAllianceId(host, players))
+            .build();
+        lobbyPlayers.put(host, hostPlayer);
 
         return Lobby.builder()
             .lobbyId(idGenerator.randomUuid())
@@ -53,19 +60,38 @@ class LobbyFactory {
             .host(host)
             .type(LobbyType.LOAD_GAME)
             .lobbyName(game.getName())
-            .alliances(mapAlliances(game.getAlliances()))
+            .alliances(mapAlliances(gameId))
             .lastAccess(dateTimeUtil.getCurrentDateTime())
-            .players(players)
-            .expectedPlayers(game.getPlayers().stream().map(PlayerModel::getUserId).collect(Collectors.toList()))
-            .ais(game.getAis())
+            .players(lobbyPlayers)
+            .expectedPlayers(players.stream().map(Player::getUserId).collect(Collectors.toList()))
+            .ais(getAiPlayers(players))
             .build();
     }
 
-    private List<LobbyAlliance> mapAlliances(List<AllianceModel> alliances) {
-        return alliances.stream()
-            .map(allianceModel -> LobbyAlliance.builder()
-                .allianceId(allianceModel.getAllianceId())
-                .allianceName(allianceModel.getName())
+    private  List<AiPlayer> getAiPlayers(List<Player> players) {
+        return players.stream()
+            .map(player -> AiPlayer.builder()
+                .userId(player.getUserId())
+                .name(player.getPlayerName())
+                .allianceId(player.getAllianceId())
+                .build())
+            .toList();
+    }
+
+    private UUID getHostAllianceId(UUID host, List<Player> players) {
+        return players.stream()
+            .filter(player -> player.getUserId().equals(host))
+            .findFirst()
+            .orElseThrow(() -> new IllegalStateException("Host " + host + " not found in players: " + players))
+            .getAllianceId();
+    }
+
+    private List<LobbyAlliance> mapAlliances(UUID gameId) {
+        return allianceDao.getByGameId(gameId)
+            .stream()
+            .map(alliance -> LobbyAlliance.builder()
+                .allianceId(alliance.getAllianceId())
+                .allianceName(alliance.getAllianceName())
                 .build()
             )
             .collect(Collectors.toList());

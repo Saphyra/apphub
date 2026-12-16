@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
 import com.github.saphyra.apphub.lib.concurrency.ExecutorServiceBean;
@@ -30,7 +30,7 @@ public class GameCreationService {
     private final GameLoadedService gameLoadedService;
     private final GameFactory gameFactory;
     private final GameCache gameCache;
-    private final BlockingQueue<BiWrapper<SkyXploreGameCreationRequest, UUID>> requests;
+    private final BlockingQueue<BiWrapper<GameCreationDetails, UUID>> requests;
     private final SaveGameService saveGameService;
     private final ErrorReporterService errorReporterService;
     private final TickSchedulerLauncher tickSchedulerLauncher;
@@ -41,7 +41,7 @@ public class GameCreationService {
         GameLoadedService gameLoadedService,
         GameFactory gameFactory,
         GameCache gameCache,
-        BlockingQueue<BiWrapper<SkyXploreGameCreationRequest, UUID>> requests,
+        BlockingQueue<BiWrapper<GameCreationDetails, UUID>> requests,
         SaveGameService saveGameService,
         ExecutorServiceBeanFactory executorServiceBeanFactory,
         ErrorReporterService errorReporterService,
@@ -59,7 +59,7 @@ public class GameCreationService {
         this.idGenerator = idGenerator;
     }
 
-    public UUID queueCreation(SkyXploreGameCreationRequest request) {
+    public UUID queueCreation(GameCreationDetails request) {
         UUID gameId = idGenerator.randomUuid();
 
         requests.add(new BiWrapper<>(request, gameId));
@@ -67,13 +67,13 @@ public class GameCreationService {
         return gameId;
     }
 
-    private void create(SkyXploreGameCreationRequest request, UUID gameId) {
+    private void create(GameCreationDetails request, UUID gameId) {
         StopWatch stopWatch = StopWatch.createStarted();
         Game game = gameFactory.create(request, gameId);
         stopWatch.stop();
         log.info("Game {} created in {}ms for host {}", game.getGameId(), stopWatch.getTime(TimeUnit.MILLISECONDS), game.getHost());
         gameCache.save(game);
-        saveGameService.save(game);
+        saveGameService.saveNew(game);
         tickSchedulerLauncher.launch(game);
 
         gameLoadedService.gameLoaded(gameId);
@@ -85,7 +85,7 @@ public class GameCreationService {
             log.info("GameCreation Thread started.");
             while (true) {
                 try {
-                    BiWrapper<SkyXploreGameCreationRequest, UUID> biWrapper = requests.take();
+                    BiWrapper<GameCreationDetails, UUID> biWrapper = requests.take();
                     executorServiceBean.execute(() -> create(biWrapper.getEntity1(), biWrapper.getEntity2()));
                 } catch (Exception e) {
                     errorReporterService.report("GameCreation failed.", e);

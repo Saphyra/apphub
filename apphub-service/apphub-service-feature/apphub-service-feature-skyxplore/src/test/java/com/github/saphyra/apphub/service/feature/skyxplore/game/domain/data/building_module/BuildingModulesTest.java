@@ -76,11 +76,4 @@ class BuildingModulesTest {
 
         assertThat(new BuildingModules(buildingModule1).findByIdValidated(BUILDING_MODULE_ID_1)).isEqualTo(buildingModule1);
     }
-
-    @Test
-    void setExisting() {
-        new BuildingModules(buildingModule1).setExisting();
-
-        then(buildingModule1).should().setExisting(true);
-    }
 }

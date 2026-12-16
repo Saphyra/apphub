@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation.factory;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation.factory.data.GameDataFactory;
@@ -24,7 +24,7 @@ public class GameFactory {
     private final AiFactory aiFactory;
     private final EventLoopFactory eventLoopFactory;
 
-    public Game create(SkyXploreGameCreationRequest request, UUID gameId) {
+    public Game create(GameCreationDetails request, UUID gameId) {
         Map<UUID, Player> players = playerFactory.create(gameId, request.getPlayers());
         aiFactory.generateAis(gameId, request)
             .forEach(player -> players.put(player.getUserId(), player));

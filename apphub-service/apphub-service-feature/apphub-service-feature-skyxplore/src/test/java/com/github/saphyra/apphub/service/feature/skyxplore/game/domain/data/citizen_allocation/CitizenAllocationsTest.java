@@ -67,13 +67,4 @@ class CitizenAllocationsTest {
 
         ExceptionValidator.validateLoggedException(ex, HttpStatus.NOT_FOUND, ErrorCode.DATA_NOT_FOUND);
     }
-
-    @Test
-    void setExisting() {
-        underTest.add(citizenAllocation1);
-
-        underTest.setExisting();
-
-        then(citizenAllocation1).should().setExisting(true);
-    }
 }

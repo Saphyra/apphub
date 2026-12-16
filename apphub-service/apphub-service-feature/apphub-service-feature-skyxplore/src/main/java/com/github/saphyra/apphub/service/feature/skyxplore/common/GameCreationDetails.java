@@ -1,6 +1,7 @@
-package com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation;
+package com.github.saphyra.apphub.service.feature.skyxplore.common;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.SkyXploreGameSettings;
+import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.AiPlayer;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,8 +15,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Data
 @Builder(toBuilder = true)
-//TODO Not an API model, move to service
-public class SkyXploreGameCreationRequest {
+public class GameCreationDetails {
     private UUID host;
     private Map<UUID, UUID> players; //<UserId, AllianceId>
     private List<AiPlayer> ais;

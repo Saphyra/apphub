@@ -64,13 +64,4 @@ class CoordinatesTest {
         assertThat(underTest.getByReferenceId(REFERENCE_ID_1)).containsExactly(referredCoordinate1);
 
     }
-
-    @Test
-    void setExisting() {
-        underTest.add(referredCoordinate1);
-
-        underTest.setExisting();
-
-        then(referredCoordinate1).should().setExisting(true);
-    }
 }

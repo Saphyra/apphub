@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
@@ -31,7 +32,7 @@ public interface StorageController {
      * Receiving the actual file data to the placeholder created before
      */
     @PutMapping(value = StorageEndpoints.STORAGE_UPLOAD_FILE, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    void uploadFile(@PathVariable("storedFileId") UUID storedFileId, MultipartFile file, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken) throws IOException;
+    void uploadFile(@PathVariable("storedFileId") UUID storedFileId, @RequestPart("file") MultipartFile file, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken) throws IOException;
 
     @DeleteMapping(StorageEndpoints.STORAGE_INTERNAL_DELETE_FILE)
     void deleteFile(@PathVariable("storedFileId") UUID storedFileId, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);

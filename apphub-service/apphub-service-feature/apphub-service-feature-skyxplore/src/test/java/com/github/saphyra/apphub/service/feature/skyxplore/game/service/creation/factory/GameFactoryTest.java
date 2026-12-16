@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation.factory;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.SkyXploreGameSettings;
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.alliance.Alliance;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
@@ -78,7 +78,7 @@ public class GameFactoryTest {
             .build();
         Map<UUID, UUID> members = Map.of(USER_ID, ALLIANCE_ID);
         Map<UUID, String> alliances = Map.of(ALLIANCE_ID, ALLIANCE_NAME);
-        SkyXploreGameCreationRequest request = SkyXploreGameCreationRequest.builder()
+        GameCreationDetails request = GameCreationDetails.builder()
             .players(members)
             .alliances(alliances)
             .settings(settings)

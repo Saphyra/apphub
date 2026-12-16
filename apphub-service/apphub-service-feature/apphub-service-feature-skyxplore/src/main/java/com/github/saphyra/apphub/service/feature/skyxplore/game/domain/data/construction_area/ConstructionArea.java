@@ -12,6 +12,4 @@ public class ConstructionArea {
     private final UUID location;
     private final UUID surfaceId;
     private final String dataId;
-    @Builder.Default
-    private boolean existing = false;
 }

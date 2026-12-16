@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.start_game;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEvent;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEventName;
 import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.lobby.SkyXploreLobbyWebSocketHandler;
@@ -34,7 +34,7 @@ class CreateNewGameService {
             .stream()
             .collect(Collectors.toMap(LobbyAlliance::getAllianceId, LobbyAlliance::getAllianceName));
 
-        SkyXploreGameCreationRequest request = SkyXploreGameCreationRequest.builder()
+        GameCreationDetails request = GameCreationDetails.builder()
             .host(lobby.getHost())
             .players(players)
             .alliances(alliances)

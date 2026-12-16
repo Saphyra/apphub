@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -56,12 +55,6 @@ public class GameDataControllerImpl implements SkyXploreGameDataController {
         log.info("Querying gameData item with id {}", dataId);
         return Optional.ofNullable(items.get(dataId))
             .orElseThrow(() -> ExceptionFactory.notLoggedException(HttpStatus.NOT_FOUND, ErrorCode.DATA_NOT_FOUND, "Data not found with id " + dataId));
-    }
-
-    @Override
-    public List<String> getAvailableBuildings(String surfaceTypeString) {
-        log.info("Querying available buildings for surfaceType {}", surfaceTypeString);
-        return Collections.emptyList();
     }
 
     @Override

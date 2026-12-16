@@ -49,7 +49,7 @@ public class AccessTokenProvider implements AutoCloseable {
     }
 
     @Override
-    public void close() throws Exception {
+    public void close() {
         clear();
     }
 

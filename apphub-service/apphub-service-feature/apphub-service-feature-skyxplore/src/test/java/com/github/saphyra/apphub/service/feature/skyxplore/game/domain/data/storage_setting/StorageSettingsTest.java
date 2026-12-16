@@ -81,13 +81,4 @@ class StorageSettingsTest {
 
         assertThat(underTest.findByLocationAndDataId(LOCATION, DATA_ID)).isEmpty();
     }
-
-    @Test
-    void setExisting(){
-        underTest.add(storageSetting1);
-
-        underTest.setExisting();
-
-        then(storageSetting1).should().setExisting(true);
-    }
 }

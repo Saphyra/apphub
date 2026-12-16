@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.start_game;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.AiPlayer;
-import com.github.saphyra.apphub.api.feature.skyxplore.request.game_creation.SkyXploreGameCreationRequest;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDetails;
 import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.test.common.ExceptionValidator;
@@ -32,7 +32,7 @@ class AllianceSetupValidatorTest {
 
     @Test
     void onlyOnePlayer() {
-        SkyXploreGameCreationRequest request = SkyXploreGameCreationRequest.builder()
+        GameCreationDetails request = GameCreationDetails.builder()
             .players(CollectionUtils.singleValueMap(USER_ID_1, null))
             .ais(Collections.emptyList())
             .build();
@@ -42,7 +42,7 @@ class AllianceSetupValidatorTest {
 
     @Test
     void noAlliances() {
-        SkyXploreGameCreationRequest request = SkyXploreGameCreationRequest.builder()
+        GameCreationDetails request = GameCreationDetails.builder()
             .players(CollectionUtils.singleValueMap(USER_ID_1, null))
             .ais(List.of(aiPlayer))
             .build();
@@ -54,7 +54,7 @@ class AllianceSetupValidatorTest {
 
     @Test
     void aiAndPlayerInTheSameAlliance() {
-        SkyXploreGameCreationRequest request = SkyXploreGameCreationRequest.builder()
+        GameCreationDetails request = GameCreationDetails.builder()
             .players(CollectionUtils.singleValueMap(USER_ID_1, ALLIANCE_ID))
             .ais(List.of(aiPlayer))
             .build();
@@ -68,7 +68,7 @@ class AllianceSetupValidatorTest {
 
     @Test
     void twoPlayersVsOneAi() {
-        SkyXploreGameCreationRequest request = SkyXploreGameCreationRequest.builder()
+        GameCreationDetails request = GameCreationDetails.builder()
             .players(Map.of(
                 USER_ID_1, ALLIANCE_ID,
                 USER_ID_2, ALLIANCE_ID

@@ -40,8 +40,7 @@ class ResourceDeliveryRequestFactoryTest {
 
         assertThat(result)
             .returns(RESOURCE_DELIVERY_REQUEST_ID, ResourceDeliveryRequest::getResourceDeliveryRequestId)
-            .returns(RESERVED_STORAGE_ID, ResourceDeliveryRequest::getReservedStorageId)
-            .returns(false, ResourceDeliveryRequest::isExisting);
+            .returns(RESERVED_STORAGE_ID, ResourceDeliveryRequest::getReservedStorageId);
 
         then(resourceDeliveryRequests).should().add(result);
     }
