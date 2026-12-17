@@ -26,6 +26,7 @@ public class SkyXploreDataDeletedWithUserTest extends BackEndTest {
      *   <li>validate that friend request records sent by the deleted user are cleared</li>
      * </ul>
      */
+    //TODO extend with the new tables
     @Test(groups = {"skyxplore", "be"})
     public void skyXploreDataDeletedWithUser() {
         RegistrationParameters userData = RegistrationParameters.validParameters();

@@ -4,7 +4,7 @@ import com.github.saphyra.apphub.service.feature.skyxplore.common.GameCreationDe
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEvent;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEventName;
 import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.lobby.SkyXploreLobbyWebSocketHandler;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.service.creation.GameCreationService;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.service.save.GameCreationService;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.Lobby;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.LobbyAlliance;
 import lombok.RequiredArgsConstructor;

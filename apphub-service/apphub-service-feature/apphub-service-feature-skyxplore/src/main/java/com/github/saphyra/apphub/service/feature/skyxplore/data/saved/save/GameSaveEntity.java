@@ -20,6 +20,7 @@ import static com.github.saphyra.apphub.service.feature.skyxplore.common.DaoCons
 class GameSaveEntity {
     @Id
     private String gameSaveId;
+    private String userId;
     private String gameId;
     private String savedAt;
     private String storedFileId;

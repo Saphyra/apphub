@@ -69,5 +69,5 @@ public interface SkyXploreLobbyController {
      * Automatically invites the players of the given game
      */
     @PostMapping(SkyXploreLobbyEndpoints.SKYXPLORE_LOBBY_LOAD_GAME)
-    void loadGame(@PathVariable("gameId") UUID gameId, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);
+    void loadGame(@PathVariable("gameId") UUID gameId, @PathVariable("gameSaveId") UUID gameSaveId, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);
 }

@@ -10,13 +10,12 @@ import tools.jackson.core.type.TypeReference;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class SkyXploreGameDataActions {
-    public static Response getGameDateResponse(int serverPort, String accessToken, String dataId) {
+    public static Response getGameDataResponse(int serverPort, String accessToken, String dataId) {
         return RequestFactory.createAuthorizedRequest(accessToken)
             .get(UrlFactory.create(serverPort, SkyXploreDataEndpoints.SKYXPLORE_GET_ITEM_DATA, "dataId", dataId));
     }

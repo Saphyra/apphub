@@ -37,7 +37,7 @@ class SolarSystemResponseQueryService {
         List<PlanetLocationResponse> planets = planetToLocationResponseConverter.mapPlanets(game, solarSystemId, userId);
         return SolarSystemResponse.builder()
             .solarSystemId(solarSystemId)
-            .systemName(solarSystem.getCustomNames().getOptional(userId).orElse(solarSystem.getDefaultName()))
+            .systemName(solarSystem.getCustomNames().getOrDefault(userId, solarSystem.getDefaultName()))
             .radius(solarSystem.getRadius())
             .planets(planets)
             .build();

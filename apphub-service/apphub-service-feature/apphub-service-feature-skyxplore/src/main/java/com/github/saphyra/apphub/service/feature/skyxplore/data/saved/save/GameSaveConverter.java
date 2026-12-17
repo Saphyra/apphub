@@ -16,6 +16,7 @@ class GameSaveConverter extends ConverterBase<GameSaveEntity, GameSave> {
     protected GameSaveEntity processDomainConversion(GameSave domain) {
         return GameSaveEntity.builder()
             .gameId(uuidConverter.convertDomain(domain.getGameId()))
+            .userId(uuidConverter.convertDomain(domain.getUserId()))
             .gameSaveId(uuidConverter.convertDomain(domain.getGameSaveId()))
             .savedAt(dateTimeConverter.convertDomain(domain.getSavedAt()))
             .storedFileId(uuidConverter.convertDomain(domain.getStoredFileId()))
@@ -26,6 +27,7 @@ class GameSaveConverter extends ConverterBase<GameSaveEntity, GameSave> {
     protected GameSave processEntityConversion(GameSaveEntity entity) {
         return GameSave.builder()
             .gameId(uuidConverter.convertEntity(entity.getGameId()))
+            .userId(uuidConverter.convertEntity(entity.getUserId()))
             .gameSaveId(uuidConverter.convertEntity(entity.getGameSaveId()))
             .savedAt(dateTimeConverter.convertToLocalDateTime(entity.getSavedAt()))
             .storedFileId(uuidConverter.convertEntity(entity.getStoredFileId()))

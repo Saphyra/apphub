@@ -36,6 +36,7 @@ public class SkyXploreLobbyControllerImplTest {
     private static final String LOBBY_NAME = "lobby-name";
     private static final UUID FRIEND_ID = UUID.randomUUID();
     private static final UUID GAME_ID = UUID.randomUUID();
+    private static final UUID GAME_SAVE_ID = UUID.randomUUID();
 
     @Mock
     private ActiveFriendsService activeFriendsService;
@@ -164,8 +165,8 @@ public class SkyXploreLobbyControllerImplTest {
     public void loadGame() {
         given(accessToken.getUserId()).willReturn(USER_ID);
 
-        underTest.loadGame(GAME_ID, accessToken);
+        underTest.loadGame(GAME_ID, GAME_SAVE_ID, accessToken);
 
-        verify(lobbyCreationService).createForExistingGame(USER_ID, GAME_ID);
+        verify(lobbyCreationService).createForExistingGame(USER_ID, GAME_ID, GAME_SAVE_ID);
     }
 }

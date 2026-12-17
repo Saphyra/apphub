@@ -25,10 +25,8 @@ public class Game {
     private final UUID gameId;
     private final String gameName;
     private final UUID host;
-    private final Map<UUID, Player> players; //<UserId, Player>
-    private final GameData data;
-    private final Boolean markedForDeletion;
-    private final LocalDateTime markedForDeletionAt;
+    private final Map<UUID, Player> players; //<PlayerId, Player>
+    private GameData data;
     private LocalDateTime expiresAt;
 
     private final Chat chat;

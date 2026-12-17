@@ -3,12 +3,14 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.bui
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.extern.jackson.Jacksonized;
 
 import java.util.UUID;
 
 @Data
 @Builder
 @AllArgsConstructor
+@Jacksonized
 public class BuildingModuleAllocation {
     private final UUID buildingModuleAllocationId;
     private final UUID buildingModuleId;

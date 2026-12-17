@@ -16,13 +16,13 @@ public class WebSocketScheduler {
 
     @Scheduled(fixedRateString = "${interval.webSocket.pingRequest}")
     void sendPing() {
-        log.info("Sending ping to WebSocket connections...");
+        log.debug("Sending ping to WebSocket connections...");
         webSocketHandlers.forEach(AbstractWebSocketHandler::sendPingRequest);
     }
 
     @Scheduled(fixedRateString = "${interval.webSocket.connectionCleanup}")
     void connectionCleanup() {
-        log.info("Cleaning up abandoned WebSocket connections...");
+        log.debug("Cleaning up abandoned WebSocket connections...");
         webSocketHandlers.forEach(AbstractWebSocketHandler::cleanUp);
     }
 }

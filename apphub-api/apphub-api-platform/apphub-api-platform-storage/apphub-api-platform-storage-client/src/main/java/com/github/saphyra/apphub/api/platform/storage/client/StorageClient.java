@@ -32,4 +32,7 @@ public interface StorageClient {
 
     @PutExchange(value = StorageEndpoints.STORAGE_UPLOAD_FILE, contentType = MediaType.MULTIPART_FORM_DATA_VALUE)
     void uploadFile(@PathVariable("storedFileId") UUID storedFileId, @RequestPart("file") Resource file, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) String accessTokenHeader);
+
+    @GetExchange(StorageEndpoints.STORAGE_DOWNLOAD_FILE)
+    byte[] downloadFile(@PathVariable("storedFileId") UUID storedFileId, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) String accessTokenHeader);
 }

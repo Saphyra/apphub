@@ -15,7 +15,6 @@ import com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.creatio
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.disconnect.ExitFromLobbyService;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.invite.InvitationService;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.player.LobbyPlayerQueryService;
-import com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.start_game.GameLoadedService;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.start_game.StartGameService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -36,7 +35,6 @@ public class SkyXploreLobbyControllerImpl implements SkyXploreLobbyController {
     private final LobbyPlayerQueryService lobbyPlayerQueryService;
     private final LobbyDao lobbyDao;
     private final StartGameService startGameService;
-    private final GameLoadedService gameLoadedService;
 
     @Override
     public OneParamResponse<Boolean> isUserInLobby(AccessToken accessToken) {
@@ -104,8 +102,8 @@ public class SkyXploreLobbyControllerImpl implements SkyXploreLobbyController {
     }
 
     @Override
-    public void loadGame(UUID gameId, AccessToken accessToken) {
+    public void loadGame(UUID gameId, UUID gameSaveId, AccessToken accessToken) {
         log.info("{} wants to load game {}", accessToken.getUserId(), gameId);
-        lobbyCreationService.createForExistingGame(accessToken.getUserId(), gameId);
+        lobbyCreationService.createForExistingGame(accessToken.getUserId(), gameId, gameSaveId);
     }
 }

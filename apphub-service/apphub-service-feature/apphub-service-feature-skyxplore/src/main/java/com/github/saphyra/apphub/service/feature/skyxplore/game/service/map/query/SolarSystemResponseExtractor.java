@@ -24,7 +24,7 @@ class SolarSystemResponseExtractor {
             .map(solarSystem -> MapSolarSystemResponse.builder()
                 .solarSystemId(solarSystem.getSolarSystemId())
                 .coordinate(gameData.getCoordinates().findByReferenceIdValidated(solarSystem.getSolarSystemId()))
-                .solarSystemName(solarSystem.getCustomNames().getOptional(userId).orElse(solarSystem.getDefaultName()))
+                .solarSystemName(solarSystem.getCustomNames().getOrDefault(userId, solarSystem.getDefaultName()))
                 .planetNum(gameData.getPlanets().getBySolarSystemId(solarSystem.getSolarSystemId()).size())
                 .build()
             )

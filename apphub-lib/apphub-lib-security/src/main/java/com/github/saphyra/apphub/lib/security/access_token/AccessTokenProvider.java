@@ -3,6 +3,7 @@ package com.github.saphyra.apphub.lib.security.access_token;
 import com.github.saphyra.apphub.lib.common_domain.AccessToken;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.lib.common_util.converter.AccessTokenHeaderConverter;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -54,10 +55,18 @@ public class AccessTokenProvider implements AutoCloseable {
     }
 
     public AutoCloseable set(UUID userId) {
-        AccessToken accessToken = AccessToken.builder()
-            .userId(userId)
-            .build();
+        AccessToken accessToken = create(userId);
 
         return set(accessToken);
+    }
+
+    private static AccessToken create(UUID userId) {
+        return AccessToken.builder()
+            .userId(userId)
+            .build();
+    }
+
+    public String getForUserIdAsString(@NonNull UUID userId) {
+        return accessTokenHeaderConverter.convertDomain(create(userId));
     }
 }

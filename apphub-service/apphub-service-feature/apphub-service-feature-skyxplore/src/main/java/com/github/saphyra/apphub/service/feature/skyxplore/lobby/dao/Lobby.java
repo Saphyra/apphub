@@ -24,6 +24,7 @@ public class Lobby {
     @NonNull
     private final LobbyType type;
     private UUID gameId;
+    private UUID gameSaveId;
 
     @Builder.Default
     private final List<UUID> expectedPlayers = Collections.emptyList();

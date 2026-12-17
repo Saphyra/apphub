@@ -1,5 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.alliance.Alliance;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module_allocation.BuildingModuleAllocations;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module.BuildingModules;
@@ -27,7 +28,9 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.extern.jackson.Jacksonized;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
@@ -35,10 +38,14 @@ import java.util.concurrent.atomic.AtomicLong;
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @Builder
 @Data
+@Jacksonized
 public class GameData {
     private final UUID gameId;
     private AtomicLong tick;
-    private final Map<UUID, Alliance> alliances;
+
+    @JsonIgnore
+    @Builder.Default
+    private final Map<UUID, Alliance> alliances = new HashMap<>(); //Saved in PSQL
 
     //MAP
     private final int universeSize;
@@ -90,6 +97,7 @@ public class GameData {
     private final Durabilities durabilities = new Durabilities();
 
     //PROCESS
+    @JsonIgnore
     @Builder.Default
     private final Processes processes = new Processes();
     @Builder.Default

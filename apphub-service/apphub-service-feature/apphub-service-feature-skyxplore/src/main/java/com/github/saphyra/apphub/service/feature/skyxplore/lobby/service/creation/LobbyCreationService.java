@@ -6,6 +6,7 @@ import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameD
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.PlayerDao;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.save.GameSaveDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.Lobby;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.LobbyDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.disconnect.ExitFromLobbyService;
@@ -29,6 +30,7 @@ public class LobbyCreationService {
     private final InvitationService invitationService;
     private final GameDao gameDao;
     private final PlayerDao playerDao;
+    private final GameSaveDao gameSaveDao;
 
     public void createNew(UUID userId, String lobbyName) {
         lobbyNameValidator.validate(lobbyName);
@@ -40,7 +42,7 @@ public class LobbyCreationService {
         lobbyDao.save(lobby);
     }
 
-    public void createForExistingGame(UUID userId, UUID gameId) {
+    public void createForExistingGame(UUID userId, UUID gameId, UUID gameSaveId) {
         lobbyDao.findByUserId(userId)
             .ifPresent(lobby -> exitFromLobbyService.exit(userId, lobby));
 
@@ -54,11 +56,14 @@ public class LobbyCreationService {
             throw ExceptionFactory.notLoggedException(HttpStatus.LOCKED, ErrorCode.GAME_DELETED, gameId + " is marked for deletion.");
         }
 
+        gameSaveDao.findByGameIdAndGameSaveIdValidated(gameId, gameSaveId); //Verify GameSave exists and belongs to the game.
+
         List<Player> players = playerDao.getByGameId(gameId);
 
         Lobby lobby = lobbyFactory.createForLoadGame(
             userId,
             gameId,
+            gameSaveId,
             game,
             players
         );

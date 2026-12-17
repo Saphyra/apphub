@@ -37,7 +37,7 @@ class PlanetToLocationResponseConverter {
 
         return PlanetLocationResponse.builder()
             .planetId(planet.getPlanetId())
-            .planetName(planet.getCustomNames().getOptional(userId).orElse(planet.getDefaultName()))
+            .planetName(planet.getCustomNames().getOrDefault(userId, planet.getDefaultName()))
             .coordinate(coordinate)
             .owner(planet.getOwner())
             .ownerName(Optional.ofNullable(planet.getOwner()).map(owner -> game.getPlayers().get(owner).getPlayerName()).orElse(null))

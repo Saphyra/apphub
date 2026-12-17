@@ -5,6 +5,7 @@ import com.github.saphyra.apphub.api.platform.storage.model.CreateFileRequest;
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
 import com.github.saphyra.apphub.lib.security.access_token.AccessTokenProvider;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -19,7 +20,7 @@ public class GameSaveFactory {
     private final StorageClient storageClient;
     private final AccessTokenProvider accessTokenProvider;
 
-    public GameSave create(UUID gameId, String gameName, long saveSize) {
+    public GameSave create(UUID userId, @NonNull UUID gameId, String gameName, long saveSize) {
         LocalDateTime currentTime = dateTimeUtil.getCurrentDateTime();
         String fileName = gameName + "_" + currentTime.toString() + ".json";
 
@@ -32,6 +33,7 @@ public class GameSaveFactory {
 
         return GameSave.builder()
             .gameSaveId(idGenerator.randomUuid())
+            .userId(userId)
             .gameId(gameId)
             .savedAt(currentTime)
             .storedFileId(storedFileId)

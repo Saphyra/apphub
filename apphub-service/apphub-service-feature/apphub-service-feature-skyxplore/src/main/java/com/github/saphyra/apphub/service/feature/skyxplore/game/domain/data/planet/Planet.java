@@ -1,14 +1,15 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.planet;
 
-import com.github.saphyra.apphub.lib.common_util.collection.OptionalHashMap;
-import com.github.saphyra.apphub.lib.common_util.collection.OptionalMap;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NonNull;
+import lombok.extern.jackson.Jacksonized;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 import static java.util.Objects.isNull;
@@ -16,6 +17,7 @@ import static java.util.Objects.isNull;
 @Data
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @Builder
+@Jacksonized
 @Slf4j
 public class Planet {
     @NonNull
@@ -27,7 +29,7 @@ public class Planet {
     @NonNull
     private final String defaultName;
     @Builder.Default
-    private final OptionalMap<UUID, String> customNames = new OptionalHashMap<>();
+    private final Map<UUID, String> customNames = new HashMap<>();
 
     @NonNull
     private final Integer size;

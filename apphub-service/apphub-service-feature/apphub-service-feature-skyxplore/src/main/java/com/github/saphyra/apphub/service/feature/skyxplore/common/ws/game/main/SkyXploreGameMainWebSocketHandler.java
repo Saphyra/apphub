@@ -41,7 +41,7 @@ public class SkyXploreGameMainWebSocketHandler extends AbstractWebSocketHandler 
 
     @Override
     protected void handleMessage(UUID userId, WebSocketEvent event, String sessionId) {
-        log.info("Processing WebSocketEvent {} from {}", event.getEventName(), userId);
+        log.debug("Processing WebSocketEvent {} from {}", event.getEventName(), userId);
         List<WebSocketEventHandler> eventHandlers = handlers.stream()
             .filter(webSocketEventHandler -> webSocketEventHandler.canHandle(event.getEventName()))
             .toList();

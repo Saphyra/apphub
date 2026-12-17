@@ -65,8 +65,11 @@ public class LoadGameTest extends BackEndTest {
 
         createLobby_gameNotFound(accessToken1);
         UUID gameId = createLobby_notHost(accessToken1, accessToken2);
-        ApphubWsClient invitationClient = createLobby(characterModel1, accessToken1, userId1, accessToken2, gameId);
-        startGane_notAllReady(accessToken1);
+        UUID gameSaveId = SkyXploreSavedGameActions.getGameSaves(getServerPort(), accessToken1, gameId)
+            .getFirst()
+            .getGameSaveId();
+        ApphubWsClient invitationClient = createLobby(characterModel1, accessToken1, userId1, accessToken2, gameId, gameSaveId);
+        startGame_notAllReady(accessToken1);
         ApphubWsClient hostLobbyClient = startGame_notHost(accessToken1, accessToken2);
         inviteAgainMember(accessToken1, accessToken2, userId2, invitationClient);
         inviteNotMember(accessToken1, accessToken3, userId3);
@@ -76,23 +79,23 @@ public class LoadGameTest extends BackEndTest {
     }
 
     private static void createLobby_gameNotFound(String accessToken1) {
-        Response createLobby_gameNotFoundResponse = SkyXploreLobbyActions.getLoadGameResponse(getServerPort(), accessToken1, UUID.randomUUID());
+        Response createLobby_gameNotFoundResponse = SkyXploreLobbyActions.getLoadGameResponse(getServerPort(), accessToken1, UUID.randomUUID(), UUID.randomUUID());
         ResponseValidator.verifyErrorResponse(createLobby_gameNotFoundResponse, 404, ErrorCode.GAME_NOT_FOUND);
     }
 
     private static UUID createLobby_notHost(String accessToken1, String accessToken2) {
         UUID gameId = SkyXploreSavedGameActions.getSavedGames(getServerPort(), accessToken1)
-            .get(0)
+            .getFirst()
             .getGameId();
 
-        Response createLobby_notHostResponse = SkyXploreLobbyActions.getLoadGameResponse(getServerPort(), accessToken2, gameId);
+        Response createLobby_notHostResponse = SkyXploreLobbyActions.getLoadGameResponse(getServerPort(), accessToken2, gameId, UUID.randomUUID());
         ResponseValidator.verifyForbiddenOperation(createLobby_notHostResponse);
         return gameId;
     }
 
-    private static ApphubWsClient createLobby(SkyXploreCharacterModel characterModel1, String accessToken1, UUID userId1, String accessToken2, UUID gameId) {
+    private static ApphubWsClient createLobby(SkyXploreCharacterModel characterModel1, String accessToken1, UUID userId1, String accessToken2, UUID gameId, UUID gameSaveId) {
         ApphubWsClient invitationClient = ApphubWsClient.createSkyXploreLobbyInvitation(getServerPort(), accessToken2, accessToken2);
-        SkyXploreLobbyActions.loadGame(getServerPort(), accessToken1, gameId);
+        SkyXploreLobbyActions.loadGame(getServerPort(), accessToken1, gameId, gameSaveId);
 
         InvitationMessage invitationMessage = invitationClient.awaitForEvent(WebSocketEventName.SKYXPLORE_MAIN_MENU_INVITATION)
             .orElseThrow(() -> new RuntimeException("Invitation not arrived"))
@@ -103,7 +106,7 @@ public class LoadGameTest extends BackEndTest {
         return invitationClient;
     }
 
-    private static void startGane_notAllReady(String accessToken1) {
+    private static void startGame_notAllReady(String accessToken1) {
         Response startGame_notAllReadyResponse = SkyXploreLobbyActions.getStartGameResponse(getServerPort(), accessToken1);
         ResponseValidator.verifyErrorResponse(startGame_notAllReadyResponse, 412, ErrorCode.LOBBY_PLAYER_NOT_READY);
     }
@@ -148,7 +151,7 @@ public class LoadGameTest extends BackEndTest {
 
     private static void createLobby_gameMarkedForDeletion(String accessToken1, UUID gameId) {
         SkyXploreSavedGameActions.deleteGame(getServerPort(), accessToken1, gameId);
-        Response loadGameResponse = SkyXploreLobbyActions.getLoadGameResponse(getServerPort(), accessToken1, gameId);
+        Response loadGameResponse = SkyXploreLobbyActions.getLoadGameResponse(getServerPort(), accessToken1, gameId, UUID.randomUUID());
 
         ResponseValidator.verifyErrorResponse(loadGameResponse, 423, ErrorCode.GAME_DELETED);
     }

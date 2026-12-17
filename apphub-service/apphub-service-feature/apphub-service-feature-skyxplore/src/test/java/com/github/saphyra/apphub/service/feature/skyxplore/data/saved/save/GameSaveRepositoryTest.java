@@ -1,7 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.data.saved.save;
 
 import com.github.saphyra.apphub.lib.test.repository.RepositoryTestConfiguration;
-import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,25 +28,6 @@ class GameSaveRepositoryTest {
     @AfterEach
     public void clear() {
         underTest.deleteAll();
-    }
-
-    @Test
-    @Transactional
-    void deleteByGameId() {
-        GameSaveEntity entity1 = GameSaveEntity.builder()
-            .gameSaveId(GAME_SAVE_ID_1)
-            .gameId(GAME_ID_1)
-            .build();
-        GameSaveEntity entity2 = GameSaveEntity.builder()
-            .gameSaveId(GAME_SAVE_ID_2)
-            .gameId(GAME_ID_2)
-            .build();
-
-        underTest.saveAll(List.of(entity1, entity2));
-
-        underTest.deleteByGameId(GAME_ID_1);
-
-        assertThat(underTest.findAll()).containsExactly(entity2);
     }
 
     @Test

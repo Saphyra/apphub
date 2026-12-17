@@ -45,7 +45,7 @@ class LobbyFactory {
             .build();
     }
 
-    Lobby createForLoadGame(UUID host, UUID gameId, GameDto game, List<Player> players) {
+    Lobby createForLoadGame(UUID host, UUID gameId, UUID gameSaveId, GameDto game, List<Player> players) {
         Map<UUID, LobbyPlayer> lobbyPlayers = new ConcurrentHashMap<>();
         LobbyPlayer hostPlayer = LobbyPlayer.builder()
             .userId(host)
@@ -57,6 +57,7 @@ class LobbyFactory {
         return Lobby.builder()
             .lobbyId(idGenerator.randomUuid())
             .gameId(gameId)
+            .gameSaveId(gameSaveId)
             .host(host)
             .type(LobbyType.LOAD_GAME)
             .lobbyName(game.getName())
