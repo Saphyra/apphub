@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.tick.impl;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessType;
 import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.StorageType;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.resource.ResourceDataService;

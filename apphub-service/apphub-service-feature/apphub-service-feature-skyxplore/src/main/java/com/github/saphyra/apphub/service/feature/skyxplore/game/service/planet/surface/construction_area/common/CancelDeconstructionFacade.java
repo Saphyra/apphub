@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.construction_area.common;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessType;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;

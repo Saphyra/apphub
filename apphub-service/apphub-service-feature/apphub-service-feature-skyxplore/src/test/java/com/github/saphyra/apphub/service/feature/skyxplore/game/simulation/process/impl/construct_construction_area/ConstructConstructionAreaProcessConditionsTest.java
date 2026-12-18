@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.construct_construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessStatus;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessType;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.ConstructionRequirements;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.building.construction_area.ConstructionAreaData;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.building.construction_area.ConstructionAreaDataService;

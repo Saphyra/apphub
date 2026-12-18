@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.production_order;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ContainerType;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ContainerType;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.StorageType;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.resource.ResourceDataService;

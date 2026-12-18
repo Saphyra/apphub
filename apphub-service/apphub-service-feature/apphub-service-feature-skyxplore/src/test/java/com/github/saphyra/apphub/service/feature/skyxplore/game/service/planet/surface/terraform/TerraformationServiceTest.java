@@ -1,7 +1,5 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.terraform;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ConstructionModel;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.common_util.ValidationUtil;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
@@ -10,11 +8,11 @@ import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.Surface
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.terraforming.TerraformingPossibilities;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.terraforming.TerraformingPossibilitiesService;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.terraforming.TerraformingPossibility;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
-import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area.ConstructionArea;
@@ -73,9 +71,6 @@ public class TerraformationServiceTest {
     @Mock
     private TerraformationProcessFactory terraformationProcessFactory;
 
-    @Mock
-    private ConstructionConverter constructionConverter;
-
     @InjectMocks
     private TerraformationService underTest;
 
@@ -123,9 +118,6 @@ public class TerraformationServiceTest {
 
     @Mock
     private ProcessDto processDto;
-
-    @Mock
-    private ConstructionModel constructionModel;
 
     @Mock
     private Planets planets;
@@ -257,7 +249,6 @@ public class TerraformationServiceTest {
         given(surfaces.findByIdValidated(SURFACE_ID)).willReturn(surface);
         given(gameData.getGameId()).willReturn(GAME_ID);
         given(terraformationProcess.toDto()).willReturn(processDto);
-        given(constructionConverter.toModel(GAME_ID, terraformation)).willReturn(constructionModel);
         given(gameData.getStoredResources()).willReturn(storedResources);
         given(storedResources.getByContainerId(SURFACE_ID)).willReturn(List.of());
 

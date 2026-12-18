@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.storage;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ContainerType;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ContainerType;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.StorageType;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.building.module.dwelling.DwellingBuildingDataService;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.building.module.dwelling.DwellingBuildingModuleData;

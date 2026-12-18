@@ -1,10 +1,8 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ConstructionModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.planet.overview.surface.ConstructionResponse;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.util.WorkPointsUtil;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,7 +24,6 @@ class ConstructionConverterTest {
     private static final String DATA = "data";
     private static final Integer CURRENT_WORK_POINTS = 324;
     private static final Integer PRIORITY = 45;
-    private static final UUID GAME_ID = UUID.randomUUID();
 
     @Mock
     private WorkPointsUtil workPointsUtil;
@@ -36,29 +33,6 @@ class ConstructionConverterTest {
 
     @Mock
     private GameData gameData;
-
-    @Test
-    void toModel() {
-        Construction construction = Construction.builder()
-            .constructionId(CONSTRUCTION_ID)
-            .externalReference(EXTERNAL_REFERENCE)
-            .location(LOCATION)
-            .requiredWorkPoints(REQUIRED_WORK_POINTS)
-            .data(DATA)
-            .priority(PRIORITY)
-            .build();
-
-        ConstructionModel result = underTest.toModel(GAME_ID, construction);
-
-        assertThat(result.getId()).isEqualTo(CONSTRUCTION_ID);
-        assertThat(result.getGameId()).isEqualTo(GAME_ID);
-        assertThat(result.getType()).isEqualTo(GameItemType.CONSTRUCTION);
-        assertThat(result.getExternalReference()).isEqualTo(EXTERNAL_REFERENCE);
-        assertThat(result.getLocation()).isEqualTo(LOCATION);
-        assertThat(result.getRequiredWorkPoints()).isEqualTo(REQUIRED_WORK_POINTS);
-        assertThat(result.getData()).isEqualTo(DATA);
-        assertThat(result.getPriority()).isEqualTo(PRIORITY);
-    }
 
     @Test
     void toResponse() {

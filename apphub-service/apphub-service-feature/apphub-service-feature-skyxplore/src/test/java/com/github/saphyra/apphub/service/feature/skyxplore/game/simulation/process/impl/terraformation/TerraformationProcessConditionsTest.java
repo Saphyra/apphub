@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.terraformation;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessStatus;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;

@@ -3,7 +3,6 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.admin.service;
 import com.github.saphyra.apphub.api.feature.skyxplore.admin.SkyXploreGameDataDetails;
 import com.github.saphyra.apphub.api.feature.skyxplore.admin.SkyXploreGameDataEntry;
 import com.github.saphyra.apphub.api.feature.skyxplore.admin.SkyXploreGameDataReference;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
@@ -26,14 +25,14 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Slf4j
 class GameAdminQueryService implements AdminQueryService {
-    private static final List<GameItemType> EXCLUDED_TYPES = List.of(
+    private static final List<Object> EXCLUDED_TYPES = List.of(
     );
 
     private final GameCache gameCache;
     private final ObjectMapper objectMapper;
 
     @Override
-    public GameItemType getType() {
+    public Object getType() {
         return null;
     }
 
@@ -61,7 +60,7 @@ class GameAdminQueryService implements AdminQueryService {
     }
 
     private List<SkyXploreGameDataReference> getReferences() {
-        return Arrays.stream(GameItemType.values())
+        return Arrays.stream(new Object[0])
             .filter(gameItemType -> !EXCLUDED_TYPES.contains(gameItemType))
             .map(gameItemType -> SkyXploreGameDataReference.builder()
                 .type(gameItemType)

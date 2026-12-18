@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.convoy;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ContainerType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ContainerType;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessStatus;
 import com.github.saphyra.apphub.lib.geometry.Coordinate;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SurfaceType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.properties.GameProperties;

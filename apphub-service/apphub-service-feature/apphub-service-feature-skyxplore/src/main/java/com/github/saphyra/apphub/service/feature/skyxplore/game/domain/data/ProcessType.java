@@ -1,4 +1,4 @@
-package com.github.saphyra.apphub.api.feature.skyxplore.model.game;
+package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data;
 
 public enum ProcessType {
     CONSTRUCT_CONSTRUCTION_AREA,

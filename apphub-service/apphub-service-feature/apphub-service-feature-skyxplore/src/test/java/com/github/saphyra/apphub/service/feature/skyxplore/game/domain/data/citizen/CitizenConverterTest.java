@@ -1,7 +1,5 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.citizen;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.CitizenModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.citizen.CitizenAssignmentResponse;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.citizen.CitizenResponse;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.citizen.CitizenStat;
@@ -29,7 +27,6 @@ class CitizenConverterTest {
     private static final String NAME = "name";
     private static final Integer MORALE = 32;
     private static final Integer SATIETY = 4;
-    private static final UUID GAME_ID = UUID.randomUUID();
     private static final String SKILL = "skill";
 
     @Mock
@@ -55,27 +52,6 @@ class CitizenConverterTest {
 
     @Mock
     private CitizenAssignmentResponse assignment;
-
-    @Test
-    void toModel() {
-        Citizen citizen = Citizen.builder()
-            .citizenId(CITIZEN_ID)
-            .location(LOCATION)
-            .name(NAME)
-            .morale(MORALE)
-            .satiety(SATIETY)
-            .build();
-
-        CitizenModel result = underTest.toModel(GAME_ID, citizen);
-
-        assertThat(result.getId()).isEqualTo(CITIZEN_ID);
-        assertThat(result.getGameId()).isEqualTo(GAME_ID);
-        assertThat(result.getType()).isEqualTo(GameItemType.CITIZEN);
-        assertThat(result.getLocation()).isEqualTo(LOCATION);
-        assertThat(result.getName()).isEqualTo(NAME);
-        assertThat(result.getMorale()).isEqualTo(MORALE);
-        assertThat(result.getSatiety()).isEqualTo(SATIETY);
-    }
 
     @Test
     void toResponse() {

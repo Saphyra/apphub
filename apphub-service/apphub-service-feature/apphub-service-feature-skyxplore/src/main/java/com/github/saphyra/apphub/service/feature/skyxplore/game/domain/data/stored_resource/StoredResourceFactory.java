@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.stored_resource;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ContainerType;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ContainerType;
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import lombok.RequiredArgsConstructor;

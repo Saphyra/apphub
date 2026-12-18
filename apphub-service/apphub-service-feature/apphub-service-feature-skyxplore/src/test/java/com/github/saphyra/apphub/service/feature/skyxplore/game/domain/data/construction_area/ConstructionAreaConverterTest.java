@@ -1,20 +1,16 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ConstructionAreaModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItem;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.planet.overview.surface.ConstructionResponse;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.planet.overview.surface.DeconstructionResponse;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.planet.overview.surface.SurfaceConstructionAreaResponse;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstruction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.DeconstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.deconstruction.Deconstructions;
-import com.github.saphyra.apphub.test.common.CustomAssertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -23,14 +19,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
 import java.util.UUID;
-import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
 
 @ExtendWith(MockitoExtension.class)
 class ConstructionAreaConverterTest {
-    private static final UUID GAME_ID = UUID.randomUUID();
     private static final UUID CONSTRUCTION_AREA_ID = UUID.randomUUID();
     private static final UUID LOCATION = UUID.randomUUID();
     private static final UUID SURFACE_ID = UUID.randomUUID();
@@ -49,9 +43,6 @@ class ConstructionAreaConverterTest {
     private GameData gameData;
 
     @Mock
-    private ConstructionAreas constructionAreas;
-
-    @Mock
     private Constructions constructions;
 
     @Mock
@@ -68,27 +59,6 @@ class ConstructionAreaConverterTest {
 
     @Mock
     private DeconstructionResponse deconstructionResponse;
-
-    @Test
-    void convert() {
-        ConstructionArea constructionArea = ConstructionArea.builder()
-            .constructionAreaId(CONSTRUCTION_AREA_ID)
-            .location(LOCATION)
-            .surfaceId(SURFACE_ID)
-            .dataId(DATA_ID)
-            .build();
-
-        given(gameData.getConstructionAreas()).willReturn(constructionAreas);
-        given(constructionAreas.stream()).willReturn(Stream.of(constructionArea));
-
-        CustomAssertions.singleListAssertThat(underTest.convert(GAME_ID, gameData))
-            .returns(CONSTRUCTION_AREA_ID, GameItem::getId)
-            .returns(GAME_ID, GameItem::getGameId)
-            .returns(GameItemType.CONSTRUCTION_AREA, GameItem::getType)
-            .returns(LOCATION, ConstructionAreaModel::getLocation)
-            .returns(SURFACE_ID, ConstructionAreaModel::getSurfaceId)
-            .returns(DATA_ID, ConstructionAreaModel::getDataId);
-    }
 
     @Test
     void toResponse() {

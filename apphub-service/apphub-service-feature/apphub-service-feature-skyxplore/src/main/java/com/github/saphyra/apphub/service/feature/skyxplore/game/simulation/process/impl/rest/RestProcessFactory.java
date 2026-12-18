@@ -2,8 +2,8 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.proc
 
 
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessStatus;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;

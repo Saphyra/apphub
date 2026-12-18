@@ -1,14 +1,12 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.surface;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.SurfaceModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.planet.overview.surface.ConstructionResponse;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.planet.overview.surface.SurfaceConstructionAreaResponse;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.planet.overview.surface.SurfaceResponse;
 import com.github.saphyra.apphub.lib.geometry.Coordinate;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SurfaceType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ProcessType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Construction;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.ConstructionConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.construction.Constructions;
@@ -69,23 +67,6 @@ class SurfaceConverterTest {
 
     @Mock
     private GameData gameData;
-
-    @Test
-    void toModel() {
-        Surface surface = Surface.builder()
-            .surfaceId(SURFACE_ID)
-            .planetId(PLANET_ID)
-            .surfaceType(SurfaceType.CONCRETE)
-            .build();
-
-        SurfaceModel result = underTest.toModel(GAME_ID, surface);
-
-        assertThat(result.getId()).isEqualTo(SURFACE_ID);
-        assertThat(result.getGameId()).isEqualTo(GAME_ID);
-        assertThat(result.getType()).isEqualTo(GameItemType.SURFACE);
-        assertThat(result.getPlanetId()).isEqualTo(PLANET_ID);
-        assertThat(result.getSurfaceType()).isEqualTo(SurfaceType.CONCRETE.name());
-    }
 
     @Test
     void toResponse() {

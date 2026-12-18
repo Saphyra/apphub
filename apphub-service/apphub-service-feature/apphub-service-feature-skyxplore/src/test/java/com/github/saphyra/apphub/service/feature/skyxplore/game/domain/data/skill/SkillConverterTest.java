@@ -1,7 +1,5 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.skill;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.SkillModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.response.game.citizen.SkillResponse;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
@@ -21,7 +19,6 @@ import static org.mockito.BDDMockito.given;
 class SkillConverterTest {
     private static final UUID SKILL_ID = UUID.randomUUID();
     private static final UUID CITIZEN_ID = UUID.randomUUID();
-    private static final UUID GAME_ID = UUID.randomUUID();
     private static final Integer LEVEL = 2345;
     private static final Integer EXPERIENCE = 3645;
     private static final Integer NEXT_LEVEL = 234;
@@ -33,29 +30,6 @@ class SkillConverterTest {
 
     @Mock
     private Skills skills;
-
-    @Test
-    void toModel() {
-        Skill skill = Skill.builder()
-            .skillId(SKILL_ID)
-            .citizenId(CITIZEN_ID)
-            .skillType(SkillType.BUILDING)
-            .level(LEVEL)
-            .experience(EXPERIENCE)
-            .nextLevel(NEXT_LEVEL)
-            .build();
-
-        SkillModel result = underTest.toModel(GAME_ID, skill);
-
-        assertThat(result.getId()).isEqualTo(SKILL_ID);
-        assertThat(result.getGameId()).isEqualTo(GAME_ID);
-        assertThat(result.getType()).isEqualTo(GameItemType.SKILL);
-        assertThat(result.getCitizenId()).isEqualTo(CITIZEN_ID);
-        assertThat(result.getSkillType()).isEqualTo(SkillType.BUILDING.name());
-        assertThat(result.getLevel()).isEqualTo(LEVEL);
-        assertThat(result.getExperience()).isEqualTo(EXPERIENCE);
-        assertThat(result.getNextLevel()).isEqualTo(NEXT_LEVEL);
-    }
 
     @Test
     void toResponse() {

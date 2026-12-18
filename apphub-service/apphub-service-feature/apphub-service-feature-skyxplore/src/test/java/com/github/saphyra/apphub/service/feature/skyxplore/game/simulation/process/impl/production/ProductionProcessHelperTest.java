@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.production;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ContainerType;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.ContainerType;
 import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.ConstructionRequirements;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.gamedata.SkillType;

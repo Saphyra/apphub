@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.api.feature.skyxplore.admin;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,5 +13,5 @@ import java.util.UUID;
 @Builder
 public class SkyXploreGameDataReference {
     private UUID id;
-    private GameItemType type;
+    private Object type;
 }

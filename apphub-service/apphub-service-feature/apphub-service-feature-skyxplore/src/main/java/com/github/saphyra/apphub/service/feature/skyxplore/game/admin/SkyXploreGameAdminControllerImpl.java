@@ -2,7 +2,6 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.admin;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.admin.SkyXploreGameDataDetails;
 import com.github.saphyra.apphub.api.feature.skyxplore.admin.SkyXploreGameDataEntry;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
 import com.github.saphyra.apphub.api.feature.skyxplore.server.game.SkyXploreGameAdminController;
 import com.github.saphyra.apphub.lib.common_domain.AccessToken;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
@@ -19,7 +18,7 @@ import java.util.stream.Collectors;
 @RestController
 @Slf4j
 public class SkyXploreGameAdminControllerImpl implements SkyXploreGameAdminController {
-    private final Map<GameItemType, AdminQueryService> services;
+    private final Map<Object, AdminQueryService> services;
 
     public SkyXploreGameAdminControllerImpl(List<AdminQueryService> services) {
         this.services = services.stream()
@@ -27,7 +26,7 @@ public class SkyXploreGameAdminControllerImpl implements SkyXploreGameAdminContr
     }
 
     @Override
-    public List<SkyXploreGameDataEntry> getByType(GameItemType type, UUID gameId, AccessToken accessToken) {
+    public List<SkyXploreGameDataEntry> getByType(Object type, UUID gameId, AccessToken accessToken) {
         log.info("{} wants to query {}s of game {}", accessToken.getUserId(), type, gameId);
 
         return getService(type)
@@ -35,14 +34,14 @@ public class SkyXploreGameAdminControllerImpl implements SkyXploreGameAdminContr
     }
 
     @Override
-    public SkyXploreGameDataDetails getItem(UUID gameId, GameItemType type, UUID itemId, AccessToken accessToken) {
+    public SkyXploreGameDataDetails getItem(UUID gameId, Object type, UUID itemId, AccessToken accessToken) {
         log.info("{} wants to query {} - {} of game {}", accessToken.getUserId(), type, itemId, gameId);
 
         return getService(type)
             .findById(gameId, itemId);
     }
 
-    private AdminQueryService getService(GameItemType type) {
+    private AdminQueryService getService(Object type) {
         return Optional.ofNullable(services.get(type))
             .orElseThrow(() -> ExceptionFactory.invalidParam("type", "not implemented"));
     }

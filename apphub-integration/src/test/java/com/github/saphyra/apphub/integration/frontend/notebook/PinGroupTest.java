@@ -7,6 +7,7 @@ import com.github.saphyra.apphub.integration.action.frontend.notebook.NotebookUt
 import com.github.saphyra.apphub.integration.action.frontend.notebook.PinActions;
 import com.github.saphyra.apphub.integration.action.frontend.notebook.PinGroupManagerActions;
 import com.github.saphyra.apphub.integration.core.SeleniumTest;
+import com.github.saphyra.apphub.integration.core.driver.WebDriverMode;
 import com.github.saphyra.apphub.integration.framework.AwaitilityWrapper;
 import com.github.saphyra.apphub.integration.framework.Constants;
 import com.github.saphyra.apphub.integration.framework.Navigation;
@@ -41,9 +42,9 @@ public class PinGroupTest extends SeleniumTest {
      *   <li>Verifies that the default pin group remains open after operations.</li>
      * </ul>
      */
-    @Test(groups = {"fe", "notebook"})
+    @Test(groups = {"fe", "notebook", "headed-only"})
     void openParentOfPinnedItem() {
-        WebDriver driver = extractDriver();
+        WebDriver driver = extractDriver(WebDriverMode.HEADED);
         Navigation.toIndexPage(getServerPort(), driver);
         RegistrationParameters userData = RegistrationParameters.validParameters();
         IndexPageActions.registerUser(driver, userData);
