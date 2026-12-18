@@ -22,6 +22,11 @@ class RandomEmptySlotProvider {
     private final Random random;
 
     Optional<Coordinate> getRandomEmptySlot(SurfaceType[][] surfaceMap) {
+        if (!hasEmptySlot(surfaceMap)) {
+            log.debug("No more empty slots available");
+            return Optional.empty();
+        }
+
         Coordinate coordinate;
         do {
             coordinate = new Coordinate(
@@ -31,6 +36,18 @@ class RandomEmptySlotProvider {
         } while (!isEmptySlot(surfaceMap, coordinate));
         log.debug("Random empty slot selected: {}", coordinate);
         return Optional.of(coordinate);
+    }
+
+    private boolean hasEmptySlot(SurfaceType[][] surfaceMap) {
+        for (int x = 0; x < surfaceMap.length; x++) {
+            SurfaceType[] surfaceTypes = surfaceMap[x];
+            for (int y = 0; y < surfaceTypes.length; y++) {
+                if (isEmptySlot(surfaceMap, new Coordinate(x, y))) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     Optional<Coordinate> getRandomEmptySlotNextToSurfaceType(SurfaceType[][] surfaceMap, SurfaceType surfaceType) {

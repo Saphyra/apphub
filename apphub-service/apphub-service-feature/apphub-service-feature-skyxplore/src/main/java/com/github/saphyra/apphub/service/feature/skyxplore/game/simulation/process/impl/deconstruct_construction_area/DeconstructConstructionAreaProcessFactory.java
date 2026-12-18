@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.deconstruct_construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -25,9 +25,9 @@ public class DeconstructConstructionAreaProcessFactory implements ProcessFactory
     }
 
     @Override
-    public DeconstructConstructionAreaProcess createFromModel(Game game, ProcessModel model) {
+    public DeconstructConstructionAreaProcess createFromModel(Game game, ProcessDto model) {
         return DeconstructConstructionAreaProcess.builder()
-            .processId(model.getId())
+            .processId(model.getProcessId())
             .deconstructionId(model.getExternalReference())
             .status(model.getStatus())
             .location(model.getLocation())

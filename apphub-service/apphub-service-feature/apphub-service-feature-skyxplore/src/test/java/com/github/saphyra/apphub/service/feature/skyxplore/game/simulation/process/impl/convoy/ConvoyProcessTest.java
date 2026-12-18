@@ -1,12 +1,10 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.convoy;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItem;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
@@ -147,18 +145,15 @@ class ConvoyProcessTest {
 
     @Test
     void toModel() {
-        given(game.getGameId()).willReturn(GAME_ID);
         given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
         given(uuidConverter.convertDomain(CONVOY_ID)).willReturn(CONVOY_ID_STRING);
 
-        assertThat(underTest.toModel())
-            .returns(PROCESS_ID, GameItem::getId)
-            .returns(GameItemType.PROCESS, GameItem::getType)
-            .returns(GAME_ID, GameItem::getGameId)
-            .returns(ProcessType.CONVOY, ProcessModel::getProcessType)
-            .returns(ProcessStatus.CREATED, ProcessModel::getStatus)
-            .returns(LOCATION, ProcessModel::getLocation)
-            .returns(EXTERNAL_REFERENCE, ProcessModel::getExternalReference)
-            .returns(Map.of(ProcessParamKeys.CONVOY_ID, CONVOY_ID_STRING), ProcessModel::getData);
+        assertThat(underTest.toDto())
+            .returns(PROCESS_ID, ProcessDto::getProcessId)
+            .returns(ProcessType.CONVOY, ProcessDto::getProcessType)
+            .returns(ProcessStatus.CREATED, ProcessDto::getStatus)
+            .returns(LOCATION, ProcessDto::getLocation)
+            .returns(EXTERNAL_REFERENCE, ProcessDto::getExternalReference)
+            .returns(Map.of(ProcessParamKeys.CONVOY_ID, CONVOY_ID_STRING), ProcessDto::getData);
     }
 }

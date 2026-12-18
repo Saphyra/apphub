@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.terraform;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ConstructionModel;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.common_util.ValidationUtil;
 import com.github.saphyra.apphub.lib.concurrency.ExecutionResult;
@@ -122,7 +122,7 @@ public class TerraformationServiceTest {
     private ConstructionAreas constructionAreas;
 
     @Mock
-    private ProcessModel processModel;
+    private ProcessDto processDto;
 
     @Mock
     private ConstructionModel constructionModel;
@@ -256,7 +256,7 @@ public class TerraformationServiceTest {
         given(gameData.getSurfaces()).willReturn(surfaces);
         given(surfaces.findByIdValidated(SURFACE_ID)).willReturn(surface);
         given(gameData.getGameId()).willReturn(GAME_ID);
-        given(terraformationProcess.toModel()).willReturn(processModel);
+        given(terraformationProcess.toDto()).willReturn(processDto);
         given(constructionConverter.toModel(GAME_ID, terraformation)).willReturn(constructionModel);
         given(gameData.getStoredResources()).willReturn(storedResources);
         given(storedResources.getByContainerId(SURFACE_ID)).willReturn(List.of());

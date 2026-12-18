@@ -125,11 +125,9 @@ class ConvoyMovementProcessTest {
         given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
         given(uuidConverter.convertDomain(CITIZEN_ID)).willReturn(CITIZEN_ID_STRING);
 
-        var model = underTest.toModel();
+        var model = underTest.toDto();
 
-        assertThat(model.getId()).isEqualTo(PROCESS_ID);
-        assertThat(model.getGameId()).isEqualTo(gameData.getGameId());
-        assertThat(model.getType()).isEqualTo(GameItemType.PROCESS);
+        assertThat(model.getProcessId()).isEqualTo(PROCESS_ID);
         assertThat(model.getProcessType()).isEqualTo(ProcessType.CONVOY_MOVEMENT);
         assertThat(model.getStatus()).isEqualTo(ProcessStatus.CREATED);
         assertThat(model.getLocation()).isEqualTo(LOCATION);

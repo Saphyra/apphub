@@ -23,6 +23,15 @@ class MetricDataDaoImpl extends AbstractDao<MetricDataEntity, MetricData, String
         this.uuidConverter = uuidConverter;
     }
 
+    @Override
+    public void save(MetricData metricData) {
+        if (metricData.getType() == MetricDataType.SECOND) {
+            throw new IllegalArgumentException("SECOND precision metric data cannot be saved in this repository. Use SecondPrecisionMetricDataDao instead.");
+        }
+
+        super.save(metricData);
+    }
+
     public void deleteByTimestampBefore(LocalDateTime expiration) {
         repository.deleteByExpirationBefore(expiration);
     }

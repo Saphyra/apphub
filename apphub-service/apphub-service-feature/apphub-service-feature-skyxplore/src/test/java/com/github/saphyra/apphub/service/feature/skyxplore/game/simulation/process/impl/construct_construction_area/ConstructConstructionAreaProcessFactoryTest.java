@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.construct_construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -41,7 +41,7 @@ class ConstructConstructionAreaProcessFactoryTest {
     private GameData gameData;
 
     @Mock
-    private ProcessModel model;
+    private ProcessDto model;
 
     @Mock
     private Construction construction;
@@ -53,7 +53,7 @@ class ConstructConstructionAreaProcessFactoryTest {
 
     @Test
     void createFromModel() {
-        given(model.getId()).willReturn(PROCESS_ID);
+        given(model.getProcessId()).willReturn(PROCESS_ID);
         given(model.getExternalReference()).willReturn(CONSTRUCTION_ID);
         given(model.getStatus()).willReturn(ProcessStatus.DONE);
         given(model.getLocation()).willReturn(LOCATION);

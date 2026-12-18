@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.production_order;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -29,9 +29,9 @@ public class ProductionOrderProcessFactory implements ProcessFactory {
     }
 
     @Override
-    public ProductionOrderProcess createFromModel(Game game, ProcessModel model) {
+    public ProductionOrderProcess createFromModel(Game game, ProcessDto model) {
         return ProductionOrderProcess.builder()
-            .processId(model.getId())
+            .processId(model.getProcessId())
             .status(model.getStatus())
             .productionOrderId(uuidConverter.convertEntity(model.getData().get(ProcessParamKeys.PRODUCTION_ORDER_ID)))
             .externalReference(model.getExternalReference())

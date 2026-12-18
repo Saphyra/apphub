@@ -18,7 +18,7 @@ const SavedGame = ({ localizationHandler, savedGame, deleteGameCallback, setDisp
 
     return (
         <div
-            className="skyxplore-saved-game button"
+            className={"skyxplore-saved-game button" + (loadGameSaves ? " expanded" : "")}
             onClick={() => setLoadGameSaves(!loadGameSaves)}
         >
             {savedGame.gameName}
@@ -80,7 +80,6 @@ const GameSave = ({ localizationHandler, gameSave, setDisplaySpinner, reloadSave
         </div>
     );
 
-    //TODO FE test
     async function deleteGameSave() {
         await SKYXPLORE_DELETE_GAME_SAVE.createRequest(null, { gameId: gameSave.gameId, gameSaveId: gameSave.gameSaveId })
             .send(setDisplaySpinner);

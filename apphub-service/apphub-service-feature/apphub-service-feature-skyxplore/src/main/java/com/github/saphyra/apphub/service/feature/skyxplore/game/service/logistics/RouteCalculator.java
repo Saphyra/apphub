@@ -11,14 +11,13 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.UUID;
-import java.util.stream.Stream;
-
-import static java.util.Objects.isNull;
 
 @Component
 @RequiredArgsConstructor
@@ -62,43 +61,53 @@ public class RouteCalculator {
         log.info("Calculating route from {} to {}", startPoint, endPoint);
         Map<Coordinate, Integer> map = mapWeighter.getWeightedMap(gameData, location);
         map.forEach((coordinate, weight) -> log.debug("Weight of coordinate {}: {}", coordinate, weight));
-        int size = Math.toIntExact(Math.round(Math.sqrt(map.size())));
+        if (startPoint == null || endPoint == null || !map.containsKey(startPoint) || !map.containsKey(endPoint)) {
+            throw new IllegalArgumentException("Route endpoints must be present in the weighted map: " + startPoint + " -> " + endPoint);
+        }
+        map.forEach((coordinate, weight) -> {
+            if (weight == null || weight < 0) {
+                throw new IllegalArgumentException("Invalid route weight at " + coordinate + ": " + weight);
+            }
+        });
 
-        PriorityQueue<List<Coordinate>> queue = new PriorityQueue<>(Comparator.comparingInt(o -> o.stream().mapToInt(map::get).sum()));
-        queue.offer(List.of(startPoint));
-        List<Coordinate> shortestRoute = null;
-        int shortestRouteWeight = Integer.MAX_VALUE;
+        Map<Coordinate, Long> distances = new HashMap<>();
+        Map<Coordinate, Coordinate> predecessors = new HashMap<>();
+        PriorityQueue<RouteStep> queue = new PriorityQueue<>(Comparator.comparingLong(RouteStep::weight));
+        distances.put(startPoint, (long) map.get(startPoint));
+        queue.offer(new RouteStep(startPoint, map.get(startPoint)));
 
         while (!queue.isEmpty()) {
-            List<Coordinate> route = queue.poll();
-            int routeWeight = route.stream()
-                .mapToInt(map::get)
-                .sum();
-            if (routeWeight < shortestRouteWeight) {
-                Coordinate lastWaypoint = route.getLast();
-                if (lastWaypoint.equals(endPoint)) {
-                    shortestRoute = route;
-                    shortestRouteWeight = routeWeight;
-                } else {
-                    MOVEMENTS.stream()
-                        .map(lastWaypoint::add)
-                        .filter(coordinate -> isCoordinateValid(coordinate, size))
-                        .map(coordinate -> Stream.concat(route.stream(), Stream.of(coordinate)).toList())
-                        .forEach(queue::offer);
+            RouteStep current = queue.poll();
+            if (current.weight() != distances.get(current.coordinate())) {
+                continue;
+            }
+            if (current.coordinate().equals(endPoint)) {
+                List<Coordinate> route = new ArrayList<>();
+                for (Coordinate coordinate = endPoint; coordinate != null; coordinate = predecessors.get(coordinate)) {
+                    route.add(coordinate);
+                }
+                Collections.reverse(route);
+                log.info("Route calculated: {}", route);
+                return route;
+            }
+            for (Coordinate movement : MOVEMENTS) {
+                Coordinate neighbor = current.coordinate().add(movement);
+                Integer weight = map.get(neighbor);
+                if (weight == null) {
+                    continue;
+                }
+                long distance = current.weight() + weight;
+                if (distance < distances.getOrDefault(neighbor, Long.MAX_VALUE)) {
+                    distances.put(neighbor, distance);
+                    predecessors.put(neighbor, current.coordinate());
+                    queue.offer(new RouteStep(neighbor, distance));
                 }
             }
         }
 
-        if (isNull(shortestRoute) || shortestRoute.isEmpty()) {
-            throw new IllegalStateException("Shortest route is too short: " + shortestRoute);
-        }
-
-        log.info("Route calculated: {}", shortestRoute);
-        return shortestRoute;
+        throw new IllegalStateException("No route found from " + startPoint + " to " + endPoint);
     }
 
-    private boolean isCoordinateValid(Coordinate coordinate, int size) {
-        return coordinate.getX() >= 0 && coordinate.getX() < size
-            && coordinate.getY() >= 0 && coordinate.getY() < size;
+    private record RouteStep(Coordinate coordinate, long weight) {
     }
 }

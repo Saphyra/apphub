@@ -1,19 +1,18 @@
-package com.github.saphyra.apphub.api.feature.skyxplore.model.game;
+package com.github.saphyra.apphub.service.feature.skyxplore.data.saved;
 
+import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
+import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.collection.StringStringMap;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import lombok.ToString;
 
 import java.util.Map;
 import java.util.UUID;
 
 @NoArgsConstructor
 @Data
-@EqualsAndHashCode(callSuper = true)
-@ToString(callSuper = true)
-public class ProcessModel extends GameItem {
+public class ProcessDto {
+    private UUID processId;
     private ProcessType processType;
     private ProcessStatus status;
     private UUID location;

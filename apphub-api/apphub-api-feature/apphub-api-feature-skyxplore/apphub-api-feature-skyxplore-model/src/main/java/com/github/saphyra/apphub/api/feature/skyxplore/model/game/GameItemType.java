@@ -24,7 +24,6 @@ public enum GameItemType {
     LINE(LineModel.class),
     PRODUCTION_ORDER(ProductionOrderModel.class),
     DURABILITY(DurabilityModel.class),
-    PROCESS(ProcessModel.class),
     CITIZEN_ALLOCATION(CitizenAllocationModel.class),
     BUILDING_MODULE_ALLOCATION(BuildingModuleAllocationModel.class),
     RESOURCE_DELIVERY_REQUEST(ResourceDeliveryRequestModel.class),

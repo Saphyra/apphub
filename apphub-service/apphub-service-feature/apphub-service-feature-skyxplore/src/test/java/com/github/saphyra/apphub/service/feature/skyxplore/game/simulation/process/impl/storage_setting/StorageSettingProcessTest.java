@@ -1,11 +1,10 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.storage_setting;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
@@ -166,15 +165,12 @@ class StorageSettingProcessTest {
 
     @Test
     void toModel() {
-        given(game.getGameId()).willReturn(GAME_ID);
         given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
         given(uuidConverter.convertDomain(RESERVED_STORAGE_ID)).willReturn(RESERVED_STORAGE_ID_STRING);
 
-        ProcessModel result = underTest.toModel();
+        ProcessDto result = underTest.toDto();
 
-        assertThat(result.getId()).isEqualTo(PROCESS_ID);
-        assertThat(result.getGameId()).isEqualTo(GAME_ID);
-        assertThat(result.getType()).isEqualTo(GameItemType.PROCESS);
+        assertThat(result.getProcessId()).isEqualTo(PROCESS_ID);
         assertThat(result.getProcessType()).isEqualTo(ProcessType.STORAGE_SETTING);
         assertThat(result.getStatus()).isEqualTo(ProcessStatus.CREATED);
         assertThat(result.getLocation()).isEqualTo(LOCATION);

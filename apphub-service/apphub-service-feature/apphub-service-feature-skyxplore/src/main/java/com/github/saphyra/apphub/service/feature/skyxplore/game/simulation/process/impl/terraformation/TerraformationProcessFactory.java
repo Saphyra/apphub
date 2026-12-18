@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.terraformation;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -39,9 +39,9 @@ public class TerraformationProcessFactory implements ProcessFactory {
     }
 
     @Override
-    public TerraformationProcess createFromModel(Game game, ProcessModel model) {
+    public TerraformationProcess createFromModel(Game game, ProcessDto model) {
         return TerraformationProcess.builder()
-            .processId(model.getId())
+            .processId(model.getProcessId())
             .status(model.getStatus())
             .location(model.getLocation())
             .terraformationId(model.getExternalReference())

@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.convoy_movement;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -29,9 +29,9 @@ public class ConvoyMovementProcessFactory implements ProcessFactory {
     }
 
     @Override
-    public ConvoyMovementProcess createFromModel(Game game, ProcessModel model) {
+    public ConvoyMovementProcess createFromModel(Game game, ProcessDto model) {
         return ConvoyMovementProcess.builder()
-            .processId(model.getId())
+            .processId(model.getProcessId())
             .status(model.getStatus())
             .citizenId(uuidConverter.convertEntity(model.getData().get(ProcessParamKeys.CITIZEN_ID)))
             .requiredWorkPoints(Integer.parseInt(model.getData().get(ProcessParamKeys.REQUIRED_WORK_POINTS)))

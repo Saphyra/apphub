@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.convoy;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -48,7 +48,7 @@ class ConvoyProcessFactoryTest {
     private Game game;
 
     @Mock
-    private ProcessModel model;
+    private ProcessDto model;
 
     @Mock
     private GameData gameData;
@@ -63,7 +63,7 @@ class ConvoyProcessFactoryTest {
 
     @Test
     void createFromModel() {
-        given(model.getId()).willReturn(PROCESS_ID);
+        given(model.getProcessId()).willReturn(PROCESS_ID);
         given(model.getStatus()).willReturn(ProcessStatus.IN_PROGRESS);
         given(model.getData()).willReturn(Map.of(ProcessParamKeys.CONVOY_ID, CONVOY_ID_STRING));
         given(model.getExternalReference()).willReturn(EXTERNAL_REFERENCE);

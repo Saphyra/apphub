@@ -101,7 +101,7 @@ public class ServiceStarter {
                 "/c",
                 "start",
                 "java",
-                "-Xmx1024m",
+                "-Xmx%sm".formatted(service.getLocalMaxHeapSizeMb()),
                 "-Dfile.encoding=UTF-8"
             ));
             command.addAll(mapArguments(getArguments(service.getProperties()), additionalArguments));

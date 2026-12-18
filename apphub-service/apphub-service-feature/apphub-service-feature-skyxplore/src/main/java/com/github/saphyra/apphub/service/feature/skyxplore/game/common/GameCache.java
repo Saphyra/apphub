@@ -4,7 +4,6 @@ import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.common_util.SleepService;
 import com.github.saphyra.apphub.lib.concurrency.ExecutorServiceBean;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
-import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -40,10 +39,6 @@ public class GameCache {
         return repository.size();
     }
 
-    public void deleteAll() {
-        repository.clear();
-    }
-
     public Game findByUserIdValidated(UUID userId) {
         return findByUserId(userId)
             .orElseThrow(() -> ExceptionFactory.notLoggedException(HttpStatus.NOT_FOUND, ErrorCode.GAME_NOT_FOUND, "Game not found for user " + userId));
@@ -61,12 +56,14 @@ public class GameCache {
         repository.put(Optional.ofNullable(game.getGameId()).orElse(UUID.randomUUID()), game);
     }
 
-    public void delete(UUID gameId) {
+    public Game delete(UUID gameId) {
         Game game = repository.get(gameId);
 
         if (!isNull(game)) {
             delete(game);
         }
+
+        return game;
     }
 
     public void delete(Game game) {

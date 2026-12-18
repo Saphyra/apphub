@@ -1,12 +1,10 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.resource_delivery;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItem;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
@@ -153,17 +151,14 @@ class ResourceDeliveryProcessTest {
     @Test
     void toModel() {
         given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
-        given(game.getGameId()).willReturn(GAME_ID);
         given(uuidConverter.convertDomain(RESOURCE_DELIVERY_REQUEST_ID)).willReturn(RESOURCE_DELIVERY_REQUEST_ID_STRING);
 
-        assertThat(underTest.toModel())
-            .returns(PROCESS_ID, GameItem::getId)
-            .returns(GameItemType.PROCESS, GameItem::getType)
-            .returns(GAME_ID, GameItem::getGameId)
-            .returns(ProcessType.RESOURCE_DELIVERY, ProcessModel::getProcessType)
-            .returns(ProcessStatus.CREATED, ProcessModel::getStatus)
-            .returns(LOCATION, ProcessModel::getLocation)
-            .returns(EXTERNAL_REFERENCE, ProcessModel::getExternalReference)
+        assertThat(underTest.toDto())
+            .returns(PROCESS_ID, ProcessDto::getProcessId)
+            .returns(ProcessType.RESOURCE_DELIVERY, ProcessDto::getProcessType)
+            .returns(ProcessStatus.CREATED, ProcessDto::getStatus)
+            .returns(LOCATION, ProcessDto::getLocation)
+            .returns(EXTERNAL_REFERENCE, ProcessDto::getExternalReference)
             .returns(RESOURCE_DELIVERY_REQUEST_ID_STRING, processModel -> processModel.getData().get(ProcessParamKeys.RESOURCE_DELIVERY_REQUEST_ID));
     }
 }

@@ -1,11 +1,9 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.deconstruct_construction_area;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItem;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameConstants;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
@@ -177,15 +175,11 @@ class DeconstructConstructionAreaProcessTest {
 
     @Test
     void toModel() {
-        given(game.getGameId()).willReturn(GAME_ID);
-
-        assertThat(underTest.toModel())
-            .returns(PROCESS_ID, GameItem::getId)
-            .returns(GAME_ID, GameItem::getGameId)
-            .returns(GameItemType.PROCESS, GameItem::getType)
-            .returns(ProcessType.DECONSTRUCT_CONSTRUCTION_AREA, ProcessModel::getProcessType)
-            .returns(ProcessStatus.CREATED, ProcessModel::getStatus)
-            .returns(LOCATION, ProcessModel::getLocation)
-            .returns(DECONSTRUCTION_ID, ProcessModel::getExternalReference);
+        assertThat(underTest.toDto())
+            .returns(PROCESS_ID, ProcessDto::getProcessId)
+            .returns(ProcessType.DECONSTRUCT_CONSTRUCTION_AREA, ProcessDto::getProcessType)
+            .returns(ProcessStatus.CREATED, ProcessDto::getStatus)
+            .returns(LOCATION, ProcessDto::getLocation)
+            .returns(DECONSTRUCTION_ID, ProcessDto::getExternalReference);
     }
 }

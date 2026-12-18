@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.resource_delivery;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -54,7 +54,7 @@ class ResourceDeliveryProcessFactoryTest {
     private Processes processes;
 
     @Mock
-    private ProcessModel model;
+    private ProcessDto model;
 
     @Test
     void getType() {
@@ -63,7 +63,7 @@ class ResourceDeliveryProcessFactoryTest {
 
     @Test
     void createFromModel() {
-        given(model.getId()).willReturn(PROCESS_ID);
+        given(model.getProcessId()).willReturn(PROCESS_ID);
         given(model.getStatus()).willReturn(ProcessStatus.IN_PROGRESS);
         given(model.getExternalReference()).willReturn(EXTERNAL_REFERENCE);
         given(model.getLocation()).willReturn(LOCATION);

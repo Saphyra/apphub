@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.resource_request;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -54,7 +54,7 @@ class ResourceRequestProcessFactoryTest {
     private Processes processes;
 
     @Mock
-    private ProcessModel processModel;
+    private ProcessDto processDto;
 
     @Test
     void getType() {
@@ -63,14 +63,14 @@ class ResourceRequestProcessFactoryTest {
 
     @Test
     void createFromModel() {
-        given(processModel.getId()).willReturn(PROCESS_ID);
-        given(processModel.getStatus()).willReturn(ProcessStatus.IN_PROGRESS);
-        given(processModel.getLocation()).willReturn(LOCATION);
-        given(processModel.getExternalReference()).willReturn(EXTERNAL_REFERENCE);
-        given(processModel.getData()).willReturn(Map.of(ProcessParamKeys.RESERVED_STORAGE_ID, RESERVED_STORAGE_ID_STRING));
+        given(processDto.getProcessId()).willReturn(PROCESS_ID);
+        given(processDto.getStatus()).willReturn(ProcessStatus.IN_PROGRESS);
+        given(processDto.getLocation()).willReturn(LOCATION);
+        given(processDto.getExternalReference()).willReturn(EXTERNAL_REFERENCE);
+        given(processDto.getData()).willReturn(Map.of(ProcessParamKeys.RESERVED_STORAGE_ID, RESERVED_STORAGE_ID_STRING));
         given(uuidConverter.convertEntity(RESERVED_STORAGE_ID_STRING)).willReturn(RESERVED_STORAGE_ID);
 
-        ResourceRequestProcess result = underTest.createFromModel(game, processModel);
+        ResourceRequestProcess result = underTest.createFromModel(game, processDto);
 
         assertThat(result)
             .returns(PROCESS_ID, ResourceRequestProcess::getProcessId)

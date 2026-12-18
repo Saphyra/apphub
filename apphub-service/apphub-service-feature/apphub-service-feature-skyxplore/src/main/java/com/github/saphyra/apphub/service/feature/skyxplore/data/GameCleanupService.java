@@ -31,11 +31,13 @@ public class GameCleanupService {
         LocalDateTime expirationDate = dateTimeUtil.getCurrentDateTime()
             .minusMinutes(properties.getGameDeletionExpirationMinutes());
 
-        List<GameDto> gamesMarkedForDeletion = gameDao.getGamesMarkedForDeletion();
+        List<GameDto> gamesMarkedForDeletion = gameDao.getGamesMarkedForDeletion()
+            .stream()
+            .filter(gameModel -> isNull(gameModel.getMarkedForDeletionAt()) || gameModel.getMarkedForDeletionAt().isBefore(expirationDate))
+            .toList();
         log.info("Found {} games marked for deletion", gamesMarkedForDeletion.size());
 
-        gamesMarkedForDeletion.stream()
-            .filter(gameModel -> isNull(gameModel.getMarkedForDeletionAt()) || gameModel.getMarkedForDeletionAt().isBefore(expirationDate))
+        gamesMarkedForDeletion
             .forEach(game -> deleteByGameIdDaos.forEach(dao -> dao.deleteByGameId(game.getGameId())));
     }
 }

@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.resource_request;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -29,9 +29,9 @@ public class ResourceRequestProcessFactory implements ProcessFactory {
     }
 
     @Override
-    public ResourceRequestProcess createFromModel(Game game, ProcessModel model) {
+    public ResourceRequestProcess createFromModel(Game game, ProcessDto model) {
         return ResourceRequestProcess.builder()
-            .processId(model.getId())
+            .processId(model.getProcessId())
             .status(model.getStatus())
             .location(model.getLocation())
             .externalReference(model.getExternalReference())

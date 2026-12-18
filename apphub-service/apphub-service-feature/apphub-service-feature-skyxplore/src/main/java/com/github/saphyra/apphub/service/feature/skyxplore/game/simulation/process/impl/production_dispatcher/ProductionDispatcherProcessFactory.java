@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.production_dispatcher;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -29,9 +29,9 @@ public class ProductionDispatcherProcessFactory implements ProcessFactory {
     }
 
     @Override
-    public ProductionDispatcherProcess createFromModel(Game game, ProcessModel model) {
+    public ProductionDispatcherProcess createFromModel(Game game, ProcessDto model) {
         return ProductionDispatcherProcess.builder()
-            .processId(model.getId())
+            .processId(model.getProcessId())
             .status(model.getStatus())
             .productionRequestId(uuidConverter.convertEntity(model.getData().get(ProcessParamKeys.PRODUCTION_REQUEST_ID)))
             .externalReference(model.getExternalReference())

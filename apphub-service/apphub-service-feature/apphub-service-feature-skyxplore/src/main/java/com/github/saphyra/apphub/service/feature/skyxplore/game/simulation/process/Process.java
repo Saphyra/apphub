@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import lombok.extern.slf4j.Slf4j;
@@ -38,7 +38,7 @@ public interface Process extends Comparable<Process> {
 
     void cleanup();
 
-    ProcessModel toModel();
+    ProcessDto toDto();
 
     default int compareTo(Process o) {
         return Integer.compare(o.getPriority(), getPriority());

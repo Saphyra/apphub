@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.storage_setting;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ContainerType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -34,9 +34,9 @@ public class StorageSettingProcessFactory implements ProcessFactory {
     }
 
     @Override
-    public StorageSettingProcess createFromModel(Game game, ProcessModel model) {
+    public StorageSettingProcess createFromModel(Game game, ProcessDto model) {
         return StorageSettingProcess.builder()
-            .processId(model.getId())
+            .processId(model.getProcessId())
             .status(model.getStatus())
             .storageSettingId(model.getExternalReference())
             .location(model.getLocation())

@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.rest;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.IdGenerator;
@@ -48,7 +48,7 @@ class RestProcessFactoryTest {
     private Game game;
 
     @Mock
-    private ProcessModel model;
+    private ProcessDto model;
 
     @Test
     void getType() {
@@ -73,7 +73,7 @@ class RestProcessFactoryTest {
     @Test
     void createFromModel() {
         given(game.getData()).willReturn(gameData);
-        given(model.getId()).willReturn(PROCESS_ID);
+        given(model.getProcessId()).willReturn(PROCESS_ID);
         given(model.getStatus()).willReturn(ProcessStatus.DONE);
         given(model.getExternalReference()).willReturn(CITIZEN_ID);
         given(model.getLocation()).willReturn(LOCATION);

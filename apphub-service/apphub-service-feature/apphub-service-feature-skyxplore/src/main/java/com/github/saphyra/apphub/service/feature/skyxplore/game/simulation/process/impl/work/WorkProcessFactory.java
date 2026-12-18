@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.work;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -30,9 +30,9 @@ public class WorkProcessFactory implements ProcessFactory {
     }
 
     @Override
-    public WorkProcess createFromModel(Game game, ProcessModel model) {
+    public WorkProcess createFromModel(Game game, ProcessDto model) {
         return create(
-            model.getId(),
+            model.getProcessId(),
             model.getExternalReference(),
             game,
             model.getLocation(),

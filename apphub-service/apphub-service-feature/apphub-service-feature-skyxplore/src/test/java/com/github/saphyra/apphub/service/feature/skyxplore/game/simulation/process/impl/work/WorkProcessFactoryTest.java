@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.work;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -51,7 +51,7 @@ class WorkProcessFactoryTest {
     private Game game;
 
     @Mock
-    private ProcessModel processModel;
+    private ProcessDto processDto;
 
     @Mock
     private CitizenProperties citizenProperties;
@@ -69,17 +69,17 @@ class WorkProcessFactoryTest {
 
     @Test
     void createFromModel() {
-        given(processModel.getId()).willReturn(PROCESS_ID);
-        given(processModel.getExternalReference()).willReturn(EXTERNAL_REFERENCE);
-        given(processModel.getLocation()).willReturn(LOCATION);
-        given(processModel.getStatus()).willReturn(ProcessStatus.IN_PROGRESS);
-        given(processModel.getData()).willReturn(Map.of(
+        given(processDto.getProcessId()).willReturn(PROCESS_ID);
+        given(processDto.getExternalReference()).willReturn(EXTERNAL_REFERENCE);
+        given(processDto.getLocation()).willReturn(LOCATION);
+        given(processDto.getStatus()).willReturn(ProcessStatus.IN_PROGRESS);
+        given(processDto.getData()).willReturn(Map.of(
             ProcessParamKeys.SKILL_TYPE, SkillType.MINING.name(),
             ProcessParamKeys.REQUIRED_WORK_POINTS, String.valueOf(REQUIRED_WORK_POINTS),
             ProcessParamKeys.COMPLETED_WORK_POINTS, String.valueOf(COMPLETED_WORK_POINTS)
         ));
 
-        assertThat(underTest.createFromModel(game, processModel))
+        assertThat(underTest.createFromModel(game, processDto))
             .returns(PROCESS_ID, WorkProcess::getProcessId)
             .returns(EXTERNAL_REFERENCE, WorkProcess::getExternalReference)
             .returns(ProcessStatus.IN_PROGRESS, WorkProcess::getStatus)

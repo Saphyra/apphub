@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.deconstruct_building_module;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -121,11 +121,9 @@ public class DeconstructBuildingModuleProcess implements Process {
     }
 
     @Override
-    public ProcessModel toModel() {
-        ProcessModel model = new ProcessModel();
-        model.setId(processId);
-        model.setGameId(game.getGameId());
-        model.setType(GameItemType.PROCESS);
+    public ProcessDto toDto() {
+        ProcessDto model = new ProcessDto();
+        model.setProcessId(processId);
         model.setProcessType(getType());
         model.setStatus(status);
         model.setLocation(location);

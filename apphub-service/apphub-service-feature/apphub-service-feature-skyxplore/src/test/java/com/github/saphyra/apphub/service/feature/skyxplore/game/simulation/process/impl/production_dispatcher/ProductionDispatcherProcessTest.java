@@ -1,12 +1,10 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.production_dispatcher;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItem;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.processes.Processes;
@@ -164,18 +162,15 @@ class ProductionDispatcherProcessTest {
     @Test
     void toModel() {
         given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
-        given(game.getGameId()).willReturn(GAME_ID);
 
         given(uuidConverter.convertDomain(PRODUCTION_REQUEST_ID)).willReturn(PRODUCTION_REQUEST_ID_STRING);
 
-        assertThat(underTest.toModel())
-            .returns(PROCESS_ID, GameItem::getId)
-            .returns(GAME_ID, GameItem::getGameId)
-            .returns(GameItemType.PROCESS, GameItem::getType)
-            .returns(ProcessType.PRODUCTION_DISPATCHER, ProcessModel::getProcessType)
-            .returns(ProcessStatus.CREATED, ProcessModel::getStatus)
-            .returns(LOCATION, ProcessModel::getLocation)
-            .returns(EXTERNAL_REFERENCE, ProcessModel::getExternalReference)
+        assertThat(underTest.toDto())
+            .returns(PROCESS_ID, ProcessDto::getProcessId)
+            .returns(ProcessType.PRODUCTION_DISPATCHER, ProcessDto::getProcessType)
+            .returns(ProcessStatus.CREATED, ProcessDto::getStatus)
+            .returns(LOCATION, ProcessDto::getLocation)
+            .returns(EXTERNAL_REFERENCE, ProcessDto::getExternalReference)
             .returns(PRODUCTION_REQUEST_ID_STRING, processModel -> processModel.getData().get(ProcessParamKeys.PRODUCTION_REQUEST_ID));
     }
 }

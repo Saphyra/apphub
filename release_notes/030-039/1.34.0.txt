@@ -1,6 +1,10 @@
 ===FEATURES===
+    ApphubCI
+        Service specific memory limit for local environment
 
 ===BUGFIXES===
+    SkyXplore
+        RouteCalculator memory leak fixed
 
 ===PLATFORM CHANGES===
     Delete event gateway

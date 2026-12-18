@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.production_dispatcher;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
@@ -54,7 +54,7 @@ class ProductionDispatcherProcessFactoryTest {
     private Processes processes;
 
     @Mock
-    private ProcessModel processModel;
+    private ProcessDto processDto;
 
     @Test
     void getType() {
@@ -63,14 +63,14 @@ class ProductionDispatcherProcessFactoryTest {
 
     @Test
     void createFromModel() {
-        given(processModel.getId()).willReturn(PROCESS_ID);
-        given(processModel.getStatus()).willReturn(ProcessStatus.IN_PROGRESS);
-        given(processModel.getExternalReference()).willReturn(EXTERNAL_REFERENCE);
-        given(processModel.getData()).willReturn(Map.of(ProcessParamKeys.PRODUCTION_REQUEST_ID, PRODUCTION_REQUEST_ID_STRING));
+        given(processDto.getProcessId()).willReturn(PROCESS_ID);
+        given(processDto.getStatus()).willReturn(ProcessStatus.IN_PROGRESS);
+        given(processDto.getExternalReference()).willReturn(EXTERNAL_REFERENCE);
+        given(processDto.getData()).willReturn(Map.of(ProcessParamKeys.PRODUCTION_REQUEST_ID, PRODUCTION_REQUEST_ID_STRING));
         given(uuidConverter.convertEntity(PRODUCTION_REQUEST_ID_STRING)).willReturn(PRODUCTION_REQUEST_ID);
-        given(processModel.getLocation()).willReturn(LOCATION);
+        given(processDto.getLocation()).willReturn(LOCATION);
 
-        ProductionDispatcherProcess result = underTest.createFromModel(game, processModel);
+        ProductionDispatcherProcess result = underTest.createFromModel(game, processDto);
 
         assertThat(result)
             .returns(PROCESS_ID, ProductionDispatcherProcess::getProcessId)

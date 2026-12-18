@@ -23,6 +23,21 @@ public class RandomEmptySlotProviderTest {
     private RandomEmptySlotProvider underTest;
 
     @Test
+    void getRandomEmptySlot_noEmptySlot() {
+        SurfaceType[][] surfaceMap = new SurfaceType[2][2];
+        surfaceMap[0] = new SurfaceType[2];
+        surfaceMap[1] = new SurfaceType[2];
+        surfaceMap[0][0] = SurfaceType.DESERT;
+        surfaceMap[0][1] = SurfaceType.CONCRETE;
+        surfaceMap[1][0] = SurfaceType.CONCRETE;
+        surfaceMap[1][1] = SurfaceType.CONCRETE;
+
+        Optional<Coordinate> result = underTest.getRandomEmptySlot(surfaceMap);
+
+        assertThat(result).isEmpty();
+    }
+
+    @Test
     public void getRandomEmptySlot() {
         given(random.randInt(0, 1)).willReturn(0)
             .willReturn(1);

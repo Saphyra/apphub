@@ -17,6 +17,7 @@ import com.github.saphyra.apphub.integration.framework.Constants;
 import com.github.saphyra.apphub.integration.framework.Navigation;
 import com.github.saphyra.apphub.integration.structure.api.modules.ModuleLocation;
 import com.github.saphyra.apphub.integration.structure.api.user.RegistrationParameters;
+import com.github.saphyra.apphub.integration.structure.view.skyxplore.SavedGame;
 import com.github.saphyra.apphub.integration.structure.view.skyxplore.Surface;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.Test;
@@ -32,6 +33,7 @@ public class ExitGameTest extends SeleniumTest {
      * <ul>
      *   <li>Exiting without saving discards terraformation.</li>
      *   <li>Exiting after saving preserves terraformation state.</li>
+     *   <li>Loading previous version of the game</li>
      * </ul>
      */
     @Test(groups = {"fe", "skyxplore"})
@@ -69,7 +71,7 @@ public class ExitGameTest extends SeleniumTest {
 
         SkyXploreGameActions.exit(driver);
 
-        loadGame(driver);
+        loadGame(driver, 0);
 
         SkyXploreMapActions.getSolarSystem(driver).click();
         SkyXploreSolarSystemActions.getPlanet(driver)
@@ -89,7 +91,7 @@ public class ExitGameTest extends SeleniumTest {
 
         SkyXploreGameActions.saveAndExit(driver);
 
-        loadGame(driver);
+        loadGame(driver, 0);
 
         SkyXploreMapActions.getSolarSystem(driver).click();
         SkyXploreSolarSystemActions.getPlanet(driver)
@@ -99,12 +101,28 @@ public class ExitGameTest extends SeleniumTest {
             .orElseThrow(() -> new RuntimeException("Game is not loaded"));
 
         assertThat(surface.isTerraformationInProgress()).isTrue();
+
+        SkyXploreGameActions.exit(driver);
+
+        loadGame(driver, 1);
+
+        SkyXploreMapActions.getSolarSystem(driver).click();
+        SkyXploreSolarSystemActions.getPlanet(driver)
+            .click();
+
+        surface = AwaitilityWrapper.getOptionalWithWait(() -> SkyXplorePlanetActions.findBySurfaceId(driver, surfaceId), Optional::isPresent)
+            .orElseThrow(() -> new RuntimeException("Game is not loaded"));
+
+        assertThat(surface.isTerraformationInProgress()).isFalse();
     }
 
-    private static void loadGame(WebDriver driver) {
+    private static void loadGame(WebDriver driver, int gameSaveIndex) {
         SkyXploreMainMenuActions.openSavedGames(driver);
-        AwaitilityWrapper.getListWithWait(() -> SkyXploreMainMenuActions.getSavedGames(driver), savedGames -> !savedGames.isEmpty())
-            .getFirst()
+        SavedGame savedGame = AwaitilityWrapper.getListWithWait(() -> SkyXploreMainMenuActions.getSavedGames(driver), savedGames -> !savedGames.isEmpty())
+            .getFirst();
+
+        AwaitilityWrapper.getListWithWait(savedGame::getSaves, savedGames -> !savedGames.isEmpty())
+            .get(gameSaveIndex)
             .load(driver);
 
         SkyXploreLobbyPageActions.setReady(driver);

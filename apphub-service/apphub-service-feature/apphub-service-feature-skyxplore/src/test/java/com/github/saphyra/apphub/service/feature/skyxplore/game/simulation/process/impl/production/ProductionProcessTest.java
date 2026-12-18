@@ -1,12 +1,10 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.impl.production;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItem;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.GameItemType;
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessStatus;
 import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessType;
 import com.github.saphyra.apphub.lib.common_util.ApplicationContextProxy;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.building_module_allocation.BuildingModuleAllocation;
@@ -173,16 +171,13 @@ class ProductionProcessTest {
         given(applicationContextProxy.getBean(UuidConverter.class)).willReturn(uuidConverter);
         given(uuidConverter.convertDomain(PRODUCTION_ORDER_ID)).willReturn(PRODUCTION_ORDER_ID_STRING);
         given(uuidConverter.convertDomain(BUILDING_MODULE_ID)).willReturn(BUILDING_MODULE_ID_STRING);
-        given(game.getGameId()).willReturn(GAME_ID);
 
-        assertThat(underTest.toModel())
-            .returns(PROCESS_ID, GameItem::getId)
-            .returns(GAME_ID, GameItem::getGameId)
-            .returns(GameItemType.PROCESS, GameItem::getType)
-            .returns(ProcessType.PRODUCTION, ProcessModel::getProcessType)
-            .returns(ProcessStatus.CREATED, ProcessModel::getStatus)
-            .returns(LOCATION, ProcessModel::getLocation)
-            .returns(EXTERNAL_REFERENCE, ProcessModel::getExternalReference)
+        assertThat(underTest.toDto())
+            .returns(PROCESS_ID, ProcessDto::getProcessId)
+            .returns(ProcessType.PRODUCTION, ProcessDto::getProcessType)
+            .returns(ProcessStatus.CREATED, ProcessDto::getStatus)
+            .returns(LOCATION, ProcessDto::getLocation)
+            .returns(EXTERNAL_REFERENCE, ProcessDto::getExternalReference)
             .returns(PRODUCTION_ORDER_ID_STRING, processModel -> processModel.getData().get(ProcessParamKeys.PRODUCTION_ORDER_ID))
             .returns(BUILDING_MODULE_ID_STRING, processModel -> processModel.getData().get(ProcessParamKeys.BUILDING_MODULE_ID))
             .returns(String.valueOf(AMOUNT), processModel -> processModel.getData().get(ProcessParamKeys.AMOUNT));

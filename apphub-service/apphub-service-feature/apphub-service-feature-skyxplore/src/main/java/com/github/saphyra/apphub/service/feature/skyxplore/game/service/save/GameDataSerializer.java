@@ -1,6 +1,6 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service.save;
 
-import com.github.saphyra.apphub.api.feature.skyxplore.model.game.ProcessModel;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.ProcessDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.data.GameData;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.simulation.process.Process;
@@ -25,7 +25,7 @@ public class GameDataSerializer {
     byte[] serialize(GameData domain) {
         FileContent fileContent = FileContent.builder()
             .gameData(domain)
-            .processes(domain.getProcesses().stream().map(Process::toModel).toList())
+            .processes(domain.getProcesses().stream().map(Process::toDto).toList())
             .build();
 
         return objectMapper.writeValueAsString(fileContent)
@@ -56,6 +56,6 @@ public class GameDataSerializer {
     @Builder
     private static class FileContent {
         private GameData gameData;
-        private List<ProcessModel> processes;
+        private List<ProcessDto> processes;
     }
 }
