@@ -52,7 +52,7 @@ class SecondPrecisionMetricDataDao implements MetricDataDao {
     public Optional<MetricData> findOldest(MetricDataType metricDataType) {
         return repository.values()
             .stream()
-            .max(Comparator.comparing(MetricData::getTimestamp));
+            .min(Comparator.comparing(MetricData::getTimestamp));
     }
 
     @Override
