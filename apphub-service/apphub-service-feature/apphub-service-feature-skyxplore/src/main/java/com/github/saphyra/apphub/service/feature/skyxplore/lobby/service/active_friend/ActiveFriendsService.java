@@ -1,7 +1,7 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.lobby.service.active_friend;
 
 import com.github.saphyra.apphub.api.feature.skyxplore.response.lobby.ActiveFriendResponse;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.lobby.SkyXploreLobbyInvitationWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.lobby.ws.SkyXploreLobbyInvitationWebSocketHandler;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.character.dao.CharacterDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.friend.friendship.dao.FriendshipDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.lobby.dao.Lobby;

@@ -4,7 +4,7 @@ import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.LastMessage;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.UpdateItem;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.senders.util.MessageSenderUtil;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.etc.WsSessionConstructionAreaIdMapping;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.etc.WsSessionConstructionAreaIdMapping;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

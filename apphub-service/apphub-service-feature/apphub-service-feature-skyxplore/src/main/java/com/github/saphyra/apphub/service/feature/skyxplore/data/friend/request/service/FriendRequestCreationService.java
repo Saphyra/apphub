@@ -5,7 +5,7 @@ import com.github.saphyra.apphub.api.feature.skyxplore.response.friendship.SentF
 import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEventName;
 import com.github.saphyra.apphub.lib.exception.ExceptionFactory;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.SkyXploreFriendshipWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.common.SkyXploreFriendshipWebSocketHandler;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.character.dao.CharacterDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.friend.converter.FriendRequestToResponseConverter;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.friend.friendship.dao.FriendshipDao;

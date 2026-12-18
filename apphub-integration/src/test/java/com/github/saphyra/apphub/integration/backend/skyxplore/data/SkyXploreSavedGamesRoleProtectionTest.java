@@ -33,6 +33,8 @@ public class SkyXploreSavedGamesRoleProtectionTest extends BackEndTest {
 
         CommonUtils.verifyMissingRole(() -> SkyXploreSavedGameActions.getSavedGamesResponse(getServerPort(), accessToken));
         CommonUtils.verifyMissingRole(() -> SkyXploreSavedGameActions.getDeleteGameResponse(getServerPort(), accessToken, UUID.randomUUID()));
+        CommonUtils.verifyMissingRole(() -> SkyXploreSavedGameActions.getGameSavesResponse(getServerPort(), accessToken, UUID.randomUUID()));
+        CommonUtils.verifyMissingRole(() -> SkyXploreSavedGameActions.getDeleteGameSaveResponse(getServerPort(), accessToken, UUID.randomUUID(), UUID.randomUUID()));
     }
 
     @DataProvider(parallel = true)

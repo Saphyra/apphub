@@ -4,7 +4,7 @@ import com.github.saphyra.apphub.api.feature.skyxplore.GenericSkyXploreEndpoints
 import com.github.saphyra.apphub.lib.common_domain.DeleteByUserIdDao;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEventName;
 import com.github.saphyra.apphub.lib.config.rabbitmq.message.account_deleted.AccountDeletedProcessor;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.main.SkyXploreGameMainWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.main.SkyXploreGameMainWebSocketHandler;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDao;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.game.GameDto;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;

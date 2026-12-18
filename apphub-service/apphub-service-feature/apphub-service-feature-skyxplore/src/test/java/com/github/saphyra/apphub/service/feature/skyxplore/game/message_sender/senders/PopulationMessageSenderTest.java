@@ -13,8 +13,8 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.common.propertie
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.LastMessage;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.senders.util.MessageSenderUtil;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.population.PopulationQueryService;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.etc.WsSessionPlanetIdMapping;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.population.SkyXploreGamePopulationWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.etc.WsSessionPlanetIdMapping;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.population.SkyXploreGamePopulationWebSocketHandler;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

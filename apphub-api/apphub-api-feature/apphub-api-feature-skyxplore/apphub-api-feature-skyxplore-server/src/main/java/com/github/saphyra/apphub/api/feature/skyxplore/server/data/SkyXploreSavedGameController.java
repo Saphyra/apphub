@@ -20,13 +20,9 @@ public interface SkyXploreSavedGameController {
     @DeleteMapping(SkyXploreDataEndpoints.SKYXPLORE_DELETE_GAME)
     void deleteGame(@PathVariable("gameId") UUID gameId, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);
 
-    //TODO API test
-    //TODO role protection test
     @GetMapping(SkyXploreDataEndpoints.SKYXPLORE_GET_GAME_SAVES)
     List<GameSaveResponse> getGameSaves(@PathVariable("gameId") UUID gameId, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);
 
-    //TODO API test
-    //TODO role protection test
     @DeleteMapping(SkyXploreDataEndpoints.SKYXPLORE_DELETE_GAME_SAVE)
     void deleteGameSave(@PathVariable("gameId") UUID gameId, @PathVariable("gameSaveId") UUID gameSaveId, @RequestHeader(Constants.ACCESS_TOKEN_HEADER) AccessToken accessToken);
 }

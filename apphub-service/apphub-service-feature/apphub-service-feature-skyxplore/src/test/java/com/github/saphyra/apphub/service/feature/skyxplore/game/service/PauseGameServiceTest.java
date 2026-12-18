@@ -3,7 +3,7 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.service;
 import com.github.saphyra.apphub.lib.common_domain.ErrorCode;
 import com.github.saphyra.apphub.lib.common_domain.WebSocketEventName;
 import com.github.saphyra.apphub.lib.common_util.ValidationUtil;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.main.SkyXploreGameMainWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.main.SkyXploreGameMainWebSocketHandler;
 import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.player.Player;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;

@@ -1,8 +1,8 @@
 package com.github.saphyra.apphub.service.feature.skyxplore.game.service;
 
 import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.main.SkyXploreGameMainWebSocketHandler;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.main.service.GamePlayerDisconnectedService;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.main.SkyXploreGameMainWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.main.service.GamePlayerDisconnectedService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

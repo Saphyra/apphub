@@ -7,7 +7,7 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.common.GameCache
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.Game;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.chat.Chat;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.domain.chat.ChatRoom;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.main.SkyXploreGameMainWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.main.SkyXploreGameMainWebSocketHandler;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

@@ -1,7 +1,0 @@
-TODO Look for unused files in common.ws package (WS communication between data and game is removed)
-TODO Check if common.ws has to be split to game and lobby
-TODO drop saved game tables
-TODO delete GameItem and model dtos, since between-service communication is removed
-TODO double-check if all data is deleted with game / with user
-TODO sync db tables with updated models, add foreign keys
-TODO BE test for GameDeletion that verifies if all the records are deleted (similar to DataDeletedWithUserTest)

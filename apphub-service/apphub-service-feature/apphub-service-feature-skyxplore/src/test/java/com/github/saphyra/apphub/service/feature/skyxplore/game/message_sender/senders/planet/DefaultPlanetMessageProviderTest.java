@@ -5,7 +5,7 @@ import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.LastMessage;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.UpdateItem;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.senders.util.MessageSenderUtil;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.etc.WsSessionPlanetIdMapping;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.etc.WsSessionPlanetIdMapping;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

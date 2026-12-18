@@ -2,7 +2,7 @@ package com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.
 
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.LastMessage;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.etc.WsSessionIdProvider;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.etc.WsSessionIdProvider;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

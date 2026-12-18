@@ -9,6 +9,7 @@ import io.restassured.response.Response;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -39,11 +40,20 @@ public class SkyXploreSavedGameActions {
     }
 
     public static List<GameSaveResponse> getGameSaves(int serverPort, String accessToken, UUID gameId) {
-        Response response = RequestFactory.createAuthorizedRequest(accessToken)
-            .get(UrlFactory.create(serverPort, SkyXploreDataEndpoints.SKYXPLORE_GET_GAME_SAVES, "gameId", gameId));
+        Response response = getGameSavesResponse(serverPort, accessToken, gameId);
 
         assertThat(response.getStatusCode()).isEqualTo(200);
 
         return Arrays.asList(response.getBody().as(GameSaveResponse[].class));
+    }
+
+    public static Response getGameSavesResponse(int serverPort, String accessToken, UUID gameId) {
+        return RequestFactory.createAuthorizedRequest(accessToken)
+            .get(UrlFactory.create(serverPort, SkyXploreDataEndpoints.SKYXPLORE_GET_GAME_SAVES, "gameId", gameId));
+    }
+
+    public static Response getDeleteGameSaveResponse(int serverPort, String accessToken, UUID gameId, UUID gameSaveId) {
+        return RequestFactory.createAuthorizedRequest(accessToken)
+            .delete(UrlFactory.create(serverPort, SkyXploreDataEndpoints.SKYXPLORE_DELETE_GAME_SAVE, Map.of("gameId", gameId, "gameSaveId", gameSaveId)));
     }
 }

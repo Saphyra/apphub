@@ -4,7 +4,7 @@ import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.LastMessage;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.etc.WsSessionPlanetIdMapping;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.etc.WsSessionPlanetIdMapping;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

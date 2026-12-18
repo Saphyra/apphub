@@ -12,8 +12,8 @@ import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.L
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.MessageSender;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.message_sender.senders.util.MessageSenderUtil;
 import com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.population.PopulationQueryService;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.etc.WsSessionPlanetIdMapping;
-import com.github.saphyra.apphub.service.feature.skyxplore.common.ws.game.population.SkyXploreGamePopulationWebSocketHandler;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.etc.WsSessionPlanetIdMapping;
+import com.github.saphyra.apphub.service.feature.skyxplore.game.ws.population.SkyXploreGamePopulationWebSocketHandler;
 import lombok.Builder;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
