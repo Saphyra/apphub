@@ -56,5 +56,10 @@ settings:
     training: false
     custom: false
 
+user:
+  interval:
+    deletion: 5000
+    revokeBan: 60000
+
 maxNumberOfUsersFound: 100
 deleteAccountRepublishDelay: PT1H

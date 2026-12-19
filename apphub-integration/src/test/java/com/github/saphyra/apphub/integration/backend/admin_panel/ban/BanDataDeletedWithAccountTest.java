@@ -55,6 +55,6 @@ public class BanDataDeletedWithAccountTest extends BackEndTest {
             .getJwt();
         AccountActions.deleteAccount(getServerPort(), accessToken, userData.getPassword());
 
-        AwaitilityWrapper.awaitAssert(() -> assertThat(DatabaseUtil.getRowCountByValue(userId, "apphub_user", "ban", "user_id")).isZero());
+        AwaitilityWrapper.awaitAssert(() -> assertThat(DatabaseUtil.getRowCountByValue(userId, "apphub_user", "ban", "user_id")).isZero(), 60);
     }
 }

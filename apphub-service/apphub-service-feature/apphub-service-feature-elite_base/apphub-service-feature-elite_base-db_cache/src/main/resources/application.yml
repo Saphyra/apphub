@@ -6,6 +6,10 @@ liquibase:
   schema: elite_base
 
 elite-base:
+  interval:
+    processMessages: PT5S
+    resetUnhandledMessages: P7D
+    deleteExpiredMessages: PT1H
   message:
     incoming:
       consumer:

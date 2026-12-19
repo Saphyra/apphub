@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.type;
 
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.ObjectType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -24,5 +23,5 @@ class ItemTypeEntity {
     @Id
     private String itemName;
     @Enumerated(EnumType.STRING)
-    private ObjectType type;
+    private ItemType type;
 }

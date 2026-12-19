@@ -41,4 +41,12 @@
             <column name="repeatable" valueBoolean="true"/>
         </insert>
     </changeSet>
+
+    <changeSet id="drop-table-migration_task" author="Saphyra">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="migration_task" schemaName="admin_panel"/>
+        </preConditions>
+
+        <dropTable schemaName="admin_panel" tableName="migration_task"/>
+    </changeSet>
 </databaseChangeLog>

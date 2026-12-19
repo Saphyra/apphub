@@ -1,0 +1,21 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+    <changeSet id="create-table-game-2" author="saphyra">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists schemaName="skyxplore" tableName="game"/>
+            </not>
+        </preConditions>
+
+        <createTable schemaName="skyxplore" tableName="game">
+            <column name="game_id" type="varchar(37)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="host" type="varchar(37)"/>
+            <column name="name" type="text"/>
+            <column name="marked_for_deletion" type="boolean"/>
+            <column name="marked_for_deletion_at" type="text"/>
+        </createTable>
+
+        <addPrimaryKey schemaName="skyxplore" tableName="game" columnNames="game_id" constraintName="game_pk"/>
+    </changeSet>
+</databaseChangeLog>

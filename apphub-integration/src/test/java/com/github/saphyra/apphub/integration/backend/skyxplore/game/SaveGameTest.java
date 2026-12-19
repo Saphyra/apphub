@@ -62,40 +62,45 @@ public class SaveGameTest extends BackEndTest {
         UUID gameId = AwaitilityWrapper.getListWithWait(() -> SkyXploreSavedGameActions.getSavedGames(serverPort, accessToken1), savedGameResponses -> !savedGameResponses.isEmpty())
             .getFirst()
             .getGameId();
+        UUID firstGameSaveId = SkyXploreSavedGameActions.getGameSaves(serverPort, accessToken1, gameId)
+            .getFirst()
+            .getGameSaveId();
 
-        exitWithoutSaving(accessToken1, planetId, surfaceId, gameId);
-        exitAfterSaving(accessToken1, planetId, surfaceId, gameId);
+        exitAfterSaving(accessToken1, planetId, surfaceId, gameId, firstGameSaveId);
     }
 
-    private void exitAfterSaving(String hostAccessToken, UUID planetId, UUID surfaceId, UUID gameId) {
+    private void exitAfterSaving(String hostAccessToken, UUID planetId, UUID surfaceId, UUID gameId, UUID firstGameSaveId) {
         SkyXploreSurfaceActions.terraform(getServerPort(), hostAccessToken, planetId, surfaceId, Constants.SURFACE_TYPE_CONCRETE);
 
         SkyXploreGameActions.saveGame(getServerPort(), hostAccessToken);
         SkyXploreGameActions.exit(getServerPort(), hostAccessToken);
 
-        loadGame(hostAccessToken, gameId);
+        //Verify old save
+        loadGame(hostAccessToken, gameId, firstGameSaveId);
+        ConstructionResponse oldTerraformation = SkyXplorePlanetActions.findSurfaceBySurfaceId(SkyXplorePlanetActions.getSurfaces(getServerPort(), hostAccessToken, planetId), surfaceId)
+            .orElseThrow(() -> new RuntimeException("Surface not found."))
+            .getTerraformation();
+        assertThat(oldTerraformation).isNull();
 
+        SkyXploreGameActions.exit(getServerPort(), hostAccessToken);
+
+        //Verify new save
+        UUID newGameSaveId = SkyXploreSavedGameActions.getGameSaves(getServerPort(), hostAccessToken, gameId)
+            .stream()
+            .filter(gameSaveResponse -> !gameSaveResponse.getGameSaveId().equals(firstGameSaveId))
+            .toList()
+            .getFirst()
+            .getGameSaveId();
+
+        loadGame(hostAccessToken, gameId, newGameSaveId);
         ConstructionResponse terraformation = SkyXplorePlanetActions.findSurfaceBySurfaceId(SkyXplorePlanetActions.getSurfaces(getServerPort(), hostAccessToken, planetId), surfaceId)
             .orElseThrow(() -> new RuntimeException("Surface not found."))
             .getTerraformation();
         assertThat(terraformation).isNotNull();
     }
 
-    private void exitWithoutSaving(String hostAccessToken, UUID planetId, UUID surfaceId, UUID gameId) {
-        SkyXploreSurfaceActions.terraform(getServerPort(), hostAccessToken, planetId, surfaceId, Constants.SURFACE_TYPE_CONCRETE);
-
-        SkyXploreGameActions.exit(getServerPort(), hostAccessToken);
-
-        loadGame(hostAccessToken, gameId);
-
-        ConstructionResponse terraformation = SkyXplorePlanetActions.findSurfaceBySurfaceId(SkyXplorePlanetActions.getSurfaces(getServerPort(), hostAccessToken, planetId), surfaceId)
-            .orElseThrow(() -> new RuntimeException("Surface not found."))
-            .getTerraformation();
-        assertThat(terraformation).isNull();
-    }
-
-    private static void loadGame(String hostAccessToken, UUID gameId) {
-        SkyXploreLobbyActions.loadGame(getServerPort(), hostAccessToken, gameId);
+    private static void loadGame(String hostAccessToken, UUID gameId, UUID gameSaveId) {
+        SkyXploreLobbyActions.loadGame(getServerPort(), hostAccessToken, gameId, gameSaveId);
         ApphubWsClient lobbyWsClient = ApphubWsClient.createSkyXploreLobby(getServerPort(), hostAccessToken, "lobby");
         WebSocketEvent readyEvent = WebSocketEvent.builder()
             .eventName(WebSocketEventName.SKYXPLORE_LOBBY_SET_READINESS)

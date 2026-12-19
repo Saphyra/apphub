@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station;
 
-import com.github.saphyra.apphub.lib.common_util.LazyLoadedField;
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.Allegiance;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.EconomyEnum;
@@ -9,15 +8,12 @@ import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.statio
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station.station_economy.StationEconomyDao;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station.station_service.StationService;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station.station_service.StationServiceDao;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station.station_service.StationServiceEnum;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.time.LocalDateTime;
-import java.util.List;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -29,14 +25,12 @@ class StationConverterTest {
     private static final UUID STAR_SYSTEM_ID = UUID.randomUUID();
     private static final UUID BODY_ID = UUID.randomUUID();
     private static final UUID CONTROLLING_FACTION_ID = UUID.randomUUID();
-    private static final LocalDateTime LAST_UPDATE = LocalDateTime.now();
     private static final String STATION_NAME = "station-name";
     private static final Long MARKET_ID = 13421L;
     private static final String ID_STRING = "id";
     private static final String STAR_SYSTEM_ID_STRING = "star-system-id";
     private static final String BODY_ID_STRING = "body-id";
     private static final String CONTROLLING_FACTION_ID_STRING = "controlling-faction-id";
-    private static final String LAST_UPDATE_STRING = "last-update";
 
     @Mock
     private UuidConverter uuidConverter;
@@ -68,8 +62,6 @@ class StationConverterTest {
             .allegiance(Allegiance.ALLIANCE)
             .economy(EconomyEnum.ENGINEER)
             .controllingFactionId(CONTROLLING_FACTION_ID)
-            .economies(LazyLoadedField.loaded(List.of(stationEconomy)))
-            .services(LazyLoadedField.loaded(List.of(StationServiceEnum.CREW_LOUNGE)))
             .build();
 
         given(uuidConverter.convertDomain(ID)).willReturn(ID_STRING);
@@ -109,10 +101,6 @@ class StationConverterTest {
         given(uuidConverter.convertEntity(BODY_ID_STRING)).willReturn(BODY_ID);
         given(uuidConverter.convertEntity(CONTROLLING_FACTION_ID_STRING)).willReturn(CONTROLLING_FACTION_ID);
 
-        given(stationServiceDao.getByStationId(ID)).willReturn(List.of(stationService));
-        given(stationEconomyDao.getByStationId(ID)).willReturn(List.of(stationEconomy));
-        given(stationService.getService()).willReturn(StationServiceEnum.CREW_LOUNGE);
-
         assertThat(underTest.convertEntity(in))
             .returns(ID, Station::getId)
             .returns(STAR_SYSTEM_ID, Station::getStarSystemId)
@@ -122,8 +110,6 @@ class StationConverterTest {
             .returns(MARKET_ID, Station::getMarketId)
             .returns(Allegiance.ALLIANCE, Station::getAllegiance)
             .returns(EconomyEnum.ENGINEER, Station::getEconomy)
-            .returns(CONTROLLING_FACTION_ID, Station::getControllingFactionId)
-            .returns(List.of(StationServiceEnum.CREW_LOUNGE), Station::getServices)
-            .returns(List.of(stationEconomy), Station::getEconomies);
+            .returns(CONTROLLING_FACTION_ID, Station::getControllingFactionId);
     }
 }

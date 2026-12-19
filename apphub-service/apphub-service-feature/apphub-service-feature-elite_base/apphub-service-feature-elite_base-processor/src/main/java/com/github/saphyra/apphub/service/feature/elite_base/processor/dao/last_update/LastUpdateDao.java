@@ -2,6 +2,7 @@ package com.github.saphyra.apphub.service.feature.elite_base.processor.dao.last_
 
 import com.github.saphyra.apphub.lib.common_util.converter.UuidConverter;
 import com.github.saphyra.apphub.lib.common_util.dao.CachedDao;
+import com.github.saphyra.apphub.lib.exception.ReportedException;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.ObjectType;
 import com.google.common.cache.Cache;
 import org.springframework.stereotype.Component;
@@ -31,6 +32,10 @@ public class LastUpdateDao extends CachedDao<LastUpdateEntity, LastUpdate, LastU
     @Override
     protected boolean shouldSave(LastUpdate lastUpdate) {
         Optional<LastUpdate> maybeLastUpdate = findById(extractId(lastUpdate));
+
+        if (maybeLastUpdate.isEmpty() && ObjectType.DEPRECATED_OBJECT_TYPES.contains(lastUpdate.getType())) {
+            throw new ReportedException("Trying to save lastUpdate for deprecated objectType: " + lastUpdate.getType());
+        }
 
         return maybeLastUpdate.isEmpty() || !maybeLastUpdate.get().getLastUpdate().equals(lastUpdate.getLastUpdate());
     }

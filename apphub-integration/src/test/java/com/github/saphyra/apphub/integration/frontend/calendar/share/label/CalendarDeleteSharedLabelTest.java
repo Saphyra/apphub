@@ -1,5 +1,6 @@
 package com.github.saphyra.apphub.integration.frontend.calendar.share.label;
 
+import com.github.saphyra.apphub.integration.action.frontend.calendar.CalendarEventPageActions;
 import com.github.saphyra.apphub.integration.action.frontend.calendar.CalendarFlow;
 import com.github.saphyra.apphub.integration.action.frontend.calendar.CalendarIndexPageActions;
 import com.github.saphyra.apphub.integration.action.frontend.calendar.CalendarLabelsPageActions;
@@ -8,17 +9,23 @@ import com.github.saphyra.apphub.integration.action.frontend.calendar.CreateEven
 import com.github.saphyra.apphub.integration.core.SeleniumTest;
 import com.github.saphyra.apphub.integration.framework.AwaitilityWrapper;
 import com.github.saphyra.apphub.integration.framework.Constants;
+import com.github.saphyra.apphub.integration.framework.ToastMessageUtil;
+import com.github.saphyra.apphub.integration.localization.LocalizedText;
 import com.github.saphyra.apphub.integration.structure.api.calendar.Grant;
+import com.github.saphyra.apphub.integration.structure.api.calendar.RepetitionType;
 import com.github.saphyra.apphub.integration.structure.view.calendar.CalendarLabel;
+import com.github.saphyra.apphub.integration.structure.view.calendar.CalendarOccurrence;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.Test;
 
 import java.util.List;
 
+import static com.github.saphyra.apphub.integration.action.frontend.calendar.CreateEventParameters.DEFAULT_TITLE;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class CalendarDeleteSharedLabelTest extends SeleniumTest {
     private static final String LABEL_1 = "label-1";
+    private static final String EVENT_TITLE = "event-title";
 
     /**
      * Deletes a shared label when owner has DELETE grant.
@@ -93,6 +100,57 @@ public class CalendarDeleteSharedLabelTest extends SeleniumTest {
         AwaitilityWrapper.awaitAssert(() -> assertThat(CalendarLabelsPageActions.getLabels(ownerDriver)).extracting(CalendarLabel::getLabel).containsExactly(LABEL_1));
 
         AwaitilityWrapper.awaitAssert(() -> assertThat(CalendarLabelsPageActions.getLabels(sharedWithDriver)).extracting(CalendarLabel::getLabel).containsExactly(LABEL_1 + Constants.SHARED_SUFFIX));
+    }
+
+    /**
+     * Tests deletion of a shared label when the label is associated with an event of a user the label is shared with.
+     */
+    @Test(groups = {"fe", "calendar"})
+    public void deleteSharedLabelOfEvent() {
+        CalendarFlow.TestContext testContext = CalendarFlow.initContext(getServerPort(), extractDrivers(2));
+        WebDriver ownerDriver = testContext.ownerDriver();
+        WebDriver sharedWithDriver = testContext.sharedWithDriver();
+
+        //Create event with label
+        CalendarFlow.createEvent(ownerDriver, List.of(LABEL_1), null);
+
+        //Share label
+        shareLabel(ownerDriver, testContext.sharedWithUserData().getEmail(), true);
+
+        //Create event with shared label
+        CalendarIndexPageActions.openCreateEventPage(sharedWithDriver);
+        CreateEventParameters parameters = CreateEventParameters.valid(RepetitionType.ONE_TIME)
+            .toBuilder()
+            .existingLabels(List.of(LABEL_1 + Constants.SHARED_SUFFIX))
+            .title(EVENT_TITLE)
+            .build();
+        CalendarEventPageActions.fillForm(sharedWithDriver, parameters);
+        CalendarEventPageActions.create(sharedWithDriver);
+        ToastMessageUtil.verifySuccessToast(sharedWithDriver, LocalizedText.CALENDAR_EVENT_CREATED);
+
+        //Delete shared label
+        CalendarLabelsPageActions.back(ownerDriver);
+        AwaitilityWrapper.getWithWait(() -> CalendarLabelsPageActions.getLabel(ownerDriver, LABEL_1))
+            .orElseThrow()
+            .delete(ownerDriver)
+            .confirmDeletion(ownerDriver);
+
+        //Verify event visibility
+        CalendarLabelsPageActions.back(ownerDriver);
+        CalendarIndexPageActions.setReferenceDate(ownerDriver, parameters.getStartDate());
+        AwaitilityWrapper.awaitAssert(() -> assertThat(CalendarIndexPageActions.getOccurrencesOnDate(ownerDriver, parameters.getStartDate()))
+            .hasSize(1)
+            .first()
+            .extracting(CalendarOccurrence::getTitle)
+            .isEqualTo(DEFAULT_TITLE)
+        );
+
+        CalendarIndexPageActions.setReferenceDate(sharedWithDriver, parameters.getStartDate());
+        AwaitilityWrapper.awaitAssert(() -> assertThat(CalendarIndexPageActions.getOccurrencesOnDate(sharedWithDriver, parameters.getStartDate()))
+            .hasSize(1)
+            .first()
+            .extracting(CalendarOccurrence::getTitle)
+            .isEqualTo(EVENT_TITLE));
     }
 
     private void shareLabel(WebDriver ownerDriver, String sharedWithEmail, boolean removeDeleteGrant) {

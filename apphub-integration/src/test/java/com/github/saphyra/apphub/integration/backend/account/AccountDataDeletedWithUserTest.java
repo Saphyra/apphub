@@ -69,14 +69,17 @@ public class AccountDataDeletedWithUserTest extends BackEndTest {
 
         AccountActions.deleteAccount(getServerPort(), accessToken, userData.getPassword());
 
-        AwaitilityWrapper.awaitAssert(() -> {
-            assertThat(DatabaseUtil.getRowCountByValue(userId, "apphub_user", "settings", "user_id")).isZero();
-            assertThat(RefreshTokenDynamoDbRepository.getRefreshTokenCountOfUser(userId)).isZero();
-            assertThat(UserDynamoDbRepository.profileExists(userId)).isFalse();
-            assertThat(UserDynamoDbRepository.credentialExists(userData.getEmail())).isFalse();
-            assertThat(UserDynamoDbRepository.credentialExists(userData.getUsername())).isFalse();
-            assertThat(UserDynamoDbRepository.getRolesByUserId(userId)).isEmpty();
-            assertThat(UserDynamoDbRepository.markedForDeletionExists(userId)).isFalse();
-        });
+        AwaitilityWrapper.awaitAssert(
+            () -> {
+                assertThat(DatabaseUtil.getRowCountByValue(userId, "apphub_user", "settings", "user_id")).isZero();
+                assertThat(RefreshTokenDynamoDbRepository.getRefreshTokenCountOfUser(userId)).isZero();
+                assertThat(UserDynamoDbRepository.profileExists(userId)).isFalse();
+                assertThat(UserDynamoDbRepository.credentialExists(userData.getEmail())).isFalse();
+                assertThat(UserDynamoDbRepository.credentialExists(userData.getUsername())).isFalse();
+                assertThat(UserDynamoDbRepository.getRolesByUserId(userId)).isEmpty();
+                assertThat(UserDynamoDbRepository.markedForDeletionExists(userId)).isFalse();
+            },
+            60
+        );
     }
 }

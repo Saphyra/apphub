@@ -5,3 +5,10 @@ aws:
     url: http://dynamodb:8000
     stored_file:
       tableName: apphub-minikube-stored_file
+
+ftp:
+  client:
+    enabled: true
+
+storage:
+  type: FTP

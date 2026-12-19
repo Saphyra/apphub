@@ -66,7 +66,7 @@
 
         <!-- Plugin Versions -->
         <versions.maven-compiler-plugin>3.14.1</versions.maven-compiler-plugin>
-        <versions.lombok>1.18.42</versions.lombok>
+        <versions.lombok>1.18.48</versions.lombok>
         <versions.lombok-maven>1.18.20.0</versions.lombok-maven>
         <versions.logback-contrib>0.1.5</versions.logback-contrib>
     </properties>

@@ -58,31 +58,33 @@ class TradingDaoSupportTest {
     void getByMarketId() {
         given(commodityDao.getByMarketId(MARKET_ID)).willAnswer(_ -> List.of(commodity));
 
-        assertThat(underTest.getByMarketId(ObjectType.COMMODITY, MARKET_ID)).containsExactly(commodity);
+        assertThat(underTest.getByMarketId(ObjectType.STATION_COMMODITY, MARKET_ID)).containsExactly(commodity);
     }
 
     @Test
     void getByMarketId_unsupported() {
-        assertThat(catchThrowable(() -> underTest.getByMarketId(ObjectType.EQUIPMENT, MARKET_ID))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.getByMarketId(ObjectType.STATION_EQUIPMENT, MARKET_ID))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.getByMarketId(ObjectType.FC_EQUIPMENT, MARKET_ID))).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void deleteAll() {
-        underTest.deleteAll(ObjectType.COMMODITY, List.of(commodity));
+        underTest.deleteAll(ObjectType.STATION_COMMODITY, List.of(commodity));
 
         then(commodityDao).should().deleteAllTradeables(List.of(commodity));
     }
 
     @Test
     void deleteAll_unsupported() {
-        assertThat(catchThrowable(() -> underTest.deleteAll(ObjectType.EQUIPMENT, List.of()))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.deleteAll(ObjectType.STATION_EQUIPMENT, List.of()))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.deleteAll(ObjectType.FC_EQUIPMENT, List.of()))).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void create_commodity() {
         given(commodityFactory.create(ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, BUY_PRICE, SELL_PRICE, DEMAND, STOCK, STAR_SYSTEM_ID)).willReturn(commodity);
 
-        assertThat(underTest.create(ObjectType.COMMODITY, ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, BUY_PRICE, SELL_PRICE, DEMAND, STOCK, STAR_SYSTEM_ID)).isEqualTo(commodity);
+        assertThat(underTest.create(ObjectType.STATION_COMMODITY, ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, BUY_PRICE, SELL_PRICE, DEMAND, STOCK, STAR_SYSTEM_ID)).isEqualTo(commodity);
     }
 
     @Test
@@ -94,7 +96,9 @@ class TradingDaoSupportTest {
 
     @Test
     void create_unsupported() {
-        assertThat(catchThrowable(() -> underTest.create(ObjectType.EQUIPMENT, ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, BUY_PRICE, SELL_PRICE, DEMAND, STOCK, STAR_SYSTEM_ID)))
+        assertThat(catchThrowable(() -> underTest.create(ObjectType.STATION_EQUIPMENT, ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, BUY_PRICE, SELL_PRICE, DEMAND, STOCK, STAR_SYSTEM_ID)))
+            .isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.create(ObjectType.FC_EQUIPMENT, ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, BUY_PRICE, SELL_PRICE, DEMAND, STOCK, STAR_SYSTEM_ID)))
             .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -102,13 +106,14 @@ class TradingDaoSupportTest {
     void saveAll() {
         List<Tradeable> commodities = List.of(commodity);
 
-        underTest.saveAll(ObjectType.COMMODITY, commodities);
+        underTest.saveAll(ObjectType.STATION_COMMODITY, commodities);
 
         then(commodityDao).should().saveAll(commodities);
     }
 
     @Test
     void saveAll_unsupported() {
-        assertThat(catchThrowable(() -> underTest.saveAll(ObjectType.EQUIPMENT, List.of()))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.saveAll(ObjectType.STATION_EQUIPMENT, List.of()))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.saveAll(ObjectType.FC_EQUIPMENT, List.of()))).isInstanceOf(IllegalArgumentException.class);
     }
 }

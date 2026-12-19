@@ -1,0 +1,33 @@
+package com.github.saphyra.apphub.service.feature.skyxplore.game.service.save.factory;
+
+import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
+import com.github.saphyra.apphub.service.feature.skyxplore.data.saved.alliance.Alliance;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Map;
+import java.util.UUID;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@ExtendWith(MockitoExtension.class)
+public class LobbyAllianceFactoryTest {
+    private static final UUID ALLIANCE_ID = UUID.randomUUID();
+    private static final String ALLIANCE_NAME = "alliance-name";
+
+    @InjectMocks
+    private AllianceFactory underTest;
+
+    @Test
+    public void create() {
+        Map<UUID, String> alliances = CollectionUtils.singleValueMap(ALLIANCE_ID, ALLIANCE_NAME);
+
+        Map<UUID, Alliance> result = underTest.create(alliances);
+
+        assertThat(result).containsKeys(ALLIANCE_ID);
+        assertThat(result.get(ALLIANCE_ID).getAllianceId()).isEqualTo(ALLIANCE_ID);
+        assertThat(result.get(ALLIANCE_ID).getAllianceName()).isEqualTo(ALLIANCE_NAME);
+    }
+}

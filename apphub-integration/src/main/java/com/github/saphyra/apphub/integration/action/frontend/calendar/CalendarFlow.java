@@ -44,8 +44,8 @@ public class CalendarFlow {
         return new TestContext(contexts.get(0).driver(), contexts.get(1).driver(), contexts.get(1).userData());
     }
 
-    public static CreateEventParameters createEvent(WebDriver ownerDriver, List<String> labels, Integer repeatForDays) {
-        CalendarIndexPageActions.openCreateEventPage(ownerDriver);
+    public static CreateEventParameters createEvent(WebDriver driver, List<String> labels, Integer repeatForDays) {
+        CalendarIndexPageActions.openCreateEventPage(driver);
 
         CreateEventParameters.CreateEventParametersBuilder builder = CreateEventParameters.valid(RepetitionType.ONE_TIME)
             .toBuilder();
@@ -57,9 +57,9 @@ public class CalendarFlow {
         }
 
         CreateEventParameters parameters = builder.build();
-        CalendarEventPageActions.fillForm(ownerDriver, parameters);
-        CalendarEventPageActions.create(ownerDriver);
-        ToastMessageUtil.verifySuccessToast(ownerDriver, LocalizedText.CALENDAR_EVENT_CREATED);
+        CalendarEventPageActions.fillForm(driver, parameters);
+        CalendarEventPageActions.create(driver);
+        ToastMessageUtil.verifySuccessToast(driver, LocalizedText.CALENDAR_EVENT_CREATED);
         return parameters;
     }
 

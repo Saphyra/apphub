@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.service.notebook;
 
-import com.github.saphyra.apphub.api.platform.event_gateway.client.EventGatewayApiClient;
 import com.github.saphyra.apphub.lib.config.common.GenericEndpoints;
 import com.github.saphyra.apphub.lib.dynamodb.DynamoDbRepositoryContext;
 import com.github.saphyra.apphub.service.notebook.dao.list_item.CommonListItemDao;
@@ -26,9 +25,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class NotebookApplicationTest {
     @LocalServerPort
     private int serverPort;
-
-    @MockitoBean
-    private EventGatewayApiClient eventGatewayApiClient;
 
     @MockitoBean
     private DynamoDbRepositoryContext dynamoDbRepositoryContext;

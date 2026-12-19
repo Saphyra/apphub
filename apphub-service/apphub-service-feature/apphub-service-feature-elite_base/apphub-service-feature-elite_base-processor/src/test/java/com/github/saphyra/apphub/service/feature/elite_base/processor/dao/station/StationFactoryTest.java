@@ -4,17 +4,12 @@ import com.github.saphyra.apphub.lib.common_util.IdGenerator;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.Allegiance;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.EconomyEnum;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.StationType;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station.station_economy.StationEconomy;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station.station_economy.StationEconomyFactory;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.station.station_service.StationServiceEnum;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.message_processing.structure.Economy;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.List;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -32,22 +27,12 @@ class StationFactoryTest {
     @Mock
     private IdGenerator idGenerator;
 
-    @Mock
-    private StationEconomyFactory stationEconomyFactory;
-
     @InjectMocks
     private StationFactory underTest;
-
-    @Mock
-    private StationEconomy stationEconomy;
-
-    @Mock
-    private Economy economy;
 
     @Test
     void create() {
         given(idGenerator.randomUuid()).willReturn(STATION_ID);
-        given(stationEconomyFactory.create(STATION_ID, economy)).willReturn(stationEconomy);
 
         assertThat(underTest.create(
             STAR_SYSTEM_ID,
@@ -57,8 +42,6 @@ class StationFactoryTest {
             MARKET_ID,
             Allegiance.ALLIANCE,
             EconomyEnum.AGRICULTURE,
-            List.of(StationServiceEnum.CREW_LOUNGE),
-            List.of(economy),
             CONTROLLING_FACTION_ID
         ))
             .returns(STATION_ID, Station::getId)
@@ -69,8 +52,6 @@ class StationFactoryTest {
             .returns(MARKET_ID, Station::getMarketId)
             .returns(Allegiance.ALLIANCE, Station::getAllegiance)
             .returns(EconomyEnum.AGRICULTURE, Station::getEconomy)
-            .returns(List.of(StationServiceEnum.CREW_LOUNGE), Station::getServices)
-            .returns(List.of(stationEconomy), Station::getEconomies)
             .returns(CONTROLLING_FACTION_ID, Station::getControllingFactionId);
     }
 }

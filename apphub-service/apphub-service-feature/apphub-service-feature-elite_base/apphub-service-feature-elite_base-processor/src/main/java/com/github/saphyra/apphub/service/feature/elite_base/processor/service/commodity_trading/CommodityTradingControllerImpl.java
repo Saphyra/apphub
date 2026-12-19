@@ -7,8 +7,8 @@ import com.github.saphyra.apphub.api.platform.monitoring.model.Feature;
 import com.github.saphyra.apphub.lib.common_domain.AccessToken;
 import com.github.saphyra.apphub.lib.monitoring.instrument.MonitoringInstruments;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.common.PerformanceReportingKey;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.ObjectType;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.trading.commodity.avg_price.CommodityAveragePriceDao;
+import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.type.ItemType;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.item.type.ItemTypeDao;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -40,7 +40,7 @@ class CommodityTradingControllerImpl implements CommodityTradingController {
     public Collection<String> getCommodities(AccessToken accessToken) {
         log.info("{} wants to know the trading item names.", accessToken.getUserId());
 
-        return itemTypeDao.getItemNames(ObjectType.TRADING_TYPES);
+        return itemTypeDao.getItemNames(ItemType.TRADING_TYPES);
     }
 
     @Override

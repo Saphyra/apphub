@@ -23,8 +23,10 @@ public class LoadoutDaoSupport {
         this.equipmentFactory = equipmentFactory;
         this.spaceshipFactory = spaceshipFactory;
         this.daos = Map.of(
-            ObjectType.EQUIPMENT, equipmentDao,
-            ObjectType.SPACESHIP, spaceshipDao
+            ObjectType.STATION_EQUIPMENT, equipmentDao,
+            ObjectType.FC_EQUIPMENT, equipmentDao,
+            ObjectType.STATION_SPACESHIP, spaceshipDao,
+            ObjectType.FC_SPACESHIP, spaceshipDao
         );
     }
 
@@ -41,15 +43,14 @@ public class LoadoutDaoSupport {
         return new IllegalArgumentException(type + " is not a Loadout item type.");
     }
 
-    @SuppressWarnings("unchecked")
     private List<Loadout> cast(List<? extends Loadout> list) {
         return (List<Loadout>) list;
     }
 
     public Loadout create(ObjectType type, ItemLocationType locationType, UUID externalReference, Long marketId, String name, UUID starSystemId) {
         return switch (type) {
-            case EQUIPMENT -> equipmentFactory.create(locationType, externalReference, marketId, name, starSystemId);
-            case SPACESHIP -> spaceshipFactory.create(locationType, externalReference, marketId, name, starSystemId);
+            case STATION_EQUIPMENT, FC_EQUIPMENT -> equipmentFactory.create(locationType, externalReference, marketId, name, starSystemId);
+            case STATION_SPACESHIP, FC_SPACESHIP -> spaceshipFactory.create(locationType, externalReference, marketId, name, starSystemId);
             default -> throw createTypeNotSupportedException(type);
         };
     }

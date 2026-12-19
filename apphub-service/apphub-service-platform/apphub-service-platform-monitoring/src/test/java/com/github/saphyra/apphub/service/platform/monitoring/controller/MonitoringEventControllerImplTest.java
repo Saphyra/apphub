@@ -20,7 +20,7 @@ class MonitoringEventControllerImplTest {
     private ExpiredMetricCleanupService expiredMetricCleanupService;
 
     @InjectMocks
-    private MonitoringEventControllerImpl underTest;
+    private MonitoringScheduler underTest;
 
     @Test
     void aggregateSecondMetrics() {

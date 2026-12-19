@@ -93,18 +93,10 @@ spring:
               uri: http://${serviceHosts.modules}
               predicates:
                 - Path=/api/modules/**
-            - id: skyxplore-data
-              uri: http://${serviceHosts.skyxploreData}
+            - id: skyxplore
+              uri: http://${serviceHosts.skyxplore}
               predicates:
-                - Path=/api/skyxplore/data/**
-            - id: skyxplore-lobby
-              uri: http://${serviceHosts.skyxploreLobby}
-              predicates:
-                - Path=/api/skyxplore/lobby/**
-            - id: skyxplore-game
-              uri: http://${serviceHosts.skyxploreGame}
-              predicates:
-                - Path=/api/skyxplore/game/**
+                - Path=/api/skyxplore/**
             - id: training
               uri: http://${serviceHosts.training}
               predicates:
@@ -139,18 +131,10 @@ spring:
               uri: ws://${serviceHosts.adminPanel}
               predicates:
                 - Path=/api/ws/admin-panel/**
-            - id: web-socket-skyxplore-lobby
-              uri: ws://${serviceHosts.skyxploreLobby}
+            - id: web-socket-skyxplore
+              uri: ws://${serviceHosts.skyxplore}
               predicates:
-                - Path=/api/ws/skyxplore-lobby/**
-            - id: web-socket-skyxplore-data
-              uri: ws://${serviceHosts.skyxploreData}
-              predicates:
-                - Path=/api/ws/skyxplore-data/**
-            - id: web-socket-skyxplore-game
-              uri: ws://${serviceHosts.skyxploreGame}
-              predicates:
-                - Path=/api/ws/skyxplore-game/**
+                - Path=/api/ws/skyxplore/**
 
 stripPrefix:
   web: 10

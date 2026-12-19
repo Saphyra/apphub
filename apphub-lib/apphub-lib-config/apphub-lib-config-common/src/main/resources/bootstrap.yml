@@ -27,9 +27,6 @@ spring:
   threads:
     virtual:
       enabled: true
-liquibase:
-  changelog:
-    location: classpath:database/changelog-master.xml
 
 postgreSqlHost: ${PSQL_HOST}
 
@@ -44,21 +41,6 @@ hystryx:
       isolation:
         thread:
           timeoutInMilliseconds: 10000
-feign:
-  client:
-    config:
-      default:
-        connectTimeout: 5000
-        readTimeout: 30000
-
-event:
-  processor:
-    heartbeat:
-      interval: 60000
-    registration:
-      failure:
-        delay:
-          milliseconds: 5000
 
 aws:
   dynamoDb:
@@ -80,12 +62,9 @@ baseUrls: # Base urls used for RestClients
   adminPanel: http://${serviceHosts.adminPanel}
   user: http://${serviceHosts.user}
   authorization: http://${serviceHosts.authorization}
-  eventGateway: http://${serviceHosts.eventGateway}
   mainGateway: http://${serviceHosts.mainGateway}
   storage: http://${serviceHosts.storage}
-  skyxploreData: http://${serviceHosts.skyxploreData}
-  skyxploreGame: http://${serviceHosts.skyxploreGame}
-  skyxploreLobby: http://${serviceHosts.skyxploreLobby}
+  skyxplore: http://${serviceHosts.skyxplore}
 
 endpoint:
   whitelisting:
@@ -114,6 +93,16 @@ endpoint:
       authorization:
         pattern: /api/authorization/**
         method: POST
+
+interval:
+  monitoring:
+    reportMemoryStatus: "* * * * * ?" #Every second
+    reportInMemoryDaoStatus: "* * * * * ?" #Every second
+    sendCollectedMetrics: "*/5 * * * * ?" #Every 5 seconds
+  webSocket:
+    pingRequest: 1000
+    connectionCleanup: 3000
+
 logging:
   level:
     root: info

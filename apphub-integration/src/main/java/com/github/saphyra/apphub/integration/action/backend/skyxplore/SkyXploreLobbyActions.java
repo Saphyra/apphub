@@ -13,6 +13,7 @@ import io.restassured.response.Response;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -99,13 +100,13 @@ public class SkyXploreLobbyActions {
             .get(UrlFactory.create(serverPort, SkyXploreLobbyEndpoints.SKYXPLORE_LOBBY_GET_SETTINGS));
     }
 
-    public static Response getLoadGameResponse(int serverPort, String accessToken, UUID gameId) {
+    public static Response getLoadGameResponse(int serverPort, String accessToken, UUID gameId, UUID gameSaveId) {
         return RequestFactory.createAuthorizedRequest(accessToken)
-            .post(UrlFactory.create(serverPort, SkyXploreLobbyEndpoints.SKYXPLORE_LOBBY_LOAD_GAME, "gameId", gameId));
+            .post(UrlFactory.create(serverPort, SkyXploreLobbyEndpoints.SKYXPLORE_LOBBY_LOAD_GAME, Map.of("gameId", gameId, "gameSaveId", gameSaveId)));
     }
 
-    public static void loadGame(int serverPort, String accessToken, UUID gameId) {
-        Response response = getLoadGameResponse(serverPort, accessToken, gameId);
+    public static void loadGame(int serverPort, String accessToken, UUID gameId, UUID gameSaveId) {
+        Response response = getLoadGameResponse(serverPort, accessToken, gameId, gameSaveId);
 
         assertThat(response.getStatusCode()).isEqualTo(200);
     }

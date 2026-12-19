@@ -12,9 +12,7 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>apphub-api-feature-skyxplore-data</module>
         <module>apphub-api-feature-skyxplore-model</module>
-        <module>apphub-api-feature-skyxplore-lobby</module>
-        <module>apphub-api-feature-skyxplore-game</module>
+        <module>apphub-api-feature-skyxplore-server</module>
     </modules>
 </project>

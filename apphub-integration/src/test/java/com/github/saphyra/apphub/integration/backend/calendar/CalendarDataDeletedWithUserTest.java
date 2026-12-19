@@ -75,13 +75,16 @@ public class CalendarDataDeletedWithUserTest extends BackEndTest {
 
         AccountActions.deleteAccount(getServerPort(), ownerToken, ownerData.getPassword());
 
-        AwaitilityWrapper.awaitAssert(() -> {
-            assertThat(CalendarDynamoDbRepository.calendarRecordExists(ownerId)).isFalse();
-            assertThat(CalendarDynamoDbRepository.occurrenceExists(eventId)).isFalse();
-            assertThat(CalendarDynamoDbRepository.almRecordExists(sharedWithId, SharedObjectType.LABEL, label.getLabelId())).isFalse();
-            assertThat(CalendarDynamoDbRepository.almRecordExists(sharedWithId, SharedObjectType.EVENT, eventId)).isFalse();
-            assertThat(CalendarDynamoDbRepository.almRecordExists(sharedWithId, SharedObjectType.OCCURRENCE, occurrenceId)).isFalse();
-        });
+        AwaitilityWrapper.awaitAssert(
+            () -> {
+                assertThat(CalendarDynamoDbRepository.calendarRecordExists(ownerId)).isFalse();
+                assertThat(CalendarDynamoDbRepository.occurrenceExists(eventId)).isFalse();
+                assertThat(CalendarDynamoDbRepository.almRecordExists(sharedWithId, SharedObjectType.LABEL, label.getLabelId())).isFalse();
+                assertThat(CalendarDynamoDbRepository.almRecordExists(sharedWithId, SharedObjectType.EVENT, eventId)).isFalse();
+                assertThat(CalendarDynamoDbRepository.almRecordExists(sharedWithId, SharedObjectType.OCCURRENCE, occurrenceId)).isFalse();
+            },
+            60
+        );
     }
 
     private void shareObject(String ownerToken, UUID sharedWithId, UUID ownerId, UUID objectId, UUID parent, SharedObjectType type) {

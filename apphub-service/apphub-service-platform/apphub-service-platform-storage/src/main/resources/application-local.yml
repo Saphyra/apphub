@@ -6,9 +6,10 @@ FTP_CLIENT_USERNAME: ftp_dev
 ftp:
   client:
     server: localhost
+    enabled: true
 
 storage:
-  type: S3
+  type: FTP
 
 aws:
   dynamoDb:
