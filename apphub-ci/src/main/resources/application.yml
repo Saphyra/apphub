@@ -93,6 +93,8 @@ services:
     moduleName: apphub-service-feature-skyxplore
     group: 1
     optional: true
+    properties:
+      - PSQL_HOST
 
   #Feature
   - name: training

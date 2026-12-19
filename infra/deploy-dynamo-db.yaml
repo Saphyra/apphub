@@ -15,6 +15,7 @@ spec:
       containers:
         - name: dynamodb
           image: amazon/dynamodb-local:latest
+          imagePullPolicy: IfNotPresent
           args:
             - "-jar"
             - "DynamoDBLocal.jar"

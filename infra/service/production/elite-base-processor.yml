@@ -52,9 +52,9 @@ spec:
             failureThreshold: 1
           resources:
             requests:
-              memory: 2048Mi
+              memory: 3000Mi
             limits:
-              memory: 2048Mi
+              memory: 3000Mi
 ---
 apiVersion: v1
 kind: Service

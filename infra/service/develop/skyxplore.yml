@@ -1,27 +1,32 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: skyxplore-game
+  name: skyxplore
   labels:
-    app: skyxplore-game
+    app: skyxplore
     type: spring-app
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
-      name: skyxplore-game
+      name: skyxplore
   template:
     metadata:
       labels:
         serviceType: spring-app
-        name: skyxplore-game
+        name: skyxplore
     spec:
       containers:
-      - name: skyxplore-game
-        image: saphyra/apphub-service-feature-skyxplore-game:latest
+      - name: skyxplore
+        image: saphyra/apphub-service-feature-skyxplore:latest
         env:
           - name: SPRING_ACTIVE_PROFILE
-            value: server,preprod
+            value: server,develop
+          - name: PSQL_HOST
+            valueFrom:
+              secretKeyRef:
+                name: psql-host
+                key: PSQL_HOST
         ports:
         - containerPort: 8080
         imagePullPolicy: Never
@@ -45,19 +50,19 @@ spec:
           failureThreshold: 1
         resources:
           requests:
-            memory: 500Mi
+            memory: 750Mi
           limits:
-            memory: 500Mi
+            memory: 750Mi
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: skyxplore-game
+  name: skyxplore
   labels:
-    app: skyxplore-game
+    app: skyxplore
 spec:
   type: ClusterIP
   ports:
   - port: 8080
   selector:
-    name: skyxplore-game
+    name: skyxplore
