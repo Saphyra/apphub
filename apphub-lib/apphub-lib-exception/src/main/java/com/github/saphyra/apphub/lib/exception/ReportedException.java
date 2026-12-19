@@ -7,19 +7,19 @@ import java.util.Map;
 
 //Exception to be used for serious errors, and should be reported to the database
 public class ReportedException extends RestException {
-    ReportedException(String message) {
+    public ReportedException(String message) {
         super(message);
     }
 
-    ReportedException(HttpStatus status, ErrorCode errorCode, String message) {
+    public ReportedException(HttpStatus status, ErrorCode errorCode, String message) {
         super(status, errorCode, message);
     }
 
-    ReportedException(HttpStatus status, ErrorCode errorCode, Map<String, String> params, String message) {
+    public ReportedException(HttpStatus status, ErrorCode errorCode, Map<String, String> params, String message) {
         super(status, errorCode, params, message);
     }
 
-    ReportedException(HttpStatus status, String message) {
+    public ReportedException(HttpStatus status, String message) {
         super(status, message);
     }
 

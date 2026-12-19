@@ -1,6 +1,5 @@
 package com.github.saphyra.apphub.service.feature.elite_base.processor.message_processing.saver;
 
-import com.github.saphyra.apphub.lib.common_util.LazyLoadedField;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.Allegiance;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.EconomyEnum;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.FactionStateEnum;
@@ -81,11 +80,10 @@ public class StationSaver {
 
         Optional<Station> maybeExistingStation = stationDao.findByMarketId(marketId);
         Station station;
-        List<StationEconomy> parsedEconomies;
         if (maybeExistingStation.isPresent()) {
             station = maybeExistingStation.get();
             UUID stationId = station.getId();
-            parsedEconomies = Optional.ofNullable(economies)
+            List<StationEconomy> parsedEconomies = Optional.ofNullable(economies)
                 .map(es -> Arrays.stream(es).map(e -> stationEconomyFactory.create(stationId, e)).toList())
                 .orElse(null);
 
@@ -103,13 +101,16 @@ public class StationSaver {
                 marketId,
                 allegiance,
                 economy,
-                parsedServices,
-                Optional.ofNullable(economies).map(Arrays::asList).orElse(null),
                 controllingFactionId
             );
             log.info("New {} is discovered: {}", station.getClass().getSimpleName(), station);
             stationDao.save(station);
-            syncStationData(station);
+
+            List<StationEconomy> parsedEconomies = Optional.ofNullable(economies)
+                .map(es -> Arrays.stream(es).map(e -> stationEconomyFactory.create(station.getId(), e)).toList())
+                .orElse(null);
+
+            syncStationData(station.getId(), parsedServices, parsedEconomies);
 
             saveLastUpdate(timestamp, station);
 
@@ -144,20 +145,18 @@ public class StationSaver {
                 new UpdateHelper(bodyId, station::getBodyId, () -> station.setBodyId(bodyId)),
                 new UpdateHelper(allegiance, station::getAllegiance, () -> station.setAllegiance(allegiance)),
                 new UpdateHelper(economy, station::getEconomy, () -> station.setEconomy(economy)),
-                new UpdateHelper(stationServices, station::getServices, () -> station.setServices(LazyLoadedField.loaded(stationServices))),
-                new UpdateHelper(economies, station::getEconomies, () -> station.setEconomies(LazyLoadedField.loaded(economies))),
                 new UpdateHelper(stationType, station::getType, () -> station.setType(stationType)),
                 new UpdateHelper(controllingFactionId, station::getControllingFactionId, () -> station.setControllingFactionId(controllingFactionId))
             )
             .forEach(UpdateHelper::modify);
 
         stationDao.save(station);
-        syncStationData(station);
+        syncStationData(station.getId(), stationServices, economies);
     }
 
-    private void syncStationData(Station station) {
-        stationServiceSyncService.sync(station.getId(), station.getServices());
-        stationEconomySyncService.sync(station.getId(), station.getEconomies());
+    private void syncStationData(UUID stationId, List<StationServiceEnum> stationServices, List<StationEconomy> economies) {
+        stationServiceSyncService.sync(stationId, stationServices);
+        stationEconomySyncService.sync(stationId, economies);
     }
 
     private void saveLastUpdate(LocalDateTime timestamp, Station station) {

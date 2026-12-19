@@ -28,7 +28,9 @@ public class DatabaseConstants {
     public static final String TABLE_BODY_RING = "body_ring";
     public static final String TABLE_BODY_RING_V2 = "body_ring_v2";
     public static final String TABLE_FLEET_CARRIER_V2 = "fleet_carrier_v2";
+    @Deprecated
     public static final String TABLE_LAST_UPDATE_V2 = "last_update_v2";
+    public static final String TABLE_LAST_UPDATE_V3 = "last_update_v3";
     public static final String TABLE_MINOR_FACTION = "minor_faction";
     public static final String TABLE_MINOR_FACTION_STATE_V2 = "minor_faction_state_v2";
     public static final String TABLE_STAR_SYSTEM_MINOR_FACTION_MAPPING_V2 = "star_system_minor_faction_mapping_v2";

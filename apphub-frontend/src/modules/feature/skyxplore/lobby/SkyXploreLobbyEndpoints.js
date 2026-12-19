@@ -20,5 +20,6 @@ export const SKYXPLORE_LOBBY_REMOVE_AI = new Endpoint(RequestMethod.DELETE, "/ap
 export const SKYXPLORE_LOBBY_GET_SETTINGS = new Endpoint(RequestMethod.GET, "/api/skyxplore/lobby/settings");
 export const SKYXPLORE_LOBBY_EDIT_SETTINGS = new Endpoint(RequestMethod.POST, "/api/skyxplore/lobby/settings");
 export const SKYXPLORE_LOBBY_START_GAME = new Endpoint(RequestMethod.POST, "/api/skyxplore/lobby/start");
-export const SKYXPLORE_LOBBY_LOAD_GAME = new Endpoint(RequestMethod.POST, "/api/skyxplore/lobby/load-game/{gameId}");
+export const SKYXPLORE_LOBBY_LOAD_GAME = new Endpoint(RequestMethod.POST, "/api/skyxplore/lobby/load-game/{gameId}/{gameSaveId}");
 export const SKYXPLORE_DELETE_GAME = new Endpoint(RequestMethod.DELETE, "/api/skyxplore/data/saved-game/{gameId}");
+export const SKYXPLORE_DELETE_GAME_SAVE = new Endpoint(RequestMethod.DELETE, "/api/skyxplore/data/saved-game/{gameId}/{gameSaveId}");

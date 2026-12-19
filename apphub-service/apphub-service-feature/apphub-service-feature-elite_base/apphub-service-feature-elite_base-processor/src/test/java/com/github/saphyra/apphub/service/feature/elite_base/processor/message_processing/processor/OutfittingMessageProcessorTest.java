@@ -120,6 +120,6 @@ class OutfittingMessageProcessorTest {
 
         underTest.processMessage(edMessage);
 
-        then(loadoutSaver).should().save(TIMESTAMP, ObjectType.EQUIPMENT, ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, List.of(MODULE), STAR_SYSTEM_ID);
+        then(loadoutSaver).should().save(TIMESTAMP, ObjectType.STATION_EQUIPMENT, ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, List.of(MODULE), STAR_SYSTEM_ID);
     }
 }

@@ -94,7 +94,7 @@ public class SelectQuery extends AbstractQuery<SelectQuery> {
         return this;
     }
 
-    public SelectQuery innerJoin(Table table, Equation... equations) {
+    public SelectQuery innerJoin(Table table, Condition... equations) {
         joins.add(new Join(JoinType.INNER, table, Arrays.asList(equations)));
 
         return this;

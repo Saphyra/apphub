@@ -23,7 +23,8 @@ public class TradingDaoSupport {
         this.commodityFactory = commodityFactory;
         this.fcMaterialFactory = fcMaterialFactory;
         this.daos = Map.of(
-            ObjectType.COMMODITY, commodityDao,
+            ObjectType.STATION_COMMODITY, commodityDao,
+            ObjectType.FC_COMMODITY, commodityDao,
             ObjectType.FC_MATERIAL, fcMaterialDao
         );
     }
@@ -41,7 +42,6 @@ public class TradingDaoSupport {
         return new IllegalArgumentException(type + " is not a Tradeable item type.");
     }
 
-    @SuppressWarnings("unchecked")
     private List<Tradeable> cast(List<? extends Tradeable> list) {
         return (List<Tradeable>) list;
     }
@@ -52,7 +52,7 @@ public class TradingDaoSupport {
 
     public Tradeable create(ObjectType type, ItemLocationType locationType, UUID externalReference, Long marketId, String name, Integer buyPrice, Integer sellPrice, Integer demand, Integer stock, UUID starSystemId) {
         return switch (type) {
-            case COMMODITY -> commodityFactory.create(locationType, externalReference, marketId, name, buyPrice, sellPrice, demand, stock, starSystemId);
+            case STATION_COMMODITY, FC_COMMODITY -> commodityFactory.create(locationType, externalReference, marketId, name, buyPrice, sellPrice, demand, stock, starSystemId);
             case FC_MATERIAL -> fcMaterialFactory.create(locationType, externalReference, marketId, name, buyPrice, sellPrice, demand, stock, starSystemId);
             default -> throw createTypeNotSupportedException(type);
         };

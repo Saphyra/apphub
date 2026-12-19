@@ -14,6 +14,7 @@ import com.github.saphyra.apphub.integration.framework.endpoints.skyxplore.SkyXp
 import com.github.saphyra.apphub.integration.localization.LocalizedText;
 import com.github.saphyra.apphub.integration.structure.api.user.RegistrationParameters;
 import com.github.saphyra.apphub.integration.structure.view.skyxplore.LobbyPlayer;
+import com.github.saphyra.apphub.integration.structure.view.skyxplore.SavedGame;
 import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.Test;
@@ -35,6 +36,8 @@ public class GameCrudTest extends SeleniumTest {
      *   <li>Start game successfully after all members are ready.</li>
      *   <li>Recreate lobby from existing game and accept invitation.</li>
      *   <li>Verify errors for missing players, incomplete readiness, and unavailable friends.</li>
+     *   <li>Delete GameSave</li>
+     *   <li>Delete Game</li>
      * </ul>
      */
     @Test(groups = {"fe", "skyxplore"})
@@ -65,6 +68,29 @@ public class GameCrudTest extends SeleniumTest {
         checkIfNotMemberFriendIsNotAvailableToInvite(driver1);
         checkIfMemberFriendIsAvailableToInvite(driver1, driver2);
         startGame_notAllMembersPresent(driver1);
+        deleteGameSave(driver1);
+        deleteGame(driver1);
+    }
+
+    private void deleteGame(WebDriver driver) {
+        AwaitilityWrapper.getListWithWait(() -> SkyXploreMainMenuActions.getSavedGames(driver), savedGames -> !savedGames.isEmpty())
+            .getFirst()
+            .delete(driver);
+
+        AwaitilityWrapper.awaitAssert(() -> assertThat(SkyXploreMainMenuActions.getSavedGames(driver)).isEmpty());
+    }
+
+    private void deleteGameSave(WebDriver driver) {
+        SkyXploreGameActions.exit(driver);
+        SkyXploreMainMenuActions.openSavedGames(driver);
+
+        SavedGame savedGame = AwaitilityWrapper.getListWithWait(() -> SkyXploreMainMenuActions.getSavedGames(driver), savedGames -> !savedGames.isEmpty())
+            .getFirst();
+        AwaitilityWrapper.getListWithWait(savedGame::getSaves, savedGames -> !savedGames.isEmpty())
+            .getFirst()
+            .delete();
+
+        AwaitilityWrapper.awaitAssert(() -> assertThat(savedGame.getSaves()).isEmpty());
     }
 
     private static void createLobby_gameNameTooShort(WebDriver driver1) {
@@ -122,7 +148,9 @@ public class GameCrudTest extends SeleniumTest {
         SkyXploreGameActions.exit(driver2);
 
         SkyXploreMainMenuActions.openSavedGames(driver1);
-        AwaitilityWrapper.getListWithWait(() -> SkyXploreMainMenuActions.getSavedGames(driver1), savedGames -> !savedGames.isEmpty())
+        SavedGame savedGame = AwaitilityWrapper.getListWithWait(() -> SkyXploreMainMenuActions.getSavedGames(driver1), savedGames -> !savedGames.isEmpty())
+            .getFirst();
+        AwaitilityWrapper.getListWithWait(savedGame::getSaves, savedGames -> !savedGames.isEmpty())
             .getFirst()
             .load(driver1);
 

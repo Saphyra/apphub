@@ -6,6 +6,10 @@ liquibase:
   schema: monitoring
 
 monitoring:
+  interval:
+    aggregateSecondMetrics: 0 * * * * ? #Every minute
+    aggregateMinuteMetrics: 0 0 * * * ? #Every hour
+    deleteExpiredMetrics: 0 0 0 * * ? #Every day at midnight
   aggregation:
     #Reported metrics are aggregated to second precision
     SECOND:

@@ -54,38 +54,40 @@ class LoadoutDaoSupportTest {
     void getByMarketId() {
         given(equipmentDao.getByMarketId(MARKET_ID)).willAnswer(_ -> List.of(equipment));
 
-        assertThat(underTest.getByMarketId(ObjectType.EQUIPMENT, MARKET_ID)).containsExactly(equipment);
+        assertThat(underTest.getByMarketId(ObjectType.STATION_EQUIPMENT, MARKET_ID)).containsExactly(equipment);
     }
 
     @Test
     void getByMarketId_unsupportedType() {
-        assertThat(catchThrowable(() -> underTest.getByMarketId(ObjectType.COMMODITY, MARKET_ID))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.getByMarketId(ObjectType.STATION_COMMODITY, MARKET_ID))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.getByMarketId(ObjectType.FC_COMMODITY, MARKET_ID))).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void create_equipment() {
         given(equipmentFactory.create(ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, STAR_SYSTEM_ID)).willReturn(equipment);
 
-        assertThat(underTest.create(ObjectType.EQUIPMENT, ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, STAR_SYSTEM_ID)).isEqualTo(equipment);
+        assertThat(underTest.create(ObjectType.STATION_EQUIPMENT, ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, STAR_SYSTEM_ID)).isEqualTo(equipment);
     }
 
     @Test
     void create_spaceship() {
         given(spaceshipFactory.create(ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, STAR_SYSTEM_ID)).willReturn(spaceship);
 
-        assertThat(underTest.create(ObjectType.SPACESHIP, ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, STAR_SYSTEM_ID)).isEqualTo(spaceship);
+        assertThat(underTest.create(ObjectType.STATION_SPACESHIP, ItemLocationType.STATION, EXTERNAL_REFERENCE, MARKET_ID, NAME, STAR_SYSTEM_ID)).isEqualTo(spaceship);
     }
 
     @Test
     void create_unsupported() {
-        assertThat(catchThrowable(() -> underTest.create(ObjectType.COMMODITY, null, null, null, null, STAR_SYSTEM_ID))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.create(ObjectType.STATION_COMMODITY, null, null, null, null, STAR_SYSTEM_ID))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.create(ObjectType.FC_COMMODITY, null, null, null, null, STAR_SYSTEM_ID))).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void deleteAll() {
         List<Loadout> loadouts = List.of(equipment);
 
-        underTest.deleteAll(ObjectType.EQUIPMENT, loadouts);
+        underTest.deleteAll(ObjectType.STATION_EQUIPMENT, loadouts);
 
         then(equipmentDao).should().deleteAllLoadout(loadouts);
     }
@@ -94,14 +96,15 @@ class LoadoutDaoSupportTest {
     void deleteAll_unsupported() {
         List<Loadout> loadouts = List.of(equipment);
 
-        assertThat(catchThrowable(() -> underTest.deleteAll(ObjectType.COMMODITY, loadouts))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.deleteAll(ObjectType.STATION_COMMODITY, loadouts))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.deleteAll(ObjectType.FC_COMMODITY, loadouts))).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void saveAll() {
         List<Loadout> loadouts = List.of(spaceship);
 
-        underTest.saveAll(ObjectType.SPACESHIP, loadouts);
+        underTest.saveAll(ObjectType.STATION_SPACESHIP, loadouts);
 
         then(spaceshipDao).should().saveAllLoadout(loadouts);
     }
@@ -110,6 +113,7 @@ class LoadoutDaoSupportTest {
     void saveAll_unsupported() {
         List<Loadout> loadouts = List.of(spaceship);
 
-        assertThat(catchThrowable(() -> underTest.saveAll(ObjectType.COMMODITY, loadouts))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.saveAll(ObjectType.STATION_COMMODITY, loadouts))).isInstanceOf(IllegalArgumentException.class);
+        assertThat(catchThrowable(() -> underTest.saveAll(ObjectType.FC_COMMODITY, loadouts))).isInstanceOf(IllegalArgumentException.class);
     }
 }

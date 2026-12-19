@@ -59,7 +59,7 @@ public class SkyXploreLobbyRoleProtectionTest extends BackEndTest {
         CommonUtils.verifyMissingRole(() -> SkyXploreLobbyActions.getLobbyPlayersResponse(getServerPort(), accessToken));
         CommonUtils.verifyMissingRole(() -> SkyXploreLobbyActions.getStartGameResponse(getServerPort(), accessToken));
         CommonUtils.verifyMissingRole(() -> SkyXploreLobbyActions.getActiveFriendsResponse(getServerPort(), accessToken));
-        CommonUtils.verifyMissingRole(() -> SkyXploreLobbyActions.getLoadGameResponse(getServerPort(), accessToken, UUID.randomUUID()));
+        CommonUtils.verifyMissingRole(() -> SkyXploreLobbyActions.getLoadGameResponse(getServerPort(), accessToken, UUID.randomUUID(), UUID.randomUUID()));
 
         //Settings
         CommonUtils.verifyMissingRole(() -> SkyXploreLobbyActions.getEditSettingsResponse(getServerPort(), accessToken, new SkyXploreGameSettings()));

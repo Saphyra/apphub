@@ -52,14 +52,12 @@
         <module>apphub-lib-common_util</module>
         <module>apphub-lib-config</module>
         <module>apphub-lib-common_domain</module>
-        <module>apphub-lib-event</module>
         <module>apphub-lib-data</module>
         <module>apphub-lib-error_handler</module>
         <module>apphub-lib-security</module>
         <module>apphub-lib-exception</module>
         <module>apphub-lib-encryption</module>
         <module>apphub-lib-geometry</module>
-        <module>apphub-lib-skyxplore</module>
         <module>apphub-lib-error_report</module>
         <module>apphub-lib-concurrency</module>
         <module>apphub-lib-monitoring</module>

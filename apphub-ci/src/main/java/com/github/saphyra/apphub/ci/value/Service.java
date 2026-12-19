@@ -24,4 +24,6 @@ public class Service {
     private Integer healthCheckPort;
     @Builder.Default
     private List<PropertyName> properties = new ArrayList<>();
+    @Builder.Default
+    private Integer localMaxHeapSizeMb = 512;
 }

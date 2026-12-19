@@ -28,13 +28,6 @@ liquibase:
 
 services:
   #Crucial platform
-  - name: event-gateway
-    port: 8081
-    location: "./apphub-service/apphub-service-platform/apphub-service-platform-event_gateway/target/application.jar"
-    moduleName: apphub-service-platform-event_gateway
-    group: 0
-    properties:
-      - PSQL_HOST
   - name: admin-panel
     port: 8089
     location: "./apphub-service/apphub-service-etc/apphub-service-etc-admin_panel/target/application.jar"
@@ -59,11 +52,6 @@ services:
     properties:
       - AUTHORIZATION_CERTIFICATE
       - DYNAMO_DB_CONFIGURATION
-  - name: scheduler
-    port: 8082
-    location: "./apphub-service/apphub-service-platform/apphub-service-platform-scheduler/target/application.jar"
-    moduleName: apphub-service-platform-scheduler
-    group: 2
   - name: user
     port: 8085
     location: "./apphub-service/apphub-service-etc/apphub-service-etc-user/target/application.jar"
@@ -99,26 +87,10 @@ services:
     optional: true
     properties:
       - PSQL_HOST
-
-  #SkyXplore
-  - name: skyxplore-data
-    port: 8091
-    location: "./apphub-service/apphub-service-feature/apphub-service-feature-skyxplore/apphub-service-feature-skyxplore-data/target/application.jar"
-    moduleName: apphub-service-feature-skyxplore-data
-    group: 1
-    optional: true
-    properties:
-      - PSQL_HOST
-  - name: skyxplore-game
+  - name: skyxplore
     port: 8095
-    location: "./apphub-service/apphub-service-feature/apphub-service-feature-skyxplore/apphub-service-feature-skyxplore-game/target/application.jar"
-    moduleName: apphub-service-feature-skyxplore-game
-    group: 1
-    optional: true
-  - name: skyxplore-lobby
-    port: 8093
-    location: "./apphub-service/apphub-service-feature/apphub-service-feature-skyxplore/apphub-service-feature-skyxplore-lobby/target/application.jar"
-    moduleName: apphub-service-feature-skyxplore-lobby
+    location: "./apphub-service/apphub-service-feature/apphub-service-feature-skyxplore/target/application.jar"
+    moduleName: apphub-service-feature-skyxplore
     group: 1
     optional: true
 

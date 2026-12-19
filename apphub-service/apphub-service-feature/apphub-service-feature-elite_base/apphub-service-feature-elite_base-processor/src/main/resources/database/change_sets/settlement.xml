@@ -26,4 +26,12 @@
             <column name="settlement_name"/>
         </createIndex>
     </changeSet>
+
+    <changeSet id="drop-table-settlement" author="Saphyra">
+        <preConditions>
+            <tableExists tableName="settlement" schemaName="elite_base"/>
+        </preConditions>
+
+        <dropTable schemaName="elite_base" tableName="settlement"/>
+    </changeSet>
 </databaseChangeLog>

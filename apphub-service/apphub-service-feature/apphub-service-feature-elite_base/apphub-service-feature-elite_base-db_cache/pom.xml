@@ -8,7 +8,7 @@
     </parent>
 
     <artifactId>apphub-service-feature-elite_base-db_cache</artifactId>
-    <name>apphub-service-feature-elite_base-db_writer</name>
+    <name>apphub-service-feature-elite_base-db_cache</name>
 
     <dependencies>
         <dependency>
@@ -20,12 +20,6 @@
         <dependency>
             <groupId>com.github.saphyra</groupId>
             <artifactId>apphub-lib-error_handler</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>com.github.saphyra</groupId>
-            <artifactId>apphub-api-feature-elite_base-db_cache</artifactId>
             <version>${project.version}</version>
         </dependency>
 

@@ -161,14 +161,11 @@ class StationSaverTest {
             MARKET_ID,
             Allegiance.ALLIANCE,
             EconomyEnum.AGRICULTURE,
-            List.of(StationServiceEnum.BARTENDER),
-            List.of(economy),
             CONTROLLING_FACTION_ID
         ))
             .willReturn(station);
         given(station.getId()).willReturn(STATION_ID);
-        given(station.getServices()).willReturn(List.of(StationServiceEnum.BARTENDER));
-        given(station.getEconomies()).willReturn(List.of(stationEconomy));
+        given(stationEconomyFactory.create(STATION_ID, economy)).willReturn(stationEconomy);
 
         assertThat(underTest.save(
             LAST_UPDATE,
@@ -188,8 +185,6 @@ class StationSaverTest {
         then(station).should(times(0)).setBodyId(any());
         then(station).should(times(0)).setAllegiance(any());
         then(station).should(times(0)).setEconomy(any());
-        then(station).should(times(0)).setServices(any());
-        then(station).should(times(0)).setEconomies(any());
         then(station).should(times(0)).setType(any());
         then(station).should(times(0)).setControllingFactionId(any());
         InOrder inOrder = inOrder(stationDao, stationServiceSyncService, stationEconomySyncService);
@@ -210,8 +205,6 @@ class StationSaverTest {
         given(lastUpdateDao.findByIdOrDefault(STATION_ID, ObjectType.STATION)).willReturn(lastUpdate);
         given(lastUpdate.getLastUpdate()).willReturn(LAST_UPDATE.minusSeconds(1));
         given(station.getId()).willReturn(STATION_ID);
-        given(station.getServices()).willReturn(List.of(StationServiceEnum.BARTENDER));
-        given(station.getEconomies()).willReturn(List.of(stationEconomy));
         given(lastUpdateFactory.create(STATION_ID, ObjectType.STATION, LAST_UPDATE)).willReturn(lastUpdate);
 
         assertThat(underTest.save(
@@ -232,8 +225,6 @@ class StationSaverTest {
         then(station).should().setBodyId(BODY_ID);
         then(station).should().setAllegiance(Allegiance.ALLIANCE);
         then(station).should().setEconomy(EconomyEnum.AGRICULTURE);
-        then(station).should(times(0)).setServices(any());
-        then(station).should(times(0)).setEconomies(any());
         then(station).should().setType(StationType.SURFACE_STATION);
         then(station).should().setControllingFactionId(CONTROLLING_FACTION_ID);
         InOrder inOrder = inOrder(stationDao, stationServiceSyncService, stationEconomySyncService);

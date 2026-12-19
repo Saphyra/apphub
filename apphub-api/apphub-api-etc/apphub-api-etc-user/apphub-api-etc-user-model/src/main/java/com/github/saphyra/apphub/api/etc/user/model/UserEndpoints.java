@@ -2,7 +2,6 @@ package com.github.saphyra.apphub.api.etc.user.model;
 
 public class UserEndpoints {
     //Account
-    public static final String EVENT_TRIGGER_ACCOUNT_DELETION = "/event/user-data/trigger-account-deletion";
     public static final String ACCOUNT_REGISTER = "/api/user";
     public static final String ACCOUNT_CHANGE_LANGUAGE = "/api/user/account/language";
     public static final String ACCOUNT_CHANGE_EMAIL = "/api/user/account/email";
@@ -19,7 +18,6 @@ public class UserEndpoints {
     public static final String INTERNAL_AUTHORIZATION_GET_ROLES = "/internal/api/user/autorization/{userId}/roles";
 
     //Ban
-    public static final String EVENT_TRIGGER_REVOKE_EXPIRED_BANS = "/event/user-data/trigger-remove-expired-bans";
     public static final String ACCOUNT_BAN_USER = "/api/user/ban";
     public static final String ACCOUNT_REVOKE_BAN = "/api/user/ban/{banId}";
     public static final String ACCOUNT_GET_BANS = "/api/user/ban/{userId}";
