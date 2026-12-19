@@ -3,6 +3,7 @@ package com.github.saphyra.apphub.service.platform.monitoring.dao.metric_data;
 import com.github.saphyra.apphub.api.platform.monitoring.model.MetricDataType;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -20,6 +21,11 @@ import java.util.stream.Collectors;
 @Slf4j
 class SecondPrecisionMetricDataDao implements MetricDataDao {
     private final Map<UUID, MetricData> repository = new ConcurrentHashMap<>();
+
+    @Scheduled(fixedRate = 10_000)
+    void logSize() {
+        log.info("Second precision repository size: {}", repository.size());
+    }
 
     @Override
     public void deleteByTimestampBefore(LocalDateTime expiration) {
@@ -46,7 +52,7 @@ class SecondPrecisionMetricDataDao implements MetricDataDao {
     public Optional<MetricData> findOldest(MetricDataType metricDataType) {
         return repository.values()
             .stream()
-            .max(Comparator.comparing(MetricData::getTimestamp));
+            .min(Comparator.comparing(MetricData::getTimestamp));
     }
 
     @Override
@@ -59,6 +65,10 @@ class SecondPrecisionMetricDataDao implements MetricDataDao {
 
     @Override
     public void save(MetricData metricData) {
+        if (metricData.getType() != MetricDataType.SECOND) {
+            throw new IllegalArgumentException("Only SECOND precision metric data can be saved in this repository. Type: " + metricData.getType());
+        }
+
         repository.put(metricData.getMetricDataId(), metricData);
     }
 

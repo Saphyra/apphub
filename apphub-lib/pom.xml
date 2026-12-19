@@ -58,7 +58,6 @@
         <module>apphub-lib-exception</module>
         <module>apphub-lib-encryption</module>
         <module>apphub-lib-geometry</module>
-        <module>apphub-lib-skyxplore</module>
         <module>apphub-lib-error_report</module>
         <module>apphub-lib-concurrency</module>
         <module>apphub-lib-monitoring</module>

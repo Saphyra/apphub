@@ -44,11 +44,14 @@ public class MetricAggregationService {
 
     @Transactional
     public void aggregate(MetricDataType sourcePrecision) {
+        log.info("Aggregating metrics for source precision: {}", sourcePrecision);
         MetricAggregationDataProvider dataProvider = aggregationDataProviders.get(sourcePrecision);
         MetricDataType targetPrecision = dataProvider.getResultType();
+        log.info("Target precision: {}", targetPrecision);
 
         MetricDataDao sourceMetricDataDao = metricDataDaoSelector.selectDao(sourcePrecision);
         MetricDataDao targetMetricDataDao = metricDataDaoSelector.selectDao(targetPrecision);
+        log.info("Source DAO: {}, target DAO: {}", sourceMetricDataDao.getClass().getSimpleName(), targetMetricDataDao.getClass().getSimpleName());
 
         LocalDateTime oldestRecordTimestamp = sourceMetricDataDao.findOldest(sourcePrecision)
             .map(metricData -> {
@@ -59,6 +62,7 @@ public class MetricAggregationService {
             .orElse(LocalDateTime.MAX);
         LocalDateTime expirationEnd = dataProvider.getExpirationTime();
         LocalDateTime expirationStart = dataProvider.step(expirationEnd);
+        log.info("Oldest record timestamp: {}, expirationStart: {}, expirationEnd: {}", oldestRecordTimestamp, expirationStart, expirationEnd);
         while (expirationEnd.isAfter(oldestRecordTimestamp)) {
             //Map<<MetricId, Service>, List<MetricDataToAggregate>>
             Map<BiWrapper<UUID, String>, List<MetricData>> metrics = sourceMetricDataDao.getByTypeBetween(sourcePrecision, expirationStart, expirationEnd)
@@ -87,6 +91,7 @@ public class MetricAggregationService {
 
         targetMetricDataDao.save(aggregated);
         sourceMetricDataDao.deleteAll(metrics);
+        log.info("Aggregated {} metrics for metricId {} and service {} to timestamp: {}", metrics.size(), metricId, service, timestamp);
 
         return null;
     }

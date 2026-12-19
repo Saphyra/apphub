@@ -16,9 +16,7 @@ public class ServiceConstants {
     public static final String SERVICE_NAME_MAIN_GATEWAY = "main-gateway";
     public static final String SERVICE_NAME_MODULES = "modules";
     public static final String SERVICE_NAME_NOTEBOOK = "notebook";
-    public static final String SERVICE_NAME_SKYXPLORE_DATA = "skyxplore-data";
-    public static final String SERVICE_NAME_SKYXPLORE_GAME = "skyxplore-game";
-    public static final String SERVICE_NAME_SKYXPLORE_LOBBY = "skyxplore-lobby";
+    public static final String SERVICE_NAME_SKYXPLORE = "skyxplore";
     public static final String SERVICE_NAME_TRAINING = "training";
     public static final String SERVICE_NAME_USER = "user";
     public static final String SERVICE_NAME_COMMUNITY = "community";
@@ -36,9 +34,7 @@ public class ServiceConstants {
         SERVICE_NAME_MAIN_GATEWAY,
         SERVICE_NAME_MODULES,
         SERVICE_NAME_NOTEBOOK,
-        SERVICE_NAME_SKYXPLORE_DATA,
-        SERVICE_NAME_SKYXPLORE_GAME,
-        SERVICE_NAME_SKYXPLORE_LOBBY,
+        SERVICE_NAME_SKYXPLORE,
         SERVICE_NAME_TRAINING,
         SERVICE_NAME_USER,
         SERVICE_NAME_COMMUNITY,

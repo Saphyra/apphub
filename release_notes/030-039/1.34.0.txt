@@ -1,6 +1,10 @@
 ===FEATURES===
+    ApphubCI
+        Service specific memory limit for local environment
 
 ===BUGFIXES===
+    SkyXplore
+        RouteCalculator memory leak fixed
 
 ===PLATFORM CHANGES===
     Delete event gateway
@@ -14,6 +18,8 @@
     EliteBase
         Subpartitioned LastUpdate partitions
         FK for LastUpdate partitions
+    SkyXplore
+        Merge the 3 services
 
 ===Manual Release Steps===
     Pre deployment

@@ -9,9 +9,7 @@ postgreSqlHost: localhost
 serviceHosts:
   frontend: localhost:3000
   adminPanel: localhost:8089
-  skyxploreData: localhost:8091
-  skyxploreGame: localhost:8095
-  skyxploreLobby: localhost:8093
+  skyxplore: localhost:8095
   storage: localhost:8099
   user: localhost:8085
   monitoring: localhost:8084

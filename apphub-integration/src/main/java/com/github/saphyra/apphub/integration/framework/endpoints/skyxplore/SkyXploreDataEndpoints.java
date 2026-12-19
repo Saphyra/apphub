@@ -11,7 +11,9 @@ public class SkyXploreDataEndpoints {
 
     //SKYXPLORE-DATA GAMES
     public static final String SKYXPLORE_GET_GAMES = "/api/skyxplore/data/saved-game";
+    public static final String SKYXPLORE_GET_GAME_SAVES = "/api/skyxplore/data/saved-game/{gameId}";
     public static final String SKYXPLORE_DELETE_GAME = "/api/skyxplore/data/saved-game/{gameId}";
+    public static final String SKYXPLORE_DELETE_GAME_SAVE = "/api/skyxplore/data/saved-game/{gameId}/{gameSaveId}";
 
     //SKYXPLORE-DATA-FRIENDS
     public static final String SKYXPLORE_SEARCH_FOR_FRIENDS = "/api/skyxplore/data/friend/candidate";

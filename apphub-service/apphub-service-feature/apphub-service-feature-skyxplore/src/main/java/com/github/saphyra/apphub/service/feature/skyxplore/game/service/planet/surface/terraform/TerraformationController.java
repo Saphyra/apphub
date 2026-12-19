@@ -1,0 +1,30 @@
+package com.github.saphyra.apphub.service.feature.skyxplore.game.service.planet.surface.terraform;
+
+import com.github.saphyra.apphub.api.feature.skyxplore.server.game.solar_system.planet.surface.SkyXploreSurfaceTerraformationController;
+import com.github.saphyra.apphub.lib.common_domain.AccessToken;
+import com.github.saphyra.apphub.lib.common_domain.OneParamRequest;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+
+@RestController
+@RequiredArgsConstructor
+@Slf4j
+public class TerraformationController implements SkyXploreSurfaceTerraformationController {
+    private final TerraformationService terraformationService;
+    private final CancelTerraformationService cancelTerraformationService;
+
+    @Override
+    public void terraformSurface(OneParamRequest<String> surfaceType, UUID planetId, UUID surfaceId, AccessToken accessToken) {
+        log.info("{} wants to terraform surface {} to {} on planet {}", accessToken.getUserId(), surfaceId, surfaceType.getValue(), planetId);
+        terraformationService.terraform(accessToken.getUserId(), planetId, surfaceId, surfaceType.getValue());
+    }
+
+    @Override
+    public void cancelTerraformation(UUID planetId, UUID surfaceId, AccessToken accessToken) {
+        log.info("{} wants to cancel terraformation on planet {} and surface {}", accessToken.getUserId(), planetId, surfaceId);
+        cancelTerraformationService.cancelTerraformationOfSurface(accessToken.getUserId(), surfaceId);
+    }
+}

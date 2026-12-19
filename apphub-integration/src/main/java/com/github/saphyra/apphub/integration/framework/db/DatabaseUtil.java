@@ -8,6 +8,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -16,7 +17,6 @@ public class DatabaseUtil {
     private static final String JDBC_DRIVER = "org.postgresql.Driver";
 
     private static final String FIND_SKYXPLORE_CHARACTER_NAME_BY_USER_ID = "SELECT name FROM skyxplore.character WHERE user_id = '%s'";
-    private static final String INSERT_MIGRATION_TASK = "INSERT INTO admin_panel.migration_task(event, name, completed, repeatable) VALUES ('%s', '%s', '%s', '%s');";
     private static final String GET_ROW_COUNT_BY_USER_ID = "SELECT count(*) from %s.%s WHERE %s='%s'";
 
     private static <T> T query(String sql, Mapper<T> mapper) throws Exception {
@@ -35,6 +35,43 @@ public class DatabaseUtil {
         }
     }
 
+    public static void insertAlliance(UUID gameId, String allianceName) {
+        String sql = "INSERT INTO skyxplore.alliance (alliance_id, game_id, alliance_name) VALUES ('%s', '%s', '%s')".formatted(UUID.randomUUID(), gameId, allianceName);
+        try {
+            execute(sql);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed inserting alliance", e);
+        }
+    }
+
+    public static void setMarkedForDeletionAt(UUID gameId, LocalDateTime markedForDeletionAt) {
+        String sql = "UPDATE skyxplore.game SET marked_for_deletion_at = %s WHERE game_id = '%s'".formatted(markedForDeletionAt == null ? "NULL" : "'" + markedForDeletionAt + "'", gameId);
+        try {
+            execute(sql);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed setting marked_for_deletion_at for game_id " + gameId, e);
+        }
+    }
+
+    public static boolean isGameMarkedForDeletion(UUID gameId) {
+        String sql = "SELECT marked_for_deletion FROM skyxplore.game WHERE game_id = '%s'".formatted(gameId);
+
+        try {
+            return query(
+                sql,
+                rs -> {
+                    if (rs.next()) {
+                        return rs.getBoolean(1);
+                    }
+
+                    throw new IllegalStateException("Game with game_id " + gameId + " does not exist");
+                }
+            );
+        } catch (Exception e) {
+            throw new RuntimeException("Failed querying marked_for_deletion for game_id " + gameId, e);
+        }
+    }
+
     private static void execute(String sql) throws Exception {
         Class.forName(JDBC_DRIVER);
 
@@ -43,15 +80,6 @@ public class DatabaseUtil {
             try (Statement statement = connection.createStatement()) {
                 statement.execute(sql);
             }
-        }
-    }
-
-    public static void insertMigrationTask(String event, String name, boolean completed, boolean repeatable) {
-        try {
-            String sql = INSERT_MIGRATION_TASK.formatted(event, name, completed, repeatable);
-            execute(sql);
-        } catch (Exception e) {
-            throw new RuntimeException("Failed inserting new Migration Task", e);
         }
     }
 

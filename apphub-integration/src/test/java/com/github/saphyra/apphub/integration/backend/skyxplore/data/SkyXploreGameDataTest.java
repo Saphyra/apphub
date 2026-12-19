@@ -31,12 +31,12 @@ public class SkyXploreGameDataTest extends BackEndTest {
     }
 
     private static void notFound(String accessToken) {
-        Response notFoundResponse = SkyXploreGameDataActions.getGameDateResponse(getServerPort(), accessToken, "asd");
+        Response notFoundResponse = SkyXploreGameDataActions.getGameDataResponse(getServerPort(), accessToken, "asd");
         verifyErrorResponse(notFoundResponse, 404, ErrorCode.DATA_NOT_FOUND);
     }
 
     private static void get(String accessToken) {
-        Response getResponse = SkyXploreGameDataActions.getGameDateResponse(getServerPort(), accessToken, Constants.DATA_ID_HEADQUARTERS);
+        Response getResponse = SkyXploreGameDataActions.getGameDataResponse(getServerPort(), accessToken, Constants.DATA_ID_HEADQUARTERS);
         assertThat(getResponse.getStatusCode()).isEqualTo(200);
         assertThat(getResponse.getBody().jsonPath().getString("id")).isEqualTo(Constants.DATA_ID_HEADQUARTERS);
     }

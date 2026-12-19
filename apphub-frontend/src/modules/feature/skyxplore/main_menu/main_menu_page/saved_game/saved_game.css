@@ -1,11 +1,13 @@
-.skyxplore-saved-game {
+.skyxplore-saved-game,
+.skyxplore-game-save {
     width: 80%;
     margin: 10px auto;
     position: relative;
     font-size: 20px;
 }
 
-.skyxplore-delete-game-button{
+.skyxplore-delete-game-button,
+.skyxplore-delete-game-save-button {
     position: absolute;
     top: 2px;
     right: 2px;
