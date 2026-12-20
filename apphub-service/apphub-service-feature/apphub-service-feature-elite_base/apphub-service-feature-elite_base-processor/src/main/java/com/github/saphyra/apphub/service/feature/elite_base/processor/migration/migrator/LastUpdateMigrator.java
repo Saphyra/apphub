@@ -3,11 +3,14 @@ package com.github.saphyra.apphub.service.feature.elite_base.processor.migration
 import com.github.saphyra.apphub.lib.common_domain.BiWrapper;
 import com.github.saphyra.apphub.lib.common_domain.TriWrapper;
 import com.github.saphyra.apphub.lib.common_util.collection.CollectionUtils;
+import com.github.saphyra.apphub.lib.concurrency.ExecutorServiceBean;
+import com.github.saphyra.apphub.lib.concurrency.FutureWrapper;
 import com.github.saphyra.apphub.lib.error_report.ErrorReporterService;
 import com.github.saphyra.apphub.lib.sql_builder.SqlBuilder;
 import com.github.saphyra.apphub.lib.sql_builder.table.QualifiedTable;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.ObjectType;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.dao.last_update.LastUpdatePartitionCreator;
+import com.google.common.collect.Lists;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +22,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_EXTERNAL_REFERENCE;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.COLUMN_LAST_UPDATE;
@@ -27,6 +35,7 @@ import static com.github.saphyra.apphub.service.feature.elite_base.processor.com
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.TABLE_LAST_UPDATE_V2;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.common.DatabaseConstants.TABLE_LAST_UPDATE_V3;
 import static com.github.saphyra.apphub.service.feature.elite_base.processor.migration.MigratorConstants.MAX_BATCH_SIZE;
+import static com.github.saphyra.apphub.service.feature.elite_base.processor.util.Utils.measuredOperation;
 
 @Component
 @RequiredArgsConstructor
@@ -38,27 +47,67 @@ class LastUpdateMigrator {
     private final LastUpdatePartitionCreator lastUpdatePartitionCreator;
     private final NamedParameterJdbcTemplate jdbcTemplate;
     private final ErrorReporterService errorReporterService;
+    private final ExecutorServiceBean executorServiceBean;
 
     @PostConstruct
     void migrate() {
         log.info("Migrating LastUpdate to V3...");
 
         int totalCount = 0;
-        List<TriWrapper<String, String, Map<String, Object>>> batch;
-        do {
-            batch = fetchBatch();
-            totalCount += batch.size();
+        AtomicReference<RuntimeException> saveFailure = new AtomicReference<>();
+        try (ThreadPoolExecutor executor = new ThreadPoolExecutor(
+            4, 4, 0, TimeUnit.MILLISECONDS, new SynchronousQueue<>(),
+            (task, pool) -> {
+                try {
+                    pool.getQueue().put(task);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new RejectedExecutionException("Interrupted while waiting for a save worker", e);
+                }
+            }
+        )) {
+            List<TriWrapper<String, String, Map<String, Object>>> batch;
+            do {
+                if (saveFailure.get() != null) {
+                    throw new IllegalStateException("Failed to save a migration batch", saveFailure.get());
+                }
+                batch = measuredOperation(() -> fetchBatch(), "Fetching batch took {} ms");
+                totalCount += batch.size();
 
-            save(batch);
-            delete(batch);
-            log.info("Processed batch of size {}. Total: {}", batch.size(), totalCount);
-        } while (!batch.isEmpty());
+                if (!batch.isEmpty()) {
+                    List<List<TriWrapper<String, String, Map<String, Object>>>> batches = Lists.partition(batch, MAX_BATCH_SIZE);
+                    List<FutureWrapper<Void>> futures = batches
+                        .stream()
+                        .map(b -> {
+                            return executorServiceBean.execute(() -> {
+                                executor.execute(() -> {
+                                    try {
+                                        measuredOperation(() -> save(b), "Saving batch took {} ms");
+                                    } catch (RuntimeException e) {
+                                        saveFailure.compareAndSet(null, e);
+                                        errorReporterService.report("Failed to save migration batch", e);
+                                    }
+                                });
+                                measuredOperation(() -> delete(b), "Deleting batch took {} ms");
+                            });
+                        })
+                        .toList();
+
+                    futures.forEach(f -> f.get().getOrThrow());
+                    log.info("Submitted and deleted batch of size {}. Total: {}", batch.size(), totalCount);
+                }
+            } while (!batch.isEmpty());
+        }
+
+        if (saveFailure.get() != null) {
+            throw new IllegalStateException("Failed to save a migration batch", saveFailure.get());
+        }
 
         log.info("{} records are migrated to LastUpdate V3", totalCount);
     }
 
     private void delete(List<TriWrapper<String, String, Map<String, Object>>> batch) {
-        String sql = "DELETE FROM %s.%s WHERE %s = :%s AND %s = %s".formatted(
+        String sql = "DELETE FROM %s.%s WHERE %s = :%s AND %s = :%s".formatted(
             SCHEMA,
             TABLE_LAST_UPDATE_V2,
             COLUMN_EXTERNAL_REFERENCE, COLUMN_EXTERNAL_REFERENCE,
@@ -123,7 +172,7 @@ class LastUpdateMigrator {
         String sql = SqlBuilder.select()
             .columns(COLUMN_EXTERNAL_REFERENCE, COLUMN_OBJECT_TYPE, COLUMN_LAST_UPDATE)
             .from(new QualifiedTable(SCHEMA, TABLE_LAST_UPDATE_V2))
-            .limit(MAX_BATCH_SIZE)
+            .limit(MAX_BATCH_SIZE * 20)
             .build();
 
         return jdbcTemplate.query(

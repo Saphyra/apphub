@@ -27,6 +27,8 @@ public class EliteBaseTradePageActions {
         AwaitilityWrapper.create(30, 1)
             .until(() -> WebElementUtils.getClasses(driver.findElement(selector)).contains("locked"))
             .assertTrue("Reference system not found by name: " + starName);
+
+        WebElementUtils.waitForSpinnerToDisappear(driver);
     }
 
     public static void search(WebDriver driver) {

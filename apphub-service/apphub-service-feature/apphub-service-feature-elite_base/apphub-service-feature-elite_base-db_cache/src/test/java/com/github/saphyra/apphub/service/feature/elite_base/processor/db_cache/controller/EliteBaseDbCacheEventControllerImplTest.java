@@ -4,7 +4,6 @@ import com.github.saphyra.apphub.api.feature.elite_base.message.MessageStatus;
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.db_cache.config.EliteBaseDbCacheProperties;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.db_cache.dao.MessageDao;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.db_cache.service.MessageProcessor;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -33,18 +32,8 @@ class EliteBaseDbCacheEventControllerImplTest {
     @Mock
     private  EliteBaseDbCacheProperties properties;
 
-    @Mock
-    private  MessageProcessor messageProcessor;
-
     @InjectMocks
     private EliteBaseDbCacheScheduler underTest;
-
-    @Test
-    void processMessages() {
-        underTest.processMessages();
-
-        then(messageProcessor).should().processNextBatch();
-    }
 
     @Test
     void resetUnhandled() {

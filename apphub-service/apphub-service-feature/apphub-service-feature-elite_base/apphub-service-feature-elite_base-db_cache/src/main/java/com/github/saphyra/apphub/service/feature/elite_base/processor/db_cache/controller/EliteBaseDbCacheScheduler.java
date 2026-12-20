@@ -4,7 +4,6 @@ import com.github.saphyra.apphub.api.feature.elite_base.message.MessageStatus;
 import com.github.saphyra.apphub.lib.common_util.DateTimeUtil;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.db_cache.config.EliteBaseDbCacheProperties;
 import com.github.saphyra.apphub.service.feature.elite_base.processor.db_cache.dao.MessageDao;
-import com.github.saphyra.apphub.service.feature.elite_base.processor.db_cache.service.MessageProcessor;
 import lombok.Builder;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,13 +22,6 @@ class EliteBaseDbCacheScheduler {
     private final MessageDao messageDao;
     private final DateTimeUtil dateTimeUtil;
     private final EliteBaseDbCacheProperties properties;
-    private final MessageProcessor messageProcessor;
-
-    @Scheduled(fixedRateString = "${elite-base.interval.processMessages}")
-    public void processMessages() {
-        log.info("processMessages event arrived");
-        messageProcessor.processNextBatch();
-    }
 
     @Scheduled( fixedRateString = "${elite-base.interval.resetUnhandledMessages}")
     public void resetUnhandled() {

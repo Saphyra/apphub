@@ -23,7 +23,7 @@ spec:
             - name: SPRING_ACTIVE_PROFILE
               value: server,production
             - name: JAVA_TOOL_OPTIONS
-              value: -Xmx1400m
+              value: -Xmx2000m
             - name: PSQL_HOST
               valueFrom:
                 secretKeyRef:

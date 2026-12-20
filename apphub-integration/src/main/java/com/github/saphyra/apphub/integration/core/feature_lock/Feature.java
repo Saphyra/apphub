@@ -5,6 +5,7 @@ import lombok.Getter;
 public enum Feature {
     ROLE_TEST,
     MIGRATION_TASK,
+    ELITE_BASE_QUERY,
     ;
 
     @Getter

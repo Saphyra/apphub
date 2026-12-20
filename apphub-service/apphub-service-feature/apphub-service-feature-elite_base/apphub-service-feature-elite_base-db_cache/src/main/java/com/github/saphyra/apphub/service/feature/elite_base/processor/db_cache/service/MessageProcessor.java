@@ -11,6 +11,8 @@ import com.github.saphyra.apphub.service.feature.elite_base.processor.db_cache.d
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.Collections;
@@ -22,6 +24,7 @@ import static com.github.saphyra.apphub.lib.config.rabbitmq.RabbitMqConstants.ME
 @Component
 @RequiredArgsConstructor
 @Slf4j
+@ConditionalOnProperty(prefix = "elite-base", name = "message.stored.publisher.enabled", havingValue = "true")
 public class MessageProcessor {
     private final MonitoringInstruments monitoringInstruments;
     private final DateTimeUtil dateTimeUtil;
@@ -30,6 +33,7 @@ public class MessageProcessor {
     private final RabbitTemplate rabbitTemplate;
     private final EdMessageLock edMessageLock;
 
+    @Scheduled(fixedRateString = "${elite-base.interval.processMessages}")
     public void processNextBatch() {
         List<EdMessage> messages = Collections.emptyList();
         try {

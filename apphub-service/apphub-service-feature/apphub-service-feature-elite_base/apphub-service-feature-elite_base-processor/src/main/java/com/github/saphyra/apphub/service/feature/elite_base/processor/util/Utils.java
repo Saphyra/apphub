@@ -26,4 +26,13 @@ public class Utils {
 
         return result;
     }
+
+    public static void measuredOperation(Runnable operation, String pattern) {
+        Stopwatch stopwatch = Stopwatch.createStarted();
+
+        operation.run();
+
+        stopwatch.stop();
+        log.info(pattern, stopwatch.elapsed(TimeUnit.MILLISECONDS));
+    }
 }

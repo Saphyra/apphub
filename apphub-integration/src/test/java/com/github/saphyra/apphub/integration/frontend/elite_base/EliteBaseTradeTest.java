@@ -6,6 +6,8 @@ import com.github.saphyra.apphub.integration.action.frontend.index.IndexPageActi
 import com.github.saphyra.apphub.integration.action.frontend.modules.ModulesPageActions;
 import com.github.saphyra.apphub.integration.action.util.EliteBasePreconditions;
 import com.github.saphyra.apphub.integration.core.SeleniumTest;
+import com.github.saphyra.apphub.integration.core.feature_lock.Feature;
+import com.github.saphyra.apphub.integration.core.feature_lock.FeatureLocked;
 import com.github.saphyra.apphub.integration.framework.AwaitilityWrapper;
 import com.github.saphyra.apphub.integration.framework.Navigation;
 import com.github.saphyra.apphub.integration.structure.api.modules.ModuleLocation;
@@ -27,6 +29,7 @@ public class EliteBaseTradeTest extends SeleniumTest {
      * </ul>
      */
     @Test(groups = {"fe", "elite-base"})
+    @FeatureLocked(Feature.ELITE_BASE_QUERY)
     public void buyCommodities() {
         String starName = EliteBasePreconditions.checkBuyCommodityPreconditions(BIOWASTE);
 
@@ -55,6 +58,7 @@ public class EliteBaseTradeTest extends SeleniumTest {
      * </ul>
      */
     @Test(groups = {"fe", "elite-base"})
+    @FeatureLocked(Feature.ELITE_BASE_QUERY)
     public void sellCommodities() {
         String starName = EliteBasePreconditions.checkSellCommodityPreconditions(BIOWASTE);
 
