@@ -16,4 +16,12 @@
             <column name="conflict_progress" type="numeric"/>
         </createTable>
     </changeSet>
+
+    <changeSet id="drop-table-powerplay_conflict" author="Saphyra">
+        <preConditions onFail="MARK_RAN">
+            <tableExists schemaName="elite_base" tableName="powerplay_conflict"/>
+        </preConditions>
+
+        <dropTable schemaName="elite_base" tableName="powerplay_conflict"/>
+    </changeSet>
 </databaseChangeLog>

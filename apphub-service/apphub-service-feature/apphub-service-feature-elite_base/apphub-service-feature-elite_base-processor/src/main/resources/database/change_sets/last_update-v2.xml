@@ -40,4 +40,12 @@
 
         <addPrimaryKey schemaName="elite_base" tableName="last_update_v2" columnNames="external_reference,object_type" constraintName="last_update_v2-pk"/>
     </changeSet>
+
+    <changeSet id="drop-table-last_update_v2" author="Saphyra">
+        <preConditions onFail="MARK_RAN">
+            <tableExists schemaName="elite_base" tableName="last_update_v2"/>
+        </preConditions>
+
+        <dropTable schemaName="elite_base" tableName="last_update_v2"/>
+    </changeSet>
 </databaseChangeLog>

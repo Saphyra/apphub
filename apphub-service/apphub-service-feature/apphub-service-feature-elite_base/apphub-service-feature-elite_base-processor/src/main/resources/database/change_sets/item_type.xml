@@ -6,8 +6,8 @@
             </not>
         </preConditions>
 
-        <createTable  schemaName="elite_base" tableName="item_type">
-            <column name="item_name" type="varchar(255)" >
+        <createTable schemaName="elite_base" tableName="item_type">
+            <column name="item_name" type="varchar(255)">
                 <constraints nullable="false"/>
             </column>
             <column name="type" type="varchar(255)"/>

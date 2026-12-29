@@ -11,6 +11,8 @@
 ===ETC===
     ApphubCI
         Do not restart DynamoDB when it is already running.
+    EliteBase
+        FK item_*.item_name -> item_type.item_name
 
 ===Manual Release Steps===
     Pre deployment
