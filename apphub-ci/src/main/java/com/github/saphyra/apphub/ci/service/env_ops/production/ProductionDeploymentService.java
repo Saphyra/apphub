@@ -35,7 +35,7 @@ public class ProductionDeploymentService {
             throw new IllegalArgumentException("Unsupported action: " + action);
         }
 
-        serviceStopper.stopLocalEnv();
+        serviceStopper.stopLocalEnv(true);
 
         serviceBuilder.build(BuildCommand.DEPLOY, services, buildThreadCount, skipTests);
 

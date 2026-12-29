@@ -38,7 +38,7 @@ public class MinikubeDeploymentService {
 
     public void deploy(Action action, boolean startUserDefinedServices, List<Service> services, int buildThreadCount, int startupCountLimit, boolean skipTests) {
         if (action == Action.BUILD_AND_DEPLOY || action == Action.BUILD) {
-            serviceStopper.stopLocalEnv();
+            serviceStopper.stopLocalEnv(true);
 
             serviceBuilder.build(BuildCommand.INSTALL, services, buildThreadCount, skipTests);
         }
