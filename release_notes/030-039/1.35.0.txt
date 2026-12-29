@@ -1,0 +1,23 @@
+===FEATURES===
+    ApphubCI
+        Enable minikube metrics server when starting minikube.
+    Monitor size of PSQL tables
+
+===BUGFIXES===
+
+===PLATFORM CHANGES===
+
+===TECHNICAL DEBTS===
+
+===ETC===
+    ApphubCI
+        Do not restart DynamoDB when it is already running.
+    EliteBase
+        FK item_*.item_name -> item_type.item_name
+
+===Manual Release Steps===
+    Pre deployment
+        Backup Database
+        Restart ApphubCI
+    Post deployment
+        Backup Database

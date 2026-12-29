@@ -12,4 +12,5 @@ public enum Feature {
     DYNAMO_DB,
     ERROR_REPORT,
     CACHE,
+    DB_TABLE_SIZE,
 }

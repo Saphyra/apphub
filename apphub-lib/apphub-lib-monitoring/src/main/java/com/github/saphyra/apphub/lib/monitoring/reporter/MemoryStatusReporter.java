@@ -1,4 +1,4 @@
-package com.github.saphyra.apphub.lib.monitoring.memory;
+package com.github.saphyra.apphub.lib.monitoring.reporter;
 
 import com.github.saphyra.apphub.api.platform.monitoring.model.AggregationStrategy;
 import com.github.saphyra.apphub.api.platform.monitoring.model.Feature;
@@ -6,6 +6,7 @@ import com.github.saphyra.apphub.api.platform.monitoring.model.MetricPropertyMod
 import com.github.saphyra.apphub.lib.monitoring.core.MetricRegistry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -17,13 +18,14 @@ import static com.github.saphyra.apphub.lib.monitoring.MonitoringProperties.KEY_
 @Component
 @RequiredArgsConstructor
 @Slf4j
-public class MemoryStatusReporter {
+class MemoryStatusReporter {
     private static final String FUNCTIONALITY_MEMORY_STATUS = "MEMORY_STATUS";
     private static final double BYTES_IN_MEGABYTE = 1024d * 1024d;
 
     private final MetricRegistry metricRegistry;
 
-    public void reportMemoryStatus() {
+    @Scheduled(cron = "${interval.monitoring.reportMemoryStatus}")
+    void reportMemoryStatus() {
         Runtime runtime = Runtime.getRuntime();
         double totalMemory = runtime.totalMemory() / BYTES_IN_MEGABYTE;
         double freeMemory = runtime.freeMemory() / BYTES_IN_MEGABYTE;

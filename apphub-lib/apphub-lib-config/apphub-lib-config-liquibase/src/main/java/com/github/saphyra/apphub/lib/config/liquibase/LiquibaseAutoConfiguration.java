@@ -1,15 +1,19 @@
 package com.github.saphyra.apphub.lib.config.liquibase;
 
+import com.github.saphyra.apphub.lib.concurrency.ExecutorServiceBean;
+import com.github.saphyra.apphub.lib.monitoring.core.MetricRegistry;
 import liquibase.integration.spring.SpringLiquibase;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Bean;
+import org.springframework.data.repository.CrudRepository;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
 
 import static java.util.Objects.isNull;
 
@@ -31,6 +35,11 @@ public class LiquibaseAutoConfiguration {
         liquibase.setDataSource(dataSource);
         liquibase.setLiquibaseSchema(schema);
         return liquibase;
+    }
+
+    @Bean
+    TableSizeMonitoringReporter tableSizeMonitoringReporter(MetricRegistry metricRegistry, List<CrudRepository<?, ?>> repositories, ExecutorServiceBean executorServiceBean) {
+        return new TableSizeMonitoringReporter(metricRegistry, executorServiceBean, repositories);
     }
 
     private void createSchema(DataSource dataSource, String schema) {

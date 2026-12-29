@@ -1,4 +1,4 @@
-package com.github.saphyra.apphub.lib.monitoring.memory;
+package com.github.saphyra.apphub.lib.monitoring.reporter;
 
 import com.github.saphyra.apphub.api.platform.monitoring.model.AggregationStrategy;
 import com.github.saphyra.apphub.api.platform.monitoring.model.Feature;

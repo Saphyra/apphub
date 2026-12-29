@@ -1,7 +1,6 @@
 package com.github.saphyra.apphub.lib.monitoring.core;
 
 import com.github.saphyra.apphub.lib.common_util.SleepService;
-import com.github.saphyra.apphub.lib.monitoring.memory.MemoryStatusReporter;
 import com.github.saphyra.apphub.lib.monitoring.util.InMemoryDaoMonitor;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,9 +13,6 @@ import static org.mockito.BDDMockito.then;
 @ExtendWith(MockitoExtension.class)
 class MonitoringReportSchedulerTest {
     @Mock
-    private MemoryStatusReporter memoryStatusReporter;
-
-    @Mock
     private CollectedMetricSender collectedMetricSender;
 
     @Mock
@@ -27,13 +23,6 @@ class MonitoringReportSchedulerTest {
 
     @InjectMocks
     private MonitoringReportScheduler underTest;
-
-    @Test
-    void reportMemoryStatus() {
-        underTest.reportMemoryStatus();
-
-        then(memoryStatusReporter).should().reportMemoryStatus();
-    }
 
     @Test
     void reportInMemoryDaoStatus() {

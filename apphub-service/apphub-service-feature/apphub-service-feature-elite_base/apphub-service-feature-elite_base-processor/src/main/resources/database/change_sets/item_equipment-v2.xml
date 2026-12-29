@@ -80,4 +80,23 @@
                 onDelete="CASCADE"
         />
     </changeSet>
+
+    <changeSet id="add-foreign-key-item_equipment_v2-item_name" author="Saphyra" dbms="postgresql">
+        <preConditions>
+            <not>
+                <foreignKeyConstraintExists schemaName="elite_base" foreignKeyName="item_equipment_v2-item_name-fk"/>
+            </not>
+        </preConditions>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="elite_base"
+                baseTableName="item_equipment_v2"
+                baseColumnNames="item_name"
+                constraintName="item_equipment_v2-item_name-fk"
+                referencedTableSchemaName="elite_base"
+                referencedTableName="item_type"
+                referencedColumnNames="item_name"
+                onDelete="CASCADE"
+        />
+    </changeSet>
 </databaseChangeLog>

@@ -31,14 +31,20 @@
         <versions.guava>33.5.0-jre</versions.guava>
         <versions.spring-web>6.2.12</versions.spring-web>
         <versions.jackson-databind>3.0.1</versions.jackson-databind>
-        <versions.s3>2.44.5</versions.s3>
+        <versions.aws>2.44.5</versions.aws>
     </properties>
 
     <dependencies>
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
+            <artifactId>dynamodb</artifactId>
+            <version>${versions.aws}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
             <artifactId>s3</artifactId>
-            <version>${versions.s3}</version>
+            <version>${versions.aws}</version>
         </dependency>
 
         <dependency>

@@ -18,11 +18,13 @@ public class ServiceStopper {
     private final Services services;
     private final ExecutorServiceBean executorServiceBean;
 
-    public void stopLocalEnv() {
-        processKiller.killByPort(properties.getLocalDynamoDbPort());
+    public void stopLocalEnv(boolean stopDynamoDb) {
+        if (stopDynamoDb) {
+            processKiller.killByPort(properties.getLocalDynamoDbPort());
+        }
         executorServiceBean.execute(services.getServices(), this::stopLocalService, 8)
             .forEach(er -> {
-                if(!er.isSuccess()){
+                if (!er.isSuccess()) {
                     log.error("Error during stopping service:", er.getException());
                 }
             });
