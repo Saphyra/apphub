@@ -99,6 +99,7 @@ interval:
     reportMemoryStatus: "* * * * * ?" #Every second
     reportInMemoryDaoStatus: "* * * * * ?" #Every second
     sendCollectedMetrics: "*/5 * * * * ?" #Every 5 seconds
+    tableSize: "0 0 * * * ?" #Every hour
   webSocket:
     pingRequest: 1000
     connectionCleanup: 3000

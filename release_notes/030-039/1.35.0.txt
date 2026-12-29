@@ -1,6 +1,7 @@
 ===FEATURES===
     ApphubCI
         Enable minikube metrics server when starting minikube.
+    Monitor size of PSQL tables
 
 ===BUGFIXES===
 
