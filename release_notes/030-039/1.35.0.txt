@@ -1,4 +1,6 @@
 ===FEATURES===
+    ApphubCI
+        Enable minikube metrics server when starting minikube.
 
 ===BUGFIXES===
 

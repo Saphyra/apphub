@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 public class KubernetesStarter {
     @SneakyThrows
     public void start() {
-        Process process = new ProcessBuilder("cmd", "/c", "minikube", "start", "&&", "start", "minikube", "dashboard")
+        Process process = new ProcessBuilder("cmd", "/c", "minikube", "start", "&&", "start", "minikube", "dashboard", "&&", "start", "minikube", "addons", "enable", "metrics-server")
             .inheritIO()
             .start();
 
