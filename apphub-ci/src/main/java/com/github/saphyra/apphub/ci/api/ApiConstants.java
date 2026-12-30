@@ -13,6 +13,7 @@ public class ApiConstants {
     public static final String PATH_REPORT_TEST_CASE = "/test-case/{testRunId}";
     public static final String PATH_GET_AVERAGE_RUN_TIME = "/test-case/run-time/average";
     public static final String PATH_FINISH_TEST_RUN = "/test-run/{testRunId}";
+    public static final String PATH_GET_SKIP_TESTS = "/skip-tests";
 
     public static final String PARAM_ENVIRONMENT = "environment";
     public static final String PARAM_TASK_QUEUE_SIZE = "task_queue_size";

@@ -20,6 +20,7 @@ import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.ITestNGMethod;
 import org.testng.ITestResult;
+import org.testng.SkipException;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
@@ -153,6 +154,10 @@ public abstract class TestBase {
 
     @BeforeMethod(alwaysRun = true)
     public void setUpMethod(Method method) throws InterruptedException {
+        if (IntegrationServer.isSkipped()) {
+            throw new SkipException("Test run aborted");
+        }
+
         TestGroupValidator.validateTestGroups(method);
 
         StatusLogger.removeFinishedTest(method);
@@ -189,8 +194,12 @@ public abstract class TestBase {
     public void tearDownMethod(Method method, ITestResult testResult) {
         String methodName = method.getName();
 
-        long duration = DURATION_STOPWATCH.get()
-            .stop()
+        Stopwatch stopwatch = DURATION_STOPWATCH.get();
+        if (isNull(stopwatch)) {
+            log.info("Test is skipped.");
+            return;
+        }
+        long duration = stopwatch.stop()
             .elapsed(TimeUnit.MILLISECONDS);
 
         IntegrationServer.reportTestCaseRun(method, duration, testResult.getStatus() == ITestResult.SUCCESS);

@@ -15,6 +15,14 @@ import java.util.UUID;
 public class IntegrationServer {
     private static volatile UUID TEST_RUN_ID;
 
+    public static boolean isSkipped() {
+        if (TestConfiguration.INTEGRATION_SERVER_ENABLED) {
+            return IntegrationServerApi.isSkipped();
+        }
+
+        return false;
+    }
+
     public static void start() {
         if (TestConfiguration.INTEGRATION_SERVER_ENABLED) {
             TEST_RUN_ID = IntegrationServerApi.createTestRun();

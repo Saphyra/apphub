@@ -7,10 +7,12 @@ import com.github.saphyra.apphub.ci.api.model.integration_server.TestCaseRunRequ
 import com.github.saphyra.apphub.ci.api.model.integration_server.TestRunStatus;
 import com.github.saphyra.apphub.ci.service.integration_server.CreateTestRunService;
 import com.github.saphyra.apphub.ci.service.integration_server.FinishTestRunService;
+import com.github.saphyra.apphub.ci.service.integration_server.SkipTestsFlagHolder;
 import com.github.saphyra.apphub.ci.service.integration_server.TestCaseRunService;
 import com.github.saphyra.apphub.ci.service.integration_server.TestCaseRunTimeQueryService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -31,11 +33,18 @@ class IntegrationServerController {
     private final FinishTestRunService finishTestRunService;
     private final TestCaseRunService testCaseRunService;
     private final TestCaseRunTimeQueryService testCaseRunTimeQueryService;
+    private final SkipTestsFlagHolder skipTestsFlagHolder;
+
+    @GetMapping(ApiConstants.PATH_GET_SKIP_TESTS)
+    boolean getSkipTests() {
+        return skipTestsFlagHolder.isSkipTests();
+    }
 
     @PutMapping(ApiConstants.PATH_CREATE_TEST_RUN)
     UUID createTestRun() {
         log.info("Creating new TestRun...");
         UUID testRunId = createTestRunService.create();
+        skipTestsFlagHolder.setSkipTests(false);
         log.info("TestRun created with id {}", testRunId);
         return testRunId;
     }

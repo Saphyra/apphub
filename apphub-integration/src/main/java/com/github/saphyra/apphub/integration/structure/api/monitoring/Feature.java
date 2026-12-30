@@ -11,4 +11,5 @@ public enum Feature {
     ELITE_BASE_ORPHANED_RECORD_CLEANUP,
     ERROR_REPORT,
     CACHE,
+    DB_TABLE_SIZE,
 }

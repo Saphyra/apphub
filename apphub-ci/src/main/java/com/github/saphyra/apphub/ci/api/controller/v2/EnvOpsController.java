@@ -4,6 +4,7 @@ import com.github.saphyra.apphub.ci.api.RequestParamUtil;
 import com.github.saphyra.apphub.ci.dao.property.PropertyDao;
 import com.github.saphyra.apphub.ci.dao.property.PropertyName;
 import com.github.saphyra.apphub.ci.service.env_ops.EnvOpsFacade;
+import com.github.saphyra.apphub.ci.service.integration_server.SkipTestsFlagHolder;
 import com.github.saphyra.apphub.ci.task_queue.TaskQueue;
 import com.github.saphyra.apphub.ci.value.Action;
 import com.github.saphyra.apphub.ci.value.DefaultProperties;
@@ -62,6 +63,7 @@ class EnvOpsController {
     private final Services services;
     private final DefaultProperties defaultProperties;
     private final PlatformProperties platformProperties;
+    private final SkipTestsFlagHolder skipTestsFlagHolder;
 
     @GetMapping
     ModelAndView deploymentPage(
@@ -192,6 +194,13 @@ class EnvOpsController {
         } catch (IllegalArgumentException e) {
             return REDIRECT + PATH_ENV_OPS.replace(PATH_VARIABLE_ENVIRONMENT, environment.name()) + "?error=" + e.getMessage();
         }
+    }
+
+    @PostMapping("/skip-tests")
+    String skipTests(@PathVariable(PARAM_ENVIRONMENT) Environment environment, HttpServletRequest request) {
+        skipTestsFlagHolder.setSkipTests(true);
+
+        return REDIRECT + PATH_ENV_OPS.replace(PATH_VARIABLE_ENVIRONMENT, environment.name()) + "?success=Skip+tests+flag+set";
     }
 
     @PostMapping("/stop")

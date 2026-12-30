@@ -24,6 +24,15 @@ import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class IntegrationServerApi {
+    public static boolean isSkipped() {
+        Response response = createRequest()
+            .get(UrlFactory.create(TestConfiguration.INTEGRATION_SERVER_PORT, IntegrationServerEndpoints.INTEGRATION_SERVER_IS_SKIPPED));
+
+        assertThat(response.getStatusCode()).isEqualTo(200);
+
+        return response.getBody().as(Boolean.class);
+    }
+
     static UUID createTestRun() {
         Response response = createRequest()
             .put(UrlFactory.create(TestConfiguration.INTEGRATION_SERVER_PORT, IntegrationServerEndpoints.INTEGRATION_SERVER_CREATE_TEST_RUN));

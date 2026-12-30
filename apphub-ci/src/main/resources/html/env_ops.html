@@ -175,6 +175,12 @@
 
             <button type="submit">Run tests</button>
         </form>
+
+        <div style="margin-top: 10px;">
+            <form method="POST" th:action="@{|/v2/env-ops/${environment}/skip-tests|}">
+                <button type="submit">Skip tests</button>
+            </form>
+        </div>
     </fieldset>
 
     <fieldset th:if="${environment != 'PRODUCTION'}">
